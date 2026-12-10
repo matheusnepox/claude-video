@@ -1,0 +1,2 @@
+Apresentação da marca (Slides do Claude): https://claude.ai/artifact/T8BuNcpBTvonVBfhBmfr17
+Os arquivos em project/ são o conteúdo publicado (deck.json, deck.css e um HTML por slide).
