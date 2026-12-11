@@ -21,7 +21,7 @@
     const pal = [];
     linhas.forEach((linha) => {
       const l = document.createElement('div');
-      Object.assign(l.style, { display: 'flex', justifyContent: 'center', alignItems: 'baseline', gap: (tam * 0.26).toFixed(0) + 'px', marginBottom: '6px', flexWrap: 'wrap' });
+      Object.assign(l.style, { display: 'flex', justifyContent: 'center', alignItems: 'baseline', gap: (tam * 0.26).toFixed(0) + 'px', marginBottom: '14px', flexWrap: 'wrap' });
       box.appendChild(l);
       linha.forEach(([w, est]) => {
         const m = document.createElement('span');
@@ -41,7 +41,7 @@
       if (!on) return;
       const sai = seg(t, tout, 0.35, 'power3.in');
       pal.forEach((i, k) => {
-        const p = seg(t, tin + k * 0.07, 0.55, 'expo.out');
+        const p = seg(t, tin + k * 0.09, 0.6, 'expo.out');
         i.style.transform = `translateY(${((1 - p) * 110 + sai * -110).toFixed(1)}%)`;
       });
       // respiro leve enquanto está na tela
@@ -49,14 +49,12 @@
     };
   }
   const LEG = [
-    new Legenda([[['Seu', 's'], ['momento', 's']], [['de', 's'], ['cuidado', 'p']]], 1280, 0.15, 1.3, 84),
-    new Legenda([[['começa', 'i'], ['aqui.', 'i']]], 1330, 1.55, 2.3, 90),
-    new Legenda([[['Um', 's'], ['ambiente', 's'], ['acolhedor', 'i']], [['pensado', 's'], ['para', 's'], ['você', 'p']]], 1260, 2.55, 4.15, 76),
-    new Legenda([[['Atendimento', 's'], ['com', 's']], [['hora', 'p'], ['marcada', 'p']]], 1270, 4.45, 6.7, 82),
+    new Legenda([[['Seu', 's'], ['momento', 's'], ['de', 's']], [['cuidado', 'p']], [['começa', 'i'], ['aqui.', 'i']]], 1250, 0.15, 3.75, 80),
+    new Legenda([[['Ambiente', 's'], ['acolhedor', 'i']], [['e', 's'], ['atendimento', 's'], ['com', 's']], [['hora', 'p'], ['marcada', 'p']]], 1200, 3.95, 6.85, 80),
   ];
 
   // ---------- assinatura: nome da Kelly ----------
-  const nome = div(ui, { left: '60px', top: '1180px', width: '960px', textAlign: 'center' });
+  const nome = div(ui, { left: '60px', top: '960px', width: '960px', textAlign: 'center' });
   const nomeL = div(nome, { position: 'relative', overflow: 'hidden', padding: '0.06em 0 0.12em' }, `<div style="font:italic 600 150px/1 'Cormorant Garamond';color:${CR};text-shadow:0 6px 24px rgba(0,0,0,0.4)">Kelly Martins</div>`);
   const nomeIn = nomeL.firstChild;
   const fio = div(nome, { position: 'relative', left: '330px', width: '300px', height: '3px', background: OURO, margin: '18px 0 20px', transformOrigin: '50% 50%' });
@@ -78,30 +76,27 @@
     const ini = CORTES[k], fim = CORTES[Math.min(k + 1, CORTES.length - 1)];
     const z = t < 11.4 ?  1.0 + 0.045 * Math.min(1, (t - ini) / Math.max(0.5, fim - ini)) : 1.045 + 0.02 * seg(t, 9.93, 1.5, 'none');
     video.style.transform = `scale(${z.toFixed(4)})`;
-    const bl = seg(t, 8.3, 1.2, 'power2.out');
+    const bl = seg(t, 7.0, 1.2, 'power2.out');
     video.style.filter = bl > 0 ? `blur(${(bl * 14).toFixed(1)}px) brightness(${(1 - bl * 0.12).toFixed(3)})` : 'none';
 
     LEG.forEach((l) => l.set(t));
 
-    // nome
+    // nome (fica até o fim, acima do cartão)
     const pn = seg(t, 7.0, 0.9);
-    const sn = seg(t, 8.15, 0.35, 'power3.in');
-    vis(nome, t >= 6.95 && t < 8.55);
-    nomeIn.style.transform = `translateY(${((1 - pn) * 110 - sn * 40).toFixed(1)}%)`;
+    vis(nome, t >= 6.95);
+    nomeIn.style.transform = `translateY(${((1 - pn) * 110).toFixed(1)}%)`;
     fio.style.transform = `scaleX(${seg(t, 7.35, 0.8, 'power3.out').toFixed(3)})`;
-    sub.style.opacity = (seg(t, 7.55, 0.6) * (1 - sn)).toFixed(2);
-    fio.style.opacity = (1 - sn).toFixed(2);
-    nome.style.transform = `translateY(${(-sn * 60).toFixed(1)}px)`;
+    sub.style.opacity = seg(t, 7.55, 0.6).toFixed(2);
 
     // CTA: o cartão sobe, o botão estala e pulsa; seta indicando o botão do anúncio
-    const pc = seg(t, 8.35, 0.8, 'back.out(1.3)');
-    vis(cta, t >= 8.3);
+    const pc = seg(t, 7.8, 0.8, 'back.out(1.3)');
+    vis(cta, t >= 7.75);
     cta.style.transform = `translateY(${((1 - pc) * 700).toFixed(1)}px)`;
-    const pb = seg(t, 8.8, 0.55, 'back.out(2.2)');
-    const pulso = 1 + 0.035 * Math.max(0, Math.sin(Math.PI * 2 * Math.max(0, t - 9.4) / 0.9));
+    const pb = seg(t, 8.2, 0.55, 'back.out(2.2)');
+    const pulso = 1 + 0.035 * Math.max(0, Math.sin(Math.PI * 2 * Math.max(0, t - 8.8) / 0.9));
     botao.style.transform = `scale(${(S.mix(0.7, 1, pb) * pulso).toFixed(4)})`;
-    vis(seta, t >= 9.6);
-    seta.style.transform = `translateY(${(12 * Math.abs(Math.sin((t - 9.6) * 3.2))).toFixed(1)}px)`;
-    seta.style.opacity = seg(t, 9.6, 0.4).toFixed(2);
+    vis(seta, t >= 9.0);
+    seta.style.transform = `translateY(${(12 * Math.abs(Math.sin((t - 9.0) * 3.2))).toFixed(1)}px)`;
+    seta.style.opacity = seg(t, 9.0, 0.4).toFixed(2);
   }, { loop: false });
 })();

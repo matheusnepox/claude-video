@@ -1,8 +1,8 @@
 {
  "video": "entrega/kelly-martins-agendamento-9x16.mp4",
  "duration": 11.4,
- "change_steps": 96,
- "longest_gap_s": 0.7,
+ "change_steps": 97,
+ "longest_gap_s": 0.6,
  "dead_gaps": [],
  "hard_cuts": [
   1.2,
