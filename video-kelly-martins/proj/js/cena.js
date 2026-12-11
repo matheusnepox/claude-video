@@ -1,5 +1,5 @@
 // Anúncio do espaço da Kelly Martins: o vídeo dela com legendas em motion e CTA de agendamento pelo WhatsApp.
-// Cortes do vídeo (s): 1.48, 2.45, 4.34, 6.92; o vídeo acaba em 9.93 e o cartão final segura até 11.4.
+// Cortes do vídeo (s): 1.2, 2.2, 4.17, 6.83, com fusão de 0.5s; a imagem congela em ~9.4 e o cartão final segura até 11.4.
 (function () {
   const S = STUDIO;
   const ui = document.getElementById('ui');
@@ -7,7 +7,7 @@
   const div = (parent, css, html) => { const e = document.createElement('div'); Object.assign(e.style, { position: 'absolute' }, css || {}); if (html != null) e.innerHTML = html; parent.appendChild(e); return e; };
   const seg = (t, a, d, e) => S.seg(t, a, d, e || 'expo.out');
   const CR = '#F6EFE4', VD = '#1F4D3F', OURO = '#C9A46A', ZAP = '#25D366';
-  const CORTES = [0, 1.48, 2.45, 4.34, 6.92, 11.4];
+  // cortes (fusões de 0.5s no próprio vídeo): 1.2, 2.2, 4.17, 6.83
   const FIM = 11.4;
 
   const video = document.querySelector('#tVideo video');
@@ -71,11 +71,10 @@
 
   window.__timelines = window.__timelines || {};
   S.play(function render(t) {
-    // vídeo: um leve zoom contínuo por cena (cada corte recomeça), e a pausa final sobre a imagem desfocada
-    let k = 0; CORTES.forEach((c, i) => { if (t >= c) k = i; });
-    const ini = CORTES[k], fim = CORTES[Math.min(k + 1, CORTES.length - 1)];
-    const z = t < 11.4 ?  1.0 + 0.045 * Math.min(1, (t - ini) / Math.max(0.5, fim - ini)) : 1.045 + 0.02 * seg(t, 9.93, 1.5, 'none');
-    video.style.transform = `scale(${z.toFixed(4)})`;
+    // zoom lento e contínuo no vídeo todo (sem reiniciar nos cortes, que agora são fusões)
+    const z = 1.04 + 0.14 * seg(t, 0, FIM, 'none');
+    const dx = 22 * Math.sin(t * 0.55), dy = 16 * Math.cos(t * 0.42);
+    video.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) scale(${z.toFixed(4)})`;
     const bl = seg(t, 7.0, 1.2, 'power2.out');
     video.style.filter = bl > 0 ? `blur(${(bl * 14).toFixed(1)}px) brightness(${(1 - bl * 0.12).toFixed(3)})` : 'none';
 
