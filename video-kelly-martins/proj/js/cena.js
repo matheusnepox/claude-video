@@ -1,5 +1,5 @@
 // Anúncio do espaço da Kelly Martins: o vídeo dela com legendas em motion e CTA de agendamento pelo WhatsApp.
-// Cortes do vídeo (s): 1.2, 2.2, 4.17, 6.83, com fusão de 0.5s; a imagem congela em ~9.4 e o cartão final segura até 11.4.
+// Cenas: colagem 0–1.9, salão 1.9–3.9, lustres 3.9–6.9, sala 6.9–fim (fusões de 0.5s); o cartão final segura até 11.4.
 (function () {
   const S = STUDIO;
   const ui = document.getElementById('ui');
@@ -75,7 +75,7 @@
     const z = 1.04 + 0.14 * seg(t, 0, FIM, 'none');
     const dx = 22 * Math.sin(t * 0.55), dy = 16 * Math.cos(t * 0.42);
     video.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) scale(${z.toFixed(4)})`;
-    const bl = seg(t, 7.0, 1.2, 'power2.out');
+    const bl = seg(t, 7.4, 1.0, 'power2.out');
     video.style.filter = bl > 0 ? `blur(${(bl * 14).toFixed(1)}px) brightness(${(1 - bl * 0.12).toFixed(3)})` : 'none';
 
     LEG.forEach((l) => l.set(t));
