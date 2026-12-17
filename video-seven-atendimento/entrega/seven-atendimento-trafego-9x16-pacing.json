@@ -1,0 +1,27 @@
+{
+ "video": "entrega/seven-atendimento-trafego-9x16.mp4",
+ "duration": 69.6,
+ "change_steps": 613,
+ "longest_gap_s": 1.7,
+ "dead_gaps": [],
+ "hard_cuts": [
+  2.0,
+  7.63,
+  11.8,
+  14.93,
+  20.0,
+  32.57,
+  45.73,
+  54.03,
+  58.0,
+  66.2
+ ],
+ "too_short_shots": [],
+ "flashes": [
+  [
+   45.8,
+   45.8
+  ]
+ ],
+ "pass": false
+}
