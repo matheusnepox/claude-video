@@ -28,21 +28,19 @@
     const luz = div(moldura, { left: '230px', top: '40px', width: '540px', height: '560px', background: 'radial-gradient(60% 80% at 50% 0%, rgba(243,239,227,0.30) 0%, rgba(243,239,227,0) 70%)', clipPath: 'polygon(42% 0, 58% 0, 100% 100%, 0 100%)' });
     div(moldura, { left: '492px', top: '0', width: '4px', height: '40px', background: '#0F4B3A' });
     const lamp = div(moldura, { left: '462px', top: '36px', width: '64px', height: '22px', borderRadius: '32px 32px 6px 6px', background: CR });
-    div(moldura, { left: '380px', top: '470px', width: '520px', height: '18px', background: '#1A6B53', borderRadius: '6px' });
-    div(moldura, { left: '400px', top: '488px', width: '12px', height: '90px', background: '#145A45' });
-    div(moldura, { left: '868px', top: '488px', width: '12px', height: '90px', background: '#145A45' });
-    const tela = div(moldura, { left: '640px', top: '320px', width: '210px', height: '130px', background: '#0E1F1A', border: `6px solid #1A6B53`, borderRadius: '10px', overflow: 'hidden' });
+    div(moldura, { left: '300px', top: '470px', width: '430px', height: '18px', background: '#1A6B53', borderRadius: '6px' });
+    div(moldura, { left: '318px', top: '488px', width: '12px', height: '90px', background: '#145A45' });
+    div(moldura, { left: '700px', top: '488px', width: '12px', height: '90px', background: '#145A45' });
+    const tela = div(moldura, { left: '480px', top: '320px', width: '210px', height: '130px', background: '#0E1F1A', border: `6px solid #1A6B53`, borderRadius: '10px', overflow: 'hidden' });
     for (let i = 0; i < 4; i++) div(tela, { left: '16px', top: (18 + i * 24) + 'px', width: (120 - i * 18) + 'px', height: '10px', background: VS, borderRadius: '5px' });
-    div(moldura, { left: '734px', top: '456px', width: '22px', height: '16px', background: '#1A6B53' });
-    // boneco
-    const boneco = div(moldura, { left: '410px', top: '250px', width: '200px', height: '330px' },
-      `<svg width="200" height="330" viewBox="0 0 200 330" fill="none" stroke="${CR}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
-        <g class="cab"><circle cx="100" cy="46" r="34" fill="${CR}" stroke="none"/><circle class="o1" cx="90" cy="44" r="4" fill="${VP}" stroke="none"/><circle class="o2" cx="112" cy="44" r="4" fill="${VP}" stroke="none"/><path class="boca" d="M90 60 Q101 66 112 60" stroke="${VP}" stroke-width="4"/></g>
-        <path class="corpo" d="M100 82 L100 200"/>
-        <g class="bracoD"><path d="M100 110 L150 150 L200 140"/></g>
-        <g class="bracoE"><path d="M100 110 L64 160 L70 200"/></g>
-        <path d="M100 200 L72 320 M100 200 L128 320"/></svg>`);
-    const sv = boneco.querySelector('svg');
+    div(moldura, { left: '574px', top: '456px', width: '22px', height: '16px', background: '#1A6B53' });
+    const telaSeven = div(tela, { inset: 0, background: VS, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: 0 }, '<img src="assets/seven-simbolo-verde-claro.svg" style="height:78px;display:block">');
+    // porta da loja
+    const porta = div(moldura, { left: '858px', top: '318px', width: '112px', height: '258px', background: '#031812', border: '7px solid #145A45', borderBottom: 'none', borderRadius: '8px 8px 0 0', overflow: 'hidden' });
+    div(porta, { left: '10px', top: '14px', width: '78px', height: '90px', background: 'linear-gradient(180deg,#0B3A2D,#031812)' });
+    const folha = div(porta, { inset: 0, background: '#0F4B3A', transformOrigin: '100% 50%' });
+    div(folha, { left: '12px', top: '18px', width: '74px', height: '86px', border: '4px solid #145A45', borderRadius: '6px' });
+    div(folha, { left: '14px', top: '128px', width: '14px', height: '14px', borderRadius: '50%', background: CR });
     // relógio e tarefas
     const relogio = div(moldura, { right: '26px', top: '22px', padding: '10px 18px', borderRadius: '14px', background: 'rgba(2,32,25,0.75)', color: CR, font: "700 30px/1 'Instrument Sans'", letterSpacing: '0.04em' }, '08:00');
     const TAREFAS = ['Atendimento', 'Pedidos', 'Estoque', 'Financeiro', 'Marketing'];
@@ -52,10 +50,12 @@
     const caixas = [...lista.querySelectorAll('.cx')];
     const escuro = div(moldura, { inset: 0, background: '#000', opacity: 0, pointerEvents: 'none' });
     const camada = div(moldura, { inset: 0 }); // grafismos do painel
-    return { box, moldura, tab, luz, lamp, boneco, sv, relogio, caixas, escuro, camada };
+    return { box, moldura, tab, luz, lamp, relogio, caixas, escuro, camada, folha, telaSeven };
   }
   const A = painel(150, 'FAZ TUDO SOZINHO');
   const B = painel(1110, 'TEM A SEVEN');
+  const UC = div(ui, { left: '40px', top: '150px', width: '1000px', height: '720px' }); // telas do 2º negócio sobre o painel de cima
+  const UB = div(ui, { left: '40px', top: '1110px', width: '1000px', height: '720px' }); // telas do 1º negócio sobre o painel de baixo
 
   // ---------------- faixa de legenda ----------------
   const faixa = div(ui, { left: '40px', top: '900px', width: '1000px', height: '180px', display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center' });
@@ -68,21 +68,21 @@
   // ---------------- grafismos do painel A ----------------
   const card = (p, css, html) => div(p, Object.assign({ borderRadius: '24px', background: CR, color: VP, boxShadow: '0 20px 50px rgba(0,0,0,0.35)', transformOrigin: '50% 50%' }, css), html);
   // mensagens pipocando
-  const bolhasA = [0, 1, 2].map((i) => card(A.camada, { left: (600 + i * 26) + 'px', top: (150 + i * 62) + 'px', padding: '14px 22px', borderRadius: '18px', font: "700 24px/1 'Instrument Sans'", display: 'flex', alignItems: 'center', gap: '12px', whiteSpace: 'nowrap' },
+  const bolhasA = [0, 1, 2].map((i) => card(A.camada, { left: (560 + i * 26) + 'px', top: (64 + i * 58) + 'px', padding: '14px 22px', borderRadius: '18px', font: "700 24px/1 'Instrument Sans'", display: 'flex', alignItems: 'center', gap: '12px', whiteSpace: 'nowrap' },
     `<span style="width:16px;height:16px;border-radius:50%;background:${ZAP}"></span>${['Nova mensagem', 'Pedido #2381', 'Cliente aguardando'][i]}`));
   // nova publicação
-  const post = card(A.camada, { left: '190px', top: '110px', width: '620px', height: '500px', padding: '26px' },
+  const post = card(UB, { left: '190px', top: '110px', width: '620px', height: '500px', padding: '26px' },
     `<div style="font:700 28px/1 'Instrument Sans';letter-spacing:.06em;margin-bottom:22px">NOVA PUBLICAÇÃO</div>
      <div style="display:flex;gap:26px"><div style="width:250px;height:250px;border:5px dashed #9BB8AC;border-radius:18px;display:flex;align-items:center;justify-content:center;font:700 140px/1 'Instrument Sans';color:#9BB8AC">?</div>
      <div style="flex:1;display:flex;flex-direction:column;gap:18px;padding-top:6px">${['Legenda', 'Público', 'Orçamento'].map((n) => `<div><div style="font:600 20px/1 'Instrument Sans';opacity:.6;margin-bottom:8px">${n}</div><div style="height:44px;border-radius:10px;background:#E2DCCB"></div></div>`).join('')}</div></div>
      <div class="anun" style="margin-top:26px;display:flex;align-items:center;gap:18px"><span style="font:700 24px/1 'Instrument Sans'">Criar anúncio</span><div style="flex:1;height:18px;border-radius:9px;background:#E2DCCB;overflow:hidden"><div class="barra" style="width:0;height:100%;background:${ALERTA}"></div></div><span class="pct" style="font:700 22px/1 'Instrument Sans';color:${ALERTA}">0%</span></div>`);
   const postBarra = post.querySelector('.barra'), postPct = post.querySelector('.pct'), postAnun = post.querySelector('.anun');
-  const carimbo = div(A.camada, { left: '170px', top: '300px', padding: '18px 34px', borderRadius: '16px', border: `8px solid ${ALERTA}`, color: ALERTA, font: "700 58px/1 'Instrument Sans'", letterSpacing: '0.04em', background: 'rgba(243,239,227,0.9)', whiteSpace: 'nowrap' }, 'MARKETING: PENDENTE');
+  const carimbo = div(UB, { left: '170px', top: '300px', padding: '18px 34px', borderRadius: '16px', border: `8px solid ${ALERTA}`, color: ALERTA, font: "700 58px/1 'Instrument Sans'", letterSpacing: '0.04em', background: 'rgba(243,239,227,0.9)', whiteSpace: 'nowrap' }, 'MARKETING: PENDENTE');
   // calendário + whatsapp esvaziando
-  const cal = card(A.camada, { left: '90px', top: '150px', width: '250px', height: '270px', overflow: 'hidden', padding: 0 },
+  const cal = card(UB, { left: '90px', top: '150px', width: '250px', height: '270px', overflow: 'hidden', padding: 0 },
     `<div style="height:70px;background:${ALERTA};color:#fff;font:700 30px/70px 'Instrument Sans';text-align:center;letter-spacing:.1em" class="mes">SEMANA 1</div><div class="dia" style="font:700 150px/200px 'Instrument Sans';text-align:center;color:${VP}">1</div>`);
   const calDia = cal.querySelector('.dia'), calMes = cal.querySelector('.mes');
-  const zapA = card(A.camada, { left: '420px', top: '90px', width: '520px', height: '560px', padding: 0, overflow: 'hidden', background: '#fff' });
+  const zapA = card(UB, { left: '420px', top: '90px', width: '520px', height: '560px', padding: 0, overflow: 'hidden', background: '#fff' });
   div(zapA, { left: 0, top: 0, right: 0, height: '86px', background: '#075E54', color: '#fff', font: "700 32px/86px 'Instrument Sans'", padding: '0 28px' }, 'WhatsApp');
   const NOMES = ['Juliana', 'Carlos', 'Fernanda', 'Rafael', 'Beatriz', 'Marcos'];
   const chatsA = NOMES.map((n, i) => div(zapA, { left: '0', top: (96 + i * 76) + 'px', width: '520px', height: '72px', display: 'flex', alignItems: 'center', gap: '18px', padding: '0 24px', borderBottom: '2px solid #eee' },
@@ -90,14 +90,14 @@
   const vazioA = div(zapA, { left: 0, top: '230px', width: '520px', textAlign: 'center', color: '#999' },
     `<svg width="110" height="110" viewBox="0 0 24 24" fill="none" stroke="#bbb" stroke-width="1.6"><path d="M4 5h16v11H8l-4 4z"/></svg><div style="font:700 30px/1.3 'Instrument Sans';margin-top:10px">Nenhuma mensagem nova</div>`);
   // gráfico caindo + selos
-  const grafA = card(A.camada, { left: '90px', top: '90px', width: '600px', height: '400px', padding: '24px 30px' },
+  const grafA = card(UB, { left: '90px', top: '90px', width: '600px', height: '400px', padding: '24px 30px' },
     `<div style="font:700 26px/1 'Instrument Sans';letter-spacing:.06em">CONTATOS POR SEMANA</div>` +
     [92, 80, 64, 50, 34, 22, 12].map((h, i) => `<div class="gb" style="position:absolute;bottom:40px;left:${40 + i * 76}px;width:52px;height:${h * 2.8}px;border-radius:10px 10px 4px 4px;background:${i < 2 ? VS : ALERTA};transform-origin:50% 100%"></div>`).join(''));
   const grafABarras = [...grafA.querySelectorAll('.gb')];
-  const selosA = ['sem previsibilidade', 'sem recorrência', 'movimento caindo'].map((s, i) => div(A.camada, { left: '470px', top: (150 + i * 120) + 'px', padding: '14px 22px', borderRadius: '14px', border: `5px solid ${ALERTA}`, background: 'rgba(243,239,227,0.95)', color: ALERTA, font: "700 27px/1 'Instrument Sans'", whiteSpace: 'nowrap' }, s.toUpperCase()));
+  const selosA = ['sem previsibilidade', 'sem recorrência', 'movimento caindo'].map((s, i) => div(UB, { left: '470px', top: (150 + i * 120) + 'px', padding: '14px 22px', borderRadius: '14px', border: `5px solid ${ALERTA}`, background: 'rgba(243,239,227,0.95)', color: ALERTA, font: "700 27px/1 'Instrument Sans'", whiteSpace: 'nowrap' }, s.toUpperCase()));
 
   // ---------------- grafismos do painel B ----------------
-  const desafios = card(B.camada, { left: '300px', top: '90px', width: '640px', height: '430px', padding: '26px 34px' },
+  const desafios = card(UC, { left: '300px', top: '90px', width: '640px', height: '430px', padding: '26px 34px' },
     `<div style="font:700 28px/1 'Instrument Sans';letter-spacing:.06em;margin-bottom:24px">MESMOS DESAFIOS</div>` +
     ['Atendimento', 'Pedidos', 'Estoque', 'Financeiro', 'Marketing'].map((n, i) => `<div style="display:flex;align-items:center;gap:20px;margin:16px 0"><span style="width:190px;font:600 26px/1 'Instrument Sans'">${n}</span><div style="flex:1;height:22px;border-radius:11px;background:#E2DCCB;overflow:hidden"><div class="db" style="height:100%;width:0;border-radius:11px;background:${i === 4 ? ALERTA : VS}"></div></div></div>`).join(''));
   const desBarras = [...desafios.querySelectorAll('.db')];
@@ -110,22 +110,22 @@
     ['Criativos', 'vídeos em motion e artes estáticas', '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z" fill="currentColor"/>'],
     ['Conteúdo gravado', 'ideias, copys, roteiros e quem grava', '<rect x="3" y="7" width="13" height="10" rx="2"/><path d="M16 11l5-3v8l-5-3z"/>'],
   ];
-  const benCard = card(B.camada, { left: '300px', top: '40px', width: '660px', height: '640px', padding: '24px 26px', background: 'rgba(243,239,227,0.97)' },
+  const benCard = card(UC, { left: '300px', top: '40px', width: '660px', height: '640px', padding: '24px 26px', background: 'rgba(243,239,227,0.97)' },
     `<div style="font:700 26px/1 'Instrument Sans';letter-spacing:.08em;margin-bottom:16px;color:${VS}">PACOTE DE TRÁFEGO PAGO</div>`);
   const benLinhas = BEN.map(([t, s, ic], i) => div(benCard, { left: '22px', top: (66 + i * 140) + 'px', width: '616px', height: '124px', borderRadius: '20px', display: 'flex', alignItems: 'center', gap: '22px', padding: '0 22px', transformOrigin: '0 50%' },
     `<span class="ic" style="flex:none;width:76px;height:76px;border-radius:20px;display:flex;align-items:center;justify-content:center"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ic}</svg></span>
      <span style="flex:1"><b style="display:block;font:700 36px/1.1 'Instrument Sans'">${t}</b><span class="sb" style="font:500 23px/1.25 'Instrument Sans'">${s}</span></span>
      <span class="ok" style="flex:none;width:44px;height:44px;border-radius:50%;background:${VS};color:#fff;display:flex;align-items:center;justify-content:center;font:700 26px/1 sans-serif">✓</span>`));
   const CHIPS = [['Ideias', 'ideias'], ['Copys', 'copys'], ['Roteiros', 'roteiros'], ['Quem grava*', 'profissional']];
-  const chips = CHIPS.map(([n, k], i) => div(B.camada, { left: '40px', top: (250 + i * 58) + 'px', padding: '10px 18px', borderRadius: '999px', background: VS, color: '#fff', font: "700 24px/1 'Instrument Sans'", whiteSpace: 'nowrap' }, '✓ ' + n));
-  const notaChip = div(B.camada, { left: '40px', top: '488px', width: '250px', font: "500 18px/1.3 'Instrument Sans'", color: VC }, '*se não tivermos alguém da equipe disponível no dia');
+  const chips = CHIPS.map(([n, k], i) => div(UC, { left: '40px', top: (250 + i * 58) + 'px', padding: '10px 18px', borderRadius: '999px', background: VS, color: '#fff', font: "700 24px/1 'Instrument Sans'", whiteSpace: 'nowrap' }, '✓ ' + n));
+  const notaChip = div(UC, { left: '40px', top: '488px', width: '250px', font: "500 18px/1.3 'Instrument Sans'", color: VC }, '*se não tivermos alguém da equipe disponível no dia');
   // whatsapp enchendo + gráfico estável
-  const zapB = card(B.camada, { left: '420px', top: '60px', width: '520px', height: '600px', padding: 0, overflow: 'hidden', background: '#fff' });
+  const zapB = card(UC, { left: '420px', top: '60px', width: '520px', height: '600px', padding: 0, overflow: 'hidden', background: '#fff' });
   div(zapB, { left: 0, top: 0, right: 0, height: '86px', background: '#075E54', color: '#fff', font: "700 32px/86px 'Instrument Sans'", padding: '0 28px' }, 'WhatsApp');
   const NOMESB = ['Novo contato', 'Patrícia', 'Loja Vitória', 'André', 'Camila', 'Novo contato', 'Roberto'];
   const chatsB = NOMESB.map((n, i) => div(zapB, { left: '0', top: (96 + i * 72) + 'px', width: '520px', height: '68px', display: 'flex', alignItems: 'center', gap: '18px', padding: '0 24px', borderBottom: '2px solid #eee' },
     `<span style="width:48px;height:48px;border-radius:50%;background:${VC}"></span><span style="flex:1;font:700 25px/1.2 'Instrument Sans';color:#222">${n}<br><span style="font:500 19px/1 'Instrument Sans';color:#888">Vi o anúncio, quero saber mais</span></span><span style="width:30px;height:30px;border-radius:50%;background:${ZAP};color:#fff;font:700 18px/30px sans-serif;text-align:center">1</span>`));
-  const grafB = card(B.camada, { left: '50px', top: '120px', width: '330px', height: '300px', padding: '20px 22px' },
+  const grafB = card(UC, { left: '50px', top: '120px', width: '330px', height: '300px', padding: '20px 22px' },
     `<div style="font:700 22px/1.1 'Instrument Sans';letter-spacing:.05em">CONTATOS<br>POR MÊS</div>` +
     [40, 50, 58, 66, 74].map((h, i) => `<div class="gb" style="position:absolute;bottom:30px;left:${26 + i * 58}px;width:40px;height:${h * 2.4}px;border-radius:8px 8px 3px 3px;background:${VS};transform-origin:50% 100%"></div>`).join(''));
   const grafBBarras = [...grafB.querySelectorAll('.gb')];
@@ -150,20 +150,175 @@
 
   // ---------------- animação ----------------
   const fmtHora = (m) => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(Math.floor(m % 60)).padStart(2, '0')}`;
-  function animaBoneco(P, t, modo) { // modo: 'trab' (digitando), 'cansado', 'feliz'
-    const sv = P.sv, bd = sv.querySelector('.bracoD'), be = sv.querySelector('.bracoE'), cab = sv.querySelector('.cab'), boca = sv.querySelector('.boca');
-    if (modo === 'cansado') {
-      bd.setAttribute('transform', 'rotate(48 100 110)'); be.setAttribute('transform', 'rotate(-8 100 110)');
-      cab.setAttribute('transform', 'translate(0 10) rotate(14 100 46)'); boca.setAttribute('d', 'M90 64 Q101 58 112 64');
-    } else {
-      const amp = modo === 'feliz' ? 4 : 7;
-      bd.setAttribute('transform', `rotate(${(amp * Math.sin(t * 14)).toFixed(2)} 100 110)`);
-      be.setAttribute('transform', modo === 'feliz' ? `rotate(${(-110 + 10 * Math.sin(t * 6)).toFixed(1)} 100 110)` : `rotate(${(4 * Math.sin(t * 9)).toFixed(2)} 100 110)`);
-      cab.setAttribute('transform', `rotate(${(2 * Math.sin(t * 2)).toFixed(2)} 100 80)`);
-      boca.setAttribute('d', modo === 'feliz' ? 'M86 58 Q101 74 116 58' : 'M90 60 Q101 66 112 60');
-    }
+  // ---------------- personagens articulados ----------------
+  const NS = 'http://www.w3.org/2000/svg', RAD = Math.PI / 180, PISO = 578;
+  const DESK = 400, SHELF = 185, COUNTER = 690, DOOR_X = 914, VIS_X = 806, VEL = 560;
+  const sv = (p, tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); p.appendChild(e); return e; };
+  const cl = (v) => Math.max(0, Math.min(1, v));
+  function figura(g, cor) {
+    const grp = sv(g, 'g', {});
+    const tras = sv(grp, 'path', { fill: 'none', stroke: cor, 'stroke-width': 9, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: 0.7 });
+    const frente = sv(grp, 'path', { fill: 'none', stroke: cor, 'stroke-width': 9, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+    const cab = sv(grp, 'circle', { r: 30, fill: cor });
+    const o1 = sv(grp, 'circle', { r: 3.8, fill: VP }), o2 = sv(grp, 'circle', { r: 3.8, fill: VP });
+    const boca = sv(grp, 'path', { fill: 'none', stroke: VP, 'stroke-width': 3.5, 'stroke-linecap': 'round' });
+    // objetos
+    const caixa = sv(grp, 'g', {}); sv(caixa, 'rect', { x: -28, y: -24, width: 56, height: 46, rx: 4, fill: '#D8B57C' }); sv(caixa, 'rect', { x: -5, y: -24, width: 10, height: 46, fill: '#B48F55' });
+    const cel = sv(grp, 'rect', { x: -9, y: -16, width: 18, height: 32, rx: 4, fill: '#0E1F1A', stroke: VC, 'stroke-width': 3 });
+    const papel = sv(grp, 'g', {}); sv(papel, 'rect', { x: -22, y: -30, width: 44, height: 56, rx: 3, fill: '#fff' }); const tp = sv(papel, 'text', { x: 0, y: 6, 'text-anchor': 'middle', 'font-family': 'Instrument Sans', 'font-weight': 700, 'font-size': 20, fill: ALERTA }); tp.textContent = 'R$';
+    const cam = sv(grp, 'g', {}); sv(cam, 'rect', { x: -26, y: -18, width: 52, height: 36, rx: 6, fill: '#0E1F1A', stroke: VC, 'stroke-width': 3 }); sv(cam, 'circle', { cx: 18, cy: 0, r: 10, fill: '#1A6B53', stroke: VC, 'stroke-width': 3 });
+    const pens = sv(grp, 'g', {});
+    [[0, 0, 7], [16, -22, 10]].forEach(([x, y, r]) => sv(pens, 'circle', { cx: x, cy: y, r, fill: CR }));
+    sv(pens, 'circle', { cx: 44, cy: -62, r: 30, fill: CR });
+    const tq = sv(pens, 'text', { x: 44, y: -50, 'text-anchor': 'middle', 'font-family': 'Instrument Sans', 'font-weight': 700, 'font-size': 38, fill: ALERTA }); tq.textContent = '?';
+    const P2 = (a, b) => `${a[0].toFixed(1)} ${a[1].toFixed(1)}`;
+    return function draw(p) {
+      if (!p) { grp.style.display = 'none'; return; }
+      grp.style.display = ''; grp.setAttribute('opacity', (p.op == null ? 1 : p.op).toFixed(2));
+      const f = p.face, L1 = 52, L2 = 50, T1 = 62, T2 = 60, TOR = 112;
+      const perna = (a) => { const k = [f * Math.sin(a[0] * RAD) * T1, Math.cos(a[0] * RAD) * T1]; const b = (a[0] - a[1]) * RAD; return [k, [k[0] + f * Math.sin(b) * T2, k[1] + Math.cos(b) * T2]]; };
+      const pf = perna(p.lF), pb = perna(p.lB);
+      const hy = -Math.max(pf[1][1], pb[1][1]);
+      const add = (a, b) => [a[0] + b[0], a[1] + b[1] + hy];
+      const hip = [0, hy], l = p.lean * RAD;
+      const neck = [f * Math.sin(l) * TOR, hy - Math.cos(l) * TOR];
+      const sh = [neck[0] - f * Math.sin(l) * 16, neck[1] + Math.cos(l) * 16];
+      const braco = (a) => { const a0 = a[0] * RAD + l; const e = [sh[0] + f * Math.sin(a0) * L1, sh[1] + Math.cos(a0) * L1]; const b = a0 + a[1] * RAD; return [e, [e[0] + f * Math.sin(b) * L2, e[1] + Math.cos(b) * L2]]; };
+      const bf = braco(p.aF), bb = braco(p.aB);
+      const ht = l + p.tilt * RAD; const hc = [neck[0] + f * Math.sin(ht) * 34, neck[1] - Math.cos(ht) * 34];
+      tras.setAttribute('d', `M${P2(sh)} L${P2(bb[0])} L${P2(bb[1])} M${P2(hip)} L${P2(add([0, 0], pb[0]))} L${P2(add([0, 0], pb[1]))}`);
+      frente.setAttribute('d', `M${P2(hip)} L${P2(neck)} M${P2(sh)} L${P2(bf[0])} L${P2(bf[1])} M${P2(hip)} L${P2(add([0, 0], pf[0]))} L${P2(add([0, 0], pf[1]))}`);
+      cab.setAttribute('cx', hc[0]); cab.setAttribute('cy', hc[1]);
+      const ey = hc[1] - 3 + p.tilt * 0.15;
+      o1.setAttribute('cx', hc[0] + f * 3); o1.setAttribute('cy', ey); o2.setAttribute('cx', hc[0] + f * 17); o2.setAttribute('cy', ey);
+      const my = hc[1] + 12 + p.tilt * 0.12, mx0 = hc[0] + f * 2, mx1 = hc[0] + f * 19;
+      const curva = { feliz: 8, ok: 3, triste: -6, preoc: -3 }[p.mood] ?? 3;
+      boca.setAttribute('d', p.fala ? `M${mx0} ${my} Q${(mx0 + mx1) / 2} ${my + 10} ${mx1} ${my} Z` : `M${mx0} ${my} Q${(mx0 + mx1) / 2} ${my + curva} ${mx1} ${my}`);
+      boca.setAttribute('fill', p.fala ? VP : 'none');
+      const wr = bf[1], wb = bb[1];
+      const em = (g, x, y, r) => { g.setAttribute('visibility', 'visible'); g.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r || 0})`); };
+      [caixa, cel, papel, cam].forEach((g) => g.setAttribute('visibility', 'hidden'));
+      if (p.hold === 'caixa') em(caixa, (wr[0] + wb[0]) / 2 + f * 14, (wr[1] + wb[1]) / 2 - 16);
+      if (p.hold === 'cel') em(cel, wr[0] + f * 4, wr[1] - 12, f * 10);
+      if (p.hold === 'papel') em(papel, wr[0] + f * 8, wr[1] - 20, f * 8);
+      if (p.hold === 'cam') em(cam, sh[0] + f * 30, sh[1] - 18, f > 0 ? 0 : 180);
+      if (p.pensa) { pens.setAttribute('visibility', 'visible'); pens.setAttribute('transform', `translate(${(hc[0] + f * 30).toFixed(1)} ${(hc[1] - 40).toFixed(1)}) scale(${p.pensa.toFixed(3)})`); }
+      else pens.setAttribute('visibility', 'hidden');
+      grp.setAttribute('transform', `translate(${p.x.toFixed(1)} ${PISO})`);
+    };
   }
-
+  const POSE = (x, f) => ({ x, face: f, lean: 0, tilt: 0, aF: [8, 6], aB: [-6, 6], lF: [4, 4], lB: [-4, 4], mood: 'ok', hold: null, fala: false, pensa: 0 });
+  function anda(p, ph, carrega) {
+    p.lF = [24 * Math.sin(ph), 8 + 30 * cl(Math.cos(ph))]; p.lB = [-24 * Math.sin(ph), 8 + 30 * cl(-Math.cos(ph))];
+    if (carrega) { p.aF = [62, 28]; p.aB = [58, 32]; p.hold = 'caixa'; } else { p.aF = [-22 * Math.sin(ph), 18]; p.aB = [22 * Math.sin(ph), 18]; }
+    p.lean = 6;
+  }
+  const FACE = { reach: -1 };
+  function acao(p, k, u, t) {
+    const s1 = Math.sin(t * 2.2);
+    p.tilt = 2 * s1;
+    switch (k) {
+      case 'type': p.aF = [72 + 4 * Math.sin(t * 19), 34]; p.aB = [66 + 4 * Math.sin(t * 16 + 1), 38]; p.lean = 5; p.tilt = 6; break;
+      case 'idle': p.aF = [10, 8]; p.aB = [-8, 8]; break;
+      case 'talk': p.aF = [55 + 22 * Math.sin(u * 5), 45]; p.aB = [6, 10]; p.fala = Math.sin(u * 13) > 0; break;
+      case 'happyTalk': p.aF = [60 + 25 * Math.sin(u * 4.5), 40]; p.aB = [10, 10]; p.mood = 'feliz'; p.fala = Math.sin(u * 11) > 0.2; break;
+      case 'paper': p.aF = [78, 62]; p.aB = [150, 125]; p.hold = 'papel'; p.mood = 'preoc'; p.tilt = 8; break;
+      case 'reach': { const r = cl(u / 0.35); p.aF = [S.mix(10, 158, r), S.mix(8, 6, r)]; p.aB = [S.mix(-6, 120, r), 30]; p.tilt = -18 * r; if (u > 0.3) { p.hold = 'caixa'; p.aF = [158, 4]; p.aB = [150, 10]; } break; }
+      case 'carry': p.aF = [62, 28]; p.aB = [58, 32]; p.hold = 'caixa'; break;
+      case 'phone': p.aF = [70, 75 + 6 * Math.sin(u * 14)]; p.aB = [64, 80]; p.hold = 'cel'; p.tilt = 16; break;
+      case 'phoneEar': p.aF = [28, 150]; p.aB = [50 + 25 * Math.sin(u * 4), 50]; p.hold = 'cel'; p.fala = Math.sin(u * 12) > 0; p.mood = 'preoc'; p.x += 18 * Math.sin(u * 1.6); p.face = Math.cos(u * 1.6) >= 0 ? p.face : -p.face; break;
+      case 'scratch': p.aF = [152, 128 + 12 * Math.sin(u * 14)]; p.aB = [4, 8]; p.mood = 'preoc'; p.tilt = -6; p.pensa = S.ease ? cl(u / 0.4) : cl(u / 0.4); break;
+      case 'hands': p.aF = [158, 132]; p.aB = [150, 130]; p.mood = 'triste'; p.pensa = 1; p.tilt = 4 + 4 * Math.sin(u * 3); break;
+      case 'slump': p.aF = [2, 4]; p.aB = [-2, 4]; p.lean = 14; p.tilt = 26 + 3 * s1; p.mood = 'triste'; break;
+      case 'phoneLook': p.aF = [52, 70]; p.aB = [-2, 6]; p.hold = 'cel'; p.tilt = 22; p.mood = u > 1.6 ? 'triste' : 'ok'; break;
+      case 'slumpPhone': p.aF = [10, 40]; p.aB = [-2, 4]; p.hold = 'cel'; p.lean = 14; p.tilt = 28 + 3 * s1; p.mood = 'triste'; break;
+      case 'wave': p.aF = [165 + 14 * Math.sin(u * 11), 22]; p.aB = [6, 10]; p.mood = 'feliz'; p.fala = true; break;
+      case 'thumbs': p.aF = [S.mix(40, 120, cl(u / 0.25)), 95]; p.aB = [6, 10]; p.mood = 'feliz'; p.tilt = -4; break;
+      case 'callSeven': p.aF = [58 + 16 * Math.sin(u * 4), 52]; p.aB = [8, 10]; p.mood = 'feliz'; p.fala = Math.sin(u * 10) > 0.3; p.tilt = 2 + 5 * Math.sin(u * 3); break;
+    }
+    return p;
+  }
+  function donoPose(beats, t) {
+    let i = 0; while (i + 1 < beats.length && t >= beats[i + 1].t) i++;
+    const b = beats[i], x0 = i > 0 ? beats[i - 1].at : b.at, d = Math.abs(b.at - x0), dur = d / VEL, lt = t - b.t;
+    if (lt < dur) { const u = lt / dur, p = POSE(x0 + (b.at - x0) * u, b.at > x0 ? 1 : -1); anda(p, (d * u) / 34, b.carry); return p; }
+    const p = POSE(b.at, b.face || FACE[b.act] || 1); acao(p, b.act, lt - dur, t);
+    if (b.carry && lt - dur < 0.25) { p.hold = 'caixa'; p.aF = [62, 28]; p.aB = [58, 32]; }
+    return p;
+  }
+  function visitaPose(vis, t) {
+    for (const v of vis) {
+      const ent = v.ent || 0.8, te = v.t, ts = te + ent, tx = v.sai, tf = tx + 0.8;
+      if (t < te || t >= tf) continue;
+      let p;
+      if (t < ts) { const u = (t - te) / ent; p = POSE(S.mix(DOOR_X, VIS_X, u), -1); anda(p, (t - te) * 11, false); }
+      else if (t < tx) { p = POSE(VIS_X, -1); p.aF = [12 + 6 * Math.sin(t * 3), 8]; p.mood = 'feliz'; p.fala = v.fala && Math.sin(t * 12) > 0.4; p.tilt = 3 * Math.sin(t * 2); }
+      else { const u = (t - tx) / 0.8; p = POSE(S.mix(VIS_X, DOOR_X, u), 1); anda(p, (t - tx) * 11, false); }
+      if (v.kind === 'video') { p.hold = 'cam'; p.aF = [118, 100]; }
+      if (v.kind === 'cliente' && t >= ts && t < tx && v.compra) { p.hold = 'caixa'; p.aF = [55, 30]; p.aB = [50, 34]; }
+      p.op = cl(Math.min((t - te) / 0.2, (tf - t) / 0.2));
+      const porta = cl(Math.min((t - te + 0.25) / 0.25, (tf + 0.2 - t) / 0.25));
+      return { p, porta };
+    }
+    return { p: null, porta: 0 };
+  }
+  function rig(P) {
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('width', 1000); svg.setAttribute('height', 720); svg.setAttribute('viewBox', '0 0 1000 720');
+    Object.assign(svg.style, { position: 'absolute', left: 0, top: 0, overflow: 'visible' });
+    P.moldura.insertBefore(svg, P.escuro);
+    const desenhaVis = figura(svg, VC), desenhaDono = figura(svg, CR);
+    return { draw(t, beats, vis, Pn) {
+      const v = visitaPose(vis, t); desenhaVis(v.p);
+      Pn.folha.style.transform = `scaleX(${(1 - 0.86 * v.porta).toFixed(3)})`;
+      desenhaDono(donoPose(beats, t));
+    } };
+  }
+  const rigA = rig(A), rigB = rig(B);
+  // roteiro de ações (mesmo começo nos dois negócios)
+  const INTRO = [
+    { t: 0, at: DESK, act: 'type' },
+    { t: K.clientes, at: COUNTER, act: 'talk' },
+    { t: K.contas, at: DESK, act: 'paper' },
+    { t: K.produtos, at: SHELF, act: 'reach' },
+    { t: K.divulgar, at: DESK, act: 'phone', carry: true },
+  ];
+  const BEATS_A = INTRO.concat([
+    { t: T.s2, at: SHELF, act: 'reach' },
+    { t: T.s2 + 1.05, at: COUNTER, act: 'idle', carry: true },
+    { t: K.atende - 0.25, at: COUNTER, act: 'talk' },
+    { t: K.responde + 0.1, at: COUNTER, act: 'phone' },
+    { t: K.organiza - 0.3, at: SHELF, act: 'reach' },
+    { t: K.resolve, at: DESK, act: 'phoneEar', carry: true },
+    { t: T.s3, at: DESK, act: 'type' },
+    { t: K.naoSabe, at: DESK, act: 'scratch' },
+    { t: K.comecar, at: DESK, act: 'hands' },
+    { t: T.s4, at: DESK, act: 'slump' },
+    { t: T.s5, at: SHELF, act: 'reach' },
+    { t: T.s5 + 0.85, at: COUNTER, act: 'carry', carry: true },
+    { t: T.s5 + 1.95, at: SHELF, act: 'reach' },
+    { t: K.vazio - 2.0, at: DESK, act: 'phoneLook', carry: true },
+    { t: K.vazio + 0.3, at: DESK, act: 'slumpPhone' },
+  ]);
+  const VIS_INTRO = [{ t: K.clientes - 0.35, sai: K.contas, kind: 'cliente', fala: true }];
+  const VIS_A = VIS_INTRO.concat([{ t: K.atende - 0.6, sai: K.organiza - 0.3, kind: 'cliente', fala: true }]);
+  const TB = [T.s8, T.s9, T.s10, T.s11];
+  const BEATS_B = INTRO.concat([
+    { t: T.s2, at: DESK, act: 'type' },
+    { t: T.s7, at: SHELF, act: 'reach' },
+    { t: T.s7 + 1.0, at: COUNTER, act: 'talk', carry: true },
+    { t: K.temSeven - 1.1, at: DESK, act: 'type' },
+    { t: K.temSeven + 0.1, at: DESK, act: 'wave' },
+    { t: K.temSeven + 1.2, at: DESK, act: 'callSeven' },
+  ]);
+  TB.forEach((tb) => { BEATS_B.push({ t: tb + 0.25, at: DESK, act: 'thumbs' }, { t: tb + 1.1, at: DESK, act: 'callSeven' }); });
+  BEATS_B.push({ t: K.seNao + 0.4, at: COUNTER, act: 'wave' }, { t: K.seNao + 1.6, at: COUNTER, act: 'talk' }, { t: T.s12 - 0.1, at: COUNTER, act: 'happyTalk' });
+  BEATS_B.sort((a, b) => a.t - b.t);
+  const VIS_B = VIS_INTRO.concat([
+    { t: T.s7 + 1.2, sai: K.temSeven - 1.4, kind: 'cliente', fala: true, compra: true },
+    { t: K.seNao + 0.2, sai: T.s12 - 0.6, kind: 'video' },
+  ]);
+  for (let tv = T.s12 + 0.3; tv < T.s14 - 1.5; tv += 2.45) VIS_B.push({ t: tv, sai: tv + 1.55, kind: 'cliente', fala: true, compra: true });
   window.__timelines = window.__timelines || {};
   S.play(function render(t) {
     // ---- foco dos painéis
@@ -187,9 +342,9 @@
     marca(B, 4, K.temSeven + 0.4);
 
     // ---- bonecos
-    const cansadoA = (t >= K.carimbo && t < T.s5 + 1.2) || t >= K.vazio;
-    animaBoneco(A, t, cansadoA ? 'cansado' : 'trab');
-    animaBoneco(B, t, t >= T.s12 ? 'feliz' : 'trab');
+    // ---- personagens
+    rigA.draw(t, BEATS_A, VIS_A, A); rigB.draw(t, BEATS_B, VIS_B, B);
+    B.telaSeven.style.opacity = seg(t, K.temSeven, 0.6).toFixed(2);
     // ---- luzes
     const apaga = seg(t, K.carimbo, 0.6, 'power2.out') * (1 - seg(t, T.s5, 0.5)) * 0.55 + seg(t, K.vazio, 0.8, 'power2.out') * 0.35;
     A.escuro.style.opacity = apaga.toFixed(3);
@@ -239,13 +394,13 @@
       l.style.background = ativo ? VS : 'transparent'; l.style.color = ativo ? '#fff' : VP;
       const ic = l.querySelector('.ic'); ic.style.background = ativo ? DEST : VC; ic.style.color = VP;
       l.querySelector('.sb').style.color = ativo ? VC : '#557';
-      const ok = l.querySelector('.ok'); ok.style.visibility = t >= (TB[i + 1] || T.s12) ? 'visible' : 'hidden';
+      const ok = l.querySelector('.ok'); ok.style.visibility = t >= (TB[i + 1] || T.s12) ? 'inherit' : 'hidden';
     });
     CHIPS.forEach(([, k], i) => pop(chips[i], t, K[k] - 0.05, T.s12));
     { const p = seg(t, K.profissional, 0.5); vis(notaChip, t >= K.profissional && t < T.s12); notaChip.style.opacity = p.toFixed(2); }
-    pop(zapB, t, T.s12 - 0.05, T.s14);
+    pop(zapB, t, T.s12 - 0.05, T.s13);
     chatsB.forEach((c, i) => { const p = seg(t, T.s12 + 0.3 + i * 0.45, 0.4, 'back.out(1.6)'); c.style.opacity = Math.min(1, p * 2).toFixed(2); c.style.transform = `translateY(${((1 - p) * -40).toFixed(1)}px)`; });
-    pop(grafB, t, T.s12 + 0.2, T.s14);
+    pop(grafB, t, T.s12 + 0.2, T.s13);
     grafBBarras.forEach((b, i) => { b.style.transform = `scaleY(${seg(t, T.s12 + 0.5 + i * 0.15, 0.5).toFixed(3)})`; });
     pop(seloB, t, T.s13 + 1.5, T.s14);
 
