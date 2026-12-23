@@ -16,9 +16,10 @@
   // faixas diagonais da marca, bem sutis
   for (const [x, y] of [[-300, -200], [760, 900]]) div(ui, { left: x + 'px', top: y + 'px', width: '620px', height: '1800px', background: VC, opacity: 0.035, transform: 'skewX(-29.5deg)' });
 
+  const marcaTopo = div(ui, { left: '400px', top: '150px', width: '280px', opacity: 0.9 }, '<img src="assets/seven-horizontal-branco.svg" style="width:280px;display:block">');
   // ---------------- painéis ----------------
   function painel(top, rotulo) {
-    const box = div(ui, { left: '40px', top: top + 'px', width: '1000px', height: '720px' });
+    const box = div(ui, { left: '140px', top: top + 'px', width: '1000px', height: '720px', transformOrigin: '0 0', transform: 'scale(0.8)' });
     const moldura = div(box, { inset: 0, borderRadius: '34px', overflow: 'hidden', border: `4px solid ${VS}`, background: `linear-gradient(180deg, #0B3A2D 0%, #072B21 78%, #05231B 78%, #041C16 100%)` });
     const tab = div(box, { left: '50%', top: '-26px', transform: 'translateX(-50%)', padding: '12px 30px', borderRadius: '999px', background: VS, color: CR, font: "700 30px/1 'Instrument Sans'", letterSpacing: '0.12em', whiteSpace: 'nowrap', border: `3px solid ${VP}` }, rotulo);
     // estante, mesa, monitor
@@ -52,13 +53,13 @@
     const camada = div(moldura, { inset: 0 }); // grafismos do painel
     return { box, moldura, tab, luz, lamp, relogio, caixas, escuro, camada, folha, telaSeven };
   }
-  const A = painel(150, 'FAZ TUDO SOZINHO');
-  const B = painel(1110, 'TEM A SEVEN');
-  const UC = div(ui, { left: '40px', top: '150px', width: '1000px', height: '720px' }); // telas do 2º negócio sobre o painel de cima
-  const UB = div(ui, { left: '40px', top: '1110px', width: '1000px', height: '720px' }); // telas do 1º negócio sobre o painel de baixo
+  const A = painel(310, 'FAZ TUDO SOZINHO');
+  const B = painel(1044, 'TEM A SEVEN');
+  const UC = div(ui, { left: '140px', top: '310px', width: '1000px', height: '720px', transformOrigin: '0 0', transform: 'scale(0.8)' }); // telas do 2º negócio sobre o painel de cima
+  const UB = div(ui, { left: '140px', top: '1044px', width: '1000px', height: '720px', transformOrigin: '0 0', transform: 'scale(0.8)' }); // telas do 1º negócio sobre o painel de baixo
 
   // ---------------- faixa de legenda ----------------
-  const faixa = div(ui, { left: '40px', top: '900px', width: '1000px', height: '180px', display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center' });
+  const faixa = div(ui, { left: '40px', top: '875px', width: '1000px', height: '180px', display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center' });
   const legendas = TM.L.map(([t0, txt], i) => {
     const e = div(faixa, { left: 0, top: 0, width: '1000px', height: '180px', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0 30px', font: "700 58px/1.12 'Instrument Sans'", color: '#fff', letterSpacing: '0.01em' },
       '<div>' + txt.replace(/\*(.+?)\*/g, `<span style="color:${DEST}">$1</span>`) + '</div>');
@@ -135,18 +136,18 @@
   // ---------------- final ----------------
   const fim = div(ui, { inset: 0, background: `radial-gradient(90% 60% at 50% 40%, ${VS} 0%, ${VP} 55%, ${FUNDO} 100%)`, overflow: 'hidden' });
   div(fim, { left: '-200px', top: '1600px', width: '1600px', height: '90px', background: VC, opacity: 0.12, transform: 'rotate(-29.5deg)' });
-  const fLogo = div(fim, { left: '290px', top: '170px', width: '500px' }, `<img src="assets/seven-horizontal-branco.svg" style="width:500px;display:block">`);
-  const fTit = div(fim, { left: 0, top: '360px', width: '1080px', textAlign: 'center', font: "700 70px/1.08 'Instrument Sans'", color: '#fff', letterSpacing: '-0.01em' }, 'Pacote completo de<br>tráfego pago');
-  const fBen = div(fim, { left: '90px', top: '560px', width: '900px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '22px' },
+  const fLogo = div(fim, { left: '330px', top: '320px', width: '420px' }, `<img src="assets/seven-horizontal-branco.svg" style="width:420px;display:block">`);
+  const fTit = div(fim, { left: 0, top: '450px', width: '1080px', textAlign: 'center', font: "700 70px/1.08 'Instrument Sans'", color: '#fff', letterSpacing: '-0.01em' }, 'Pacote completo de<br>tráfego pago');
+  const fBen = div(fim, { left: '90px', top: '610px', width: '900px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '22px' },
     BEN.map(([t, , ic]) => `<div class="fb" style="display:flex;align-items:center;gap:18px;padding:24px 22px;border-radius:24px;background:rgba(220,235,227,0.12);border:3px solid rgba(220,235,227,0.3)"><span style="flex:none;width:64px;height:64px;border-radius:18px;background:${VC};color:${VP};display:flex;align-items:center;justify-content:center"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ic}</svg></span><b style="font:700 34px/1.1 'Instrument Sans';color:#fff">${t}</b></div>`).join(''));
   const fBens = [...fBen.querySelectorAll('.fb')];
   const fPreco = div(fim, { left: 0, top: '930px', width: '1080px', textAlign: 'center', color: '#fff' },
     `<div style="font:600 46px/1 'Instrument Sans';color:${VC}">por apenas</div><div style="font:700 230px/1 'Instrument Sans';letter-spacing:-0.04em;margin-top:6px">R$ 750<span style="font:700 70px/1 'Instrument Sans';letter-spacing:0;color:${VC}">/mês</span></div>`);
-  const fReaj = div(fim, { left: 0, top: '1250px', width: '1080px', display: 'flex', justifyContent: 'center' },
+  const fReaj = div(fim, { left: 0, top: '1225px', width: '1080px', display: 'flex', justifyContent: 'center' },
     `<div style="padding:18px 34px;border-radius:999px;background:${VC};color:${VP};font:700 40px/1 'Instrument Sans'">reajuste só após o 1º trimestre</div>`);
-  const fCta = div(fim, { left: 0, top: '1400px', width: '1080px', display: 'flex', justifyContent: 'center' },
+  const fCta = div(fim, { left: 0, top: '1335px', width: '1080px', display: 'flex', justifyContent: 'center' },
     `<div style="display:flex;align-items:center;gap:22px;padding:30px 60px;border-radius:999px;background:${ZAP};color:#fff;font:700 58px/1 'Instrument Sans';box-shadow:0 18px 40px rgba(0,0,0,0.3)"><svg width="62" height="62" viewBox="0 0 32 32" fill="#fff"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.8 2 6.8L3.3 29l6.6-1.7c1.9 1 4 1.6 6.1 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3z"/></svg>CHAMA NO WHATSAPP</div>`);
-  const fNota = div(fim, { left: 0, top: '1580px', width: '1080px', textAlign: 'center', font: "500 30px/1.3 'Instrument Sans'", color: VC, opacity: 0.85 }, '+ verba de anúncios (paga direto na plataforma)');
+  const fNota = div(fim, { left: 0, top: '1490px', width: '1080px', textAlign: 'center', font: "500 30px/1.3 'Instrument Sans'", color: VC, opacity: 0.85 }, '+ verba de anúncios (paga direto na plataforma)');
 
   // ---------------- animação ----------------
   const fmtHora = (m) => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(Math.floor(m % 60)).padStart(2, '0')}`;
@@ -333,7 +334,7 @@
     vis(A.box, t < T.s14); vis(B.box, t < T.s14); vis(faixa, t < T.s14);
     // entrada dos painéis
     const ent = seg(t, 0, 0.8);
-    A.box.style.transform = `translateY(${((1 - ent) * -80).toFixed(1)}px)`; B.box.style.transform = `translateY(${((1 - ent) * 80 - 960 * sobe + desl).toFixed(1)}px)`;
+    A.box.style.transform = `translateY(${((1 - ent) * -80).toFixed(1)}px) scale(0.8)`; B.box.style.transform = `translateY(${((1 - ent) * 80 - 734 * sobe + desl).toFixed(1)}px) scale(0.8)`;
 
     // ---- relógios
     const horaA = t < T.s5 ? 8 * 60 + t * 9 : (t < T.s6 ? 8 * 60 + T.s5 * 9 + (t - T.s5) * 900 : 8 * 60 + T.s5 * 9 + (T.s6 - T.s5) * 900);
