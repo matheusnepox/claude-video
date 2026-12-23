@@ -97,7 +97,7 @@
   const selosA = ['sem previsibilidade', 'sem recorrência', 'movimento caindo'].map((s, i) => div(UB, { left: '470px', top: (150 + i * 120) + 'px', padding: '14px 22px', borderRadius: '14px', border: `5px solid ${ALERTA}`, background: 'rgba(243,239,227,0.95)', color: ALERTA, font: "700 27px/1 'Instrument Sans'", whiteSpace: 'nowrap' }, s.toUpperCase()));
 
   // ---------------- grafismos do painel B ----------------
-  const desafios = card(UC, { left: '300px', top: '90px', width: '640px', height: '430px', padding: '26px 34px' },
+  const desafios = card(UB, { left: '300px', top: '90px', width: '640px', height: '430px', padding: '26px 34px' },
     `<div style="font:700 28px/1 'Instrument Sans';letter-spacing:.06em;margin-bottom:24px">MESMOS DESAFIOS</div>` +
     ['Atendimento', 'Pedidos', 'Estoque', 'Financeiro', 'Marketing'].map((n, i) => `<div style="display:flex;align-items:center;gap:20px;margin:16px 0"><span style="width:190px;font:600 26px/1 'Instrument Sans'">${n}</span><div style="flex:1;height:22px;border-radius:11px;background:#E2DCCB;overflow:hidden"><div class="db" style="height:100%;width:0;border-radius:11px;background:${i === 4 ? ALERTA : VS}"></div></div></div>`).join(''));
   const desBarras = [...desafios.querySelectorAll('.db')];
@@ -110,22 +110,22 @@
     ['Criativos', 'vídeos em motion e artes estáticas', '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z" fill="currentColor"/>'],
     ['Conteúdo gravado', 'ideias, copys, roteiros e quem grava', '<rect x="3" y="7" width="13" height="10" rx="2"/><path d="M16 11l5-3v8l-5-3z"/>'],
   ];
-  const benCard = card(UC, { left: '300px', top: '40px', width: '660px', height: '640px', padding: '24px 26px', background: 'rgba(243,239,227,0.97)' },
+  const benCard = card(UB, { left: '300px', top: '40px', width: '660px', height: '640px', padding: '24px 26px', background: 'rgba(243,239,227,0.97)' },
     `<div style="font:700 26px/1 'Instrument Sans';letter-spacing:.08em;margin-bottom:16px;color:${VS}">PACOTE DE TRÁFEGO PAGO</div>`);
   const benLinhas = BEN.map(([t, s, ic], i) => div(benCard, { left: '22px', top: (66 + i * 140) + 'px', width: '616px', height: '124px', borderRadius: '20px', display: 'flex', alignItems: 'center', gap: '22px', padding: '0 22px', transformOrigin: '0 50%' },
     `<span class="ic" style="flex:none;width:76px;height:76px;border-radius:20px;display:flex;align-items:center;justify-content:center"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ic}</svg></span>
      <span style="flex:1"><b style="display:block;font:700 36px/1.1 'Instrument Sans'">${t}</b><span class="sb" style="font:500 23px/1.25 'Instrument Sans'">${s}</span></span>
      <span class="ok" style="flex:none;width:44px;height:44px;border-radius:50%;background:${VS};color:#fff;display:flex;align-items:center;justify-content:center;font:700 26px/1 sans-serif">✓</span>`));
   const CHIPS = [['Ideias', 'ideias'], ['Copys', 'copys'], ['Roteiros', 'roteiros'], ['Quem grava*', 'profissional']];
-  const chips = CHIPS.map(([n, k], i) => div(UC, { left: '40px', top: (250 + i * 58) + 'px', padding: '10px 18px', borderRadius: '999px', background: VS, color: '#fff', font: "700 24px/1 'Instrument Sans'", whiteSpace: 'nowrap' }, '✓ ' + n));
-  const notaChip = div(UC, { left: '40px', top: '488px', width: '250px', font: "500 18px/1.3 'Instrument Sans'", color: VC }, '*se não tivermos alguém da equipe disponível no dia');
+  const chips = CHIPS.map(([n, k], i) => div(UB, { left: '40px', top: (250 + i * 58) + 'px', padding: '10px 18px', borderRadius: '999px', background: VS, color: '#fff', font: "700 24px/1 'Instrument Sans'", whiteSpace: 'nowrap' }, '✓ ' + n));
+  const notaChip = div(UB, { left: '40px', top: '488px', width: '250px', font: "500 18px/1.3 'Instrument Sans'", color: VC }, '*se não tivermos alguém da equipe disponível no dia');
   // whatsapp enchendo + gráfico estável
-  const zapB = card(UC, { left: '420px', top: '60px', width: '520px', height: '600px', padding: 0, overflow: 'hidden', background: '#fff' });
+  const zapB = card(UB, { left: '420px', top: '60px', width: '520px', height: '600px', padding: 0, overflow: 'hidden', background: '#fff' });
   div(zapB, { left: 0, top: 0, right: 0, height: '86px', background: '#075E54', color: '#fff', font: "700 32px/86px 'Instrument Sans'", padding: '0 28px' }, 'WhatsApp');
   const NOMESB = ['Novo contato', 'Patrícia', 'Loja Vitória', 'André', 'Camila', 'Novo contato', 'Roberto'];
   const chatsB = NOMESB.map((n, i) => div(zapB, { left: '0', top: (96 + i * 72) + 'px', width: '520px', height: '68px', display: 'flex', alignItems: 'center', gap: '18px', padding: '0 24px', borderBottom: '2px solid #eee' },
     `<span style="width:48px;height:48px;border-radius:50%;background:${VC}"></span><span style="flex:1;font:700 25px/1.2 'Instrument Sans';color:#222">${n}<br><span style="font:500 19px/1 'Instrument Sans';color:#888">Vi o anúncio, quero saber mais</span></span><span style="width:30px;height:30px;border-radius:50%;background:${ZAP};color:#fff;font:700 18px/30px sans-serif;text-align:center">1</span>`));
-  const grafB = card(UC, { left: '50px', top: '120px', width: '330px', height: '300px', padding: '20px 22px' },
+  const grafB = card(UB, { left: '50px', top: '120px', width: '330px', height: '300px', padding: '20px 22px' },
     `<div style="font:700 22px/1.1 'Instrument Sans';letter-spacing:.05em">CONTATOS<br>POR MÊS</div>` +
     [40, 50, 58, 66, 74].map((h, i) => `<div class="gb" style="position:absolute;bottom:30px;left:${26 + i * 58}px;width:40px;height:${h * 2.4}px;border-radius:8px 8px 3px 3px;background:${VS};transform-origin:50% 100%"></div>`).join(''));
   const grafBBarras = [...grafB.querySelectorAll('.gb')];
@@ -325,11 +325,15 @@
     const focoA = t < T.s7 ? 1 : (t < T.s13 ? 0.35 : 1);
     const focoB = t < T.s2 ? 1 : (t < T.s7 ? 0.35 : 1);
     const suave = (v, a) => S.mix(a === 1 ? 0.35 : 1, v, 1);
-    A.box.style.opacity = focoA; B.box.style.opacity = focoB;
+    const sobe = (t >= T.s7 && t < T.s13) ? 1 : 0; // 2º negócio fica em cima nos exemplos
+    const troca = (c) => Math.max(0, 1 - Math.abs(t - c) / 0.25); // esmaece 0,25 s antes e depois da troca
+    const dip = 1 - Math.max(troca(T.s7), troca(T.s13));
+    const desl = (t >= T.s7 - 0.25 && t < T.s7 + 0.25) ? (t < T.s7 ? 0 : 40 * (1 - (t - T.s7) / 0.25)) : 0;
+    A.box.style.opacity = (focoA * (1 - sobe) * dip).toFixed(3); B.box.style.opacity = (S.mix(focoB, 1, sobe) * dip).toFixed(3);
     vis(A.box, t < T.s14); vis(B.box, t < T.s14); vis(faixa, t < T.s14);
     // entrada dos painéis
     const ent = seg(t, 0, 0.8);
-    A.box.style.transform = `translateY(${((1 - ent) * -80).toFixed(1)}px)`; B.box.style.transform = `translateY(${((1 - ent) * 80).toFixed(1)}px)`;
+    A.box.style.transform = `translateY(${((1 - ent) * -80).toFixed(1)}px)`; B.box.style.transform = `translateY(${((1 - ent) * 80 - 960 * sobe + desl).toFixed(1)}px)`;
 
     // ---- relógios
     const horaA = t < T.s5 ? 8 * 60 + t * 9 : (t < T.s6 ? 8 * 60 + T.s5 * 9 + (t - T.s5) * 900 : 8 * 60 + T.s5 * 9 + (T.s6 - T.s5) * 900);
