@@ -12,16 +12,16 @@
     el.style.transform = `${base || ''} scale(${(S.mix(0.6, 1, i) * (1 - 0.3 * o)).toFixed(4)})`; return i;
   };
   const ui = document.getElementById('ui');
-  div(ui, { inset: 0, background: `radial-gradient(120% 70% at 50% 45%, #FBF8F0 0%, ${CR} 70%)` });
+  div(ui, { inset: 0, background: `radial-gradient(120% 70% at 50% 45%, #242927 0%, #141716 75%)` });
   // faixas diagonais da marca, bem sutis
-  for (const [x, y] of [[-300, -200], [760, 900]]) div(ui, { left: x + 'px', top: y + 'px', width: '620px', height: '1800px', background: VC, opacity: 0.55, transform: 'skewX(-29.5deg)' });
+  for (const [x, y] of [[-300, -200], [760, 900]]) div(ui, { left: x + 'px', top: y + 'px', width: '620px', height: '1800px', background: VS, opacity: 0.12, transform: 'skewX(-29.5deg)' });
 
-  const marcaTopo = div(ui, { left: '400px', top: '150px', width: '280px', opacity: 1 }, '<img src="assets/seven-horizontal-verde.svg" style="width:280px;display:block">');
+  const marcaTopo = div(ui, { left: '400px', top: '150px', width: '280px', opacity: 1 }, '<img src="assets/seven-horizontal-branco.svg" style="width:280px;display:block">');
   // ---------------- painéis ----------------
   function painel(top, rotulo) {
     const box = div(ui, { left: '140px', top: top + 'px', width: '1000px', height: '720px', transformOrigin: '0 0', transform: 'scale(0.8)' });
-    const moldura = div(box, { inset: 0, borderRadius: '34px', overflow: 'hidden', border: `4px solid #2E3431`, background: `linear-gradient(180deg, #2C302E 0%, #202422 78%, #181B1A 78%, #121413 100%)`, boxShadow: '0 24px 60px rgba(4,61,45,0.18)' });
-    const tab = div(box, { left: '50%', top: '-26px', transform: 'translateX(-50%)', padding: '12px 30px', borderRadius: '999px', background: '#2E3431', color: CR, font: "700 30px/1 'Instrument Sans'", letterSpacing: '0.12em', whiteSpace: 'nowrap', border: `3px solid ${CR}` }, rotulo);
+    const moldura = div(box, { inset: 0, borderRadius: '34px', overflow: 'hidden', border: `4px solid #2E3431`, background: `linear-gradient(180deg, #2C302E 0%, #202422 78%, #181B1A 78%, #121413 100%)`, boxShadow: '0 24px 60px rgba(0,0,0,0.35)' });
+    const tab = div(box, { left: '50%', top: '-26px', transform: 'translateX(-50%)', padding: '12px 30px', borderRadius: '999px', background: '#2E3431', color: CR, font: "700 30px/1 'Instrument Sans'", letterSpacing: '0.12em', whiteSpace: 'nowrap', border: '3px solid #4A524E' }, rotulo);
     // estante, mesa, monitor
     div(moldura, { left: '60px', top: '300px', width: '210px', height: '10px', background: '#3B413E', borderRadius: '4px' });
     div(moldura, { left: '60px', top: '380px', width: '210px', height: '10px', background: '#3B413E', borderRadius: '4px' });
@@ -61,8 +61,8 @@
   // ---------------- faixa de legenda ----------------
   const faixa = div(ui, { left: '40px', top: '875px', width: '1000px', height: '180px', display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center' });
   const legendas = TM.L.map(([t0, txt], i) => {
-    const e = div(faixa, { left: 0, top: 0, width: '1000px', height: '180px', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0 30px', font: "700 58px/1.12 'Instrument Sans'", color: VP, letterSpacing: '0.01em' },
-      '<div>' + txt.replace(/\*(.+?)\*/g, `<span style="color:${VS};background:${VC};padding:0 10px;border-radius:12px">$1</span>`) + '</div>');
+    const e = div(faixa, { left: 0, top: 0, width: '1000px', height: '180px', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0 30px', font: "700 58px/1.12 'Instrument Sans'", color: CR, letterSpacing: '0.01em' },
+      '<div>' + txt.replace(/\*(.+?)\*/g, `<span style="color:#fff;background:${VS};padding:0 10px;border-radius:12px">$1</span>`) + '</div>');
     return { e, t0, t1: i + 1 < TM.L.length ? TM.L[i + 1][0] : T.s14 };
   });
 
@@ -134,20 +134,20 @@
     `<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="${VP}" stroke-width="3" stroke-linecap="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>CRESCENDO`);
 
   // ---------------- final ----------------
-  const fim = div(ui, { inset: 0, background: `radial-gradient(90% 60% at 50% 40%, #FBF8F0 0%, ${CR} 70%)`, overflow: 'hidden' });
+  const fim = div(ui, { inset: 0, background: `radial-gradient(90% 60% at 50% 40%, #242927 0%, #141716 75%)`, overflow: 'hidden' });
   div(fim, { left: '-200px', top: '1600px', width: '1600px', height: '90px', background: VC, opacity: 0.12, transform: 'rotate(-29.5deg)' });
-  const fLogo = div(fim, { left: '330px', top: '320px', width: '420px' }, `<img src="assets/seven-horizontal-verde.svg" style="width:420px;display:block">`);
-  const fTit = div(fim, { left: 0, top: '450px', width: '1080px', textAlign: 'center', font: "700 70px/1.08 'Instrument Sans'", color: VP, letterSpacing: '-0.01em' }, 'Pacote completo de<br>tráfego pago');
+  const fLogo = div(fim, { left: '330px', top: '320px', width: '420px' }, `<img src="assets/seven-horizontal-branco.svg" style="width:420px;display:block">`);
+  const fTit = div(fim, { left: 0, top: '450px', width: '1080px', textAlign: 'center', font: "700 70px/1.08 'Instrument Sans'", color: CR, letterSpacing: '-0.01em' }, 'Pacote completo de<br>tráfego pago');
   const fBen = div(fim, { left: '90px', top: '610px', width: '900px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '22px' },
-    BEN.map(([t, , ic]) => `<div class="fb" style="display:flex;align-items:center;gap:18px;padding:24px 22px;border-radius:24px;background:#fff;border:3px solid ${VC};box-shadow:0 10px 30px rgba(4,61,45,0.08)"><span style="flex:none;width:64px;height:64px;border-radius:18px;background:${VC};color:${VP};display:flex;align-items:center;justify-content:center"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ic}</svg></span><b style="font:700 34px/1.1 'Instrument Sans';color:${VP}">${t}</b></div>`).join(''));
+    BEN.map(([t, , ic]) => `<div class="fb" style="display:flex;align-items:center;gap:18px;padding:24px 22px;border-radius:24px;background:rgba(255,255,255,0.06);border:3px solid rgba(255,255,255,0.12)"><span style="flex:none;width:64px;height:64px;border-radius:18px;background:${VC};color:${VP};display:flex;align-items:center;justify-content:center"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ic}</svg></span><b style="font:700 34px/1.1 'Instrument Sans';color:${CR}">${t}</b></div>`).join(''));
   const fBens = [...fBen.querySelectorAll('.fb')];
-  const fPreco = div(fim, { left: 0, top: '930px', width: '1080px', textAlign: 'center', color: VP },
-    `<div style="font:600 46px/1 'Instrument Sans';color:${VS}">por apenas</div><div style="font:700 230px/1 'Instrument Sans';letter-spacing:-0.04em;margin-top:6px">R$ 750<span style="font:700 70px/1 'Instrument Sans';letter-spacing:0;color:${VS}">/mês</span></div>`);
+  const fPreco = div(fim, { left: 0, top: '930px', width: '1080px', textAlign: 'center', color: CR },
+    `<div style="font:600 46px/1 'Instrument Sans';color:${DEST}">por apenas</div><div style="font:700 230px/1 'Instrument Sans';letter-spacing:-0.04em;margin-top:6px">R$ 750<span style="font:700 70px/1 'Instrument Sans';letter-spacing:0;color:${DEST}">/mês</span></div>`);
   const fReaj = div(fim, { left: 0, top: '1225px', width: '1080px', display: 'flex', justifyContent: 'center' },
-    `<div style="padding:18px 34px;border-radius:999px;background:${VP};color:${CR};font:700 40px/1 'Instrument Sans'">reajuste só após o 1º trimestre</div>`);
+    `<div style="padding:18px 34px;border-radius:999px;background:${VS};color:#fff;font:700 40px/1 'Instrument Sans'">reajuste só após o 1º trimestre</div>`);
   const fCta = div(fim, { left: 0, top: '1335px', width: '1080px', display: 'flex', justifyContent: 'center' },
     `<div style="display:flex;align-items:center;gap:22px;padding:30px 60px;border-radius:999px;background:${ZAP};color:#fff;font:700 58px/1 'Instrument Sans';box-shadow:0 18px 40px rgba(0,0,0,0.3)"><svg width="62" height="62" viewBox="0 0 32 32" fill="#fff"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.8 2 6.8L3.3 29l6.6-1.7c1.9 1 4 1.6 6.1 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3z"/></svg>CHAMA NO WHATSAPP</div>`);
-  const fNota = div(fim, { left: 0, top: '1490px', width: '1080px', textAlign: 'center', font: "500 30px/1.3 'Instrument Sans'", color: '#5A6660', opacity: 0.85 }, '+ verba de anúncios (paga direto na plataforma)');
+  const fNota = div(fim, { left: 0, top: '1490px', width: '1080px', textAlign: 'center', font: "500 30px/1.3 'Instrument Sans'", color: '#9AA59F', opacity: 0.9 }, '+ verba de anúncios (paga direto na plataforma)');
 
   // ---------------- animação ----------------
   const fmtHora = (m) => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(Math.floor(m % 60)).padStart(2, '0')}`;
