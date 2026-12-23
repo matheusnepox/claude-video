@@ -12,40 +12,40 @@
     el.style.transform = `${base || ''} scale(${(S.mix(0.6, 1, i) * (1 - 0.3 * o)).toFixed(4)})`; return i;
   };
   const ui = document.getElementById('ui');
-  div(ui, { inset: 0, background: `radial-gradient(120% 70% at 50% 50%, ${VP} 0%, ${FUNDO} 75%)` });
+  div(ui, { inset: 0, background: `radial-gradient(120% 70% at 50% 45%, #FBF8F0 0%, ${CR} 70%)` });
   // faixas diagonais da marca, bem sutis
-  for (const [x, y] of [[-300, -200], [760, 900]]) div(ui, { left: x + 'px', top: y + 'px', width: '620px', height: '1800px', background: VC, opacity: 0.035, transform: 'skewX(-29.5deg)' });
+  for (const [x, y] of [[-300, -200], [760, 900]]) div(ui, { left: x + 'px', top: y + 'px', width: '620px', height: '1800px', background: VC, opacity: 0.55, transform: 'skewX(-29.5deg)' });
 
-  const marcaTopo = div(ui, { left: '400px', top: '150px', width: '280px', opacity: 0.9 }, '<img src="assets/seven-horizontal-branco.svg" style="width:280px;display:block">');
+  const marcaTopo = div(ui, { left: '400px', top: '150px', width: '280px', opacity: 1 }, '<img src="assets/seven-horizontal-verde.svg" style="width:280px;display:block">');
   // ---------------- painéis ----------------
   function painel(top, rotulo) {
     const box = div(ui, { left: '140px', top: top + 'px', width: '1000px', height: '720px', transformOrigin: '0 0', transform: 'scale(0.8)' });
-    const moldura = div(box, { inset: 0, borderRadius: '34px', overflow: 'hidden', border: `4px solid ${VS}`, background: `linear-gradient(180deg, #0B3A2D 0%, #072B21 78%, #05231B 78%, #041C16 100%)` });
-    const tab = div(box, { left: '50%', top: '-26px', transform: 'translateX(-50%)', padding: '12px 30px', borderRadius: '999px', background: VS, color: CR, font: "700 30px/1 'Instrument Sans'", letterSpacing: '0.12em', whiteSpace: 'nowrap', border: `3px solid ${VP}` }, rotulo);
+    const moldura = div(box, { inset: 0, borderRadius: '34px', overflow: 'hidden', border: `4px solid #2E3431`, background: `linear-gradient(180deg, #2C302E 0%, #202422 78%, #181B1A 78%, #121413 100%)`, boxShadow: '0 24px 60px rgba(4,61,45,0.18)' });
+    const tab = div(box, { left: '50%', top: '-26px', transform: 'translateX(-50%)', padding: '12px 30px', borderRadius: '999px', background: '#2E3431', color: CR, font: "700 30px/1 'Instrument Sans'", letterSpacing: '0.12em', whiteSpace: 'nowrap', border: `3px solid ${CR}` }, rotulo);
     // estante, mesa, monitor
-    div(moldura, { left: '60px', top: '300px', width: '210px', height: '10px', background: '#0F4B3A', borderRadius: '4px' });
-    div(moldura, { left: '60px', top: '380px', width: '210px', height: '10px', background: '#0F4B3A', borderRadius: '4px' });
-    [[80, 252, 40, 48], [130, 262, 30, 38], [175, 246, 52, 54], [90, 330, 60, 50], [170, 340, 38, 40]].forEach(([x, y, w, h]) => div(moldura, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px', background: '#125A45', borderRadius: '6px' }));
+    div(moldura, { left: '60px', top: '300px', width: '210px', height: '10px', background: '#3B413E', borderRadius: '4px' });
+    div(moldura, { left: '60px', top: '380px', width: '210px', height: '10px', background: '#3B413E', borderRadius: '4px' });
+    [[80, 252, 40, 48], [130, 262, 30, 38], [175, 246, 52, 54], [90, 330, 60, 50], [170, 340, 38, 40]].forEach(([x, y, w, h]) => div(moldura, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px', background: '#4A524E', borderRadius: '6px' }));
     const luz = div(moldura, { left: '230px', top: '40px', width: '540px', height: '560px', background: 'radial-gradient(60% 80% at 50% 0%, rgba(243,239,227,0.30) 0%, rgba(243,239,227,0) 70%)', clipPath: 'polygon(42% 0, 58% 0, 100% 100%, 0 100%)' });
-    div(moldura, { left: '492px', top: '0', width: '4px', height: '40px', background: '#0F4B3A' });
+    div(moldura, { left: '492px', top: '0', width: '4px', height: '40px', background: '#3B413E' });
     const lamp = div(moldura, { left: '462px', top: '36px', width: '64px', height: '22px', borderRadius: '32px 32px 6px 6px', background: CR });
-    div(moldura, { left: '300px', top: '470px', width: '430px', height: '18px', background: '#1A6B53', borderRadius: '6px' });
-    div(moldura, { left: '318px', top: '488px', width: '12px', height: '90px', background: '#145A45' });
-    div(moldura, { left: '700px', top: '488px', width: '12px', height: '90px', background: '#145A45' });
-    const tela = div(moldura, { left: '480px', top: '320px', width: '210px', height: '130px', background: '#0E1F1A', border: `6px solid #1A6B53`, borderRadius: '10px', overflow: 'hidden' });
-    for (let i = 0; i < 4; i++) div(tela, { left: '16px', top: (18 + i * 24) + 'px', width: (120 - i * 18) + 'px', height: '10px', background: VS, borderRadius: '5px' });
-    div(moldura, { left: '574px', top: '456px', width: '22px', height: '16px', background: '#1A6B53' });
+    div(moldura, { left: '300px', top: '470px', width: '430px', height: '18px', background: '#48504C', borderRadius: '6px' });
+    div(moldura, { left: '318px', top: '488px', width: '12px', height: '90px', background: '#3B413E' });
+    div(moldura, { left: '700px', top: '488px', width: '12px', height: '90px', background: '#3B413E' });
+    const tela = div(moldura, { left: '480px', top: '320px', width: '210px', height: '130px', background: '#101312', border: `6px solid #48504C`, borderRadius: '10px', overflow: 'hidden' });
+    for (let i = 0; i < 4; i++) div(tela, { left: '16px', top: (18 + i * 24) + 'px', width: (120 - i * 18) + 'px', height: '10px', background: 'rgba(243,239,227,0.22)', borderRadius: '5px' });
+    div(moldura, { left: '574px', top: '456px', width: '22px', height: '16px', background: '#48504C' });
     const telaSeven = div(tela, { inset: 0, background: VS, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: 0 }, '<img src="assets/seven-simbolo-verde-claro.svg" style="height:78px;display:block">');
     // porta da loja
-    const porta = div(moldura, { left: '858px', top: '318px', width: '112px', height: '258px', background: '#031812', border: '7px solid #145A45', borderBottom: 'none', borderRadius: '8px 8px 0 0', overflow: 'hidden' });
-    div(porta, { left: '10px', top: '14px', width: '78px', height: '90px', background: 'linear-gradient(180deg,#0B3A2D,#031812)' });
-    const folha = div(porta, { inset: 0, background: '#0F4B3A', transformOrigin: '100% 50%' });
-    div(folha, { left: '12px', top: '18px', width: '74px', height: '86px', border: '4px solid #145A45', borderRadius: '6px' });
+    const porta = div(moldura, { left: '858px', top: '318px', width: '112px', height: '258px', background: '#0C0E0D', border: '7px solid #3B413E', borderBottom: 'none', borderRadius: '8px 8px 0 0', overflow: 'hidden' });
+    div(porta, { left: '10px', top: '14px', width: '78px', height: '90px', background: 'linear-gradient(180deg,#2C302E,#0C0E0D)' });
+    const folha = div(porta, { inset: 0, background: '#3B413E', transformOrigin: '100% 50%' });
+    div(folha, { left: '12px', top: '18px', width: '74px', height: '86px', border: '4px solid #3B413E', borderRadius: '6px' });
     div(folha, { left: '14px', top: '128px', width: '14px', height: '14px', borderRadius: '50%', background: CR });
     // relógio e tarefas
-    const relogio = div(moldura, { right: '26px', top: '22px', padding: '10px 18px', borderRadius: '14px', background: 'rgba(2,32,25,0.75)', color: CR, font: "700 30px/1 'Instrument Sans'", letterSpacing: '0.04em' }, '08:00');
+    const relogio = div(moldura, { right: '26px', top: '22px', padding: '10px 18px', borderRadius: '14px', background: 'rgba(0,0,0,0.42)', color: CR, font: "700 30px/1 'Instrument Sans'", letterSpacing: '0.04em' }, '08:00');
     const TAREFAS = ['Atendimento', 'Pedidos', 'Estoque', 'Financeiro', 'Marketing'];
-    const lista = div(moldura, { left: '26px', top: '22px', width: '250px', padding: '16px 18px', borderRadius: '16px', background: 'rgba(2,32,25,0.75)' },
+    const lista = div(moldura, { left: '26px', top: '22px', width: '250px', padding: '16px 18px', borderRadius: '16px', background: 'rgba(0,0,0,0.42)' },
       `<div style="font:700 20px/1 'Instrument Sans';color:${VC};letter-spacing:.12em;margin-bottom:12px">TAREFAS</div>` +
       TAREFAS.map((n) => `<div class="tf" style="display:flex;align-items:center;gap:12px;margin:9px 0;font:600 24px/1 'Instrument Sans';color:${CR}"><span class="cx" style="width:24px;height:24px;border-radius:6px;border:3px solid ${VC};display:flex;align-items:center;justify-content:center;font:700 18px/1 sans-serif;color:${VP}"></span>${n}</div>`).join(''));
     const caixas = [...lista.querySelectorAll('.cx')];
@@ -61,8 +61,8 @@
   // ---------------- faixa de legenda ----------------
   const faixa = div(ui, { left: '40px', top: '875px', width: '1000px', height: '180px', display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center' });
   const legendas = TM.L.map(([t0, txt], i) => {
-    const e = div(faixa, { left: 0, top: 0, width: '1000px', height: '180px', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0 30px', font: "700 58px/1.12 'Instrument Sans'", color: '#fff', letterSpacing: '0.01em' },
-      '<div>' + txt.replace(/\*(.+?)\*/g, `<span style="color:${DEST}">$1</span>`) + '</div>');
+    const e = div(faixa, { left: 0, top: 0, width: '1000px', height: '180px', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0 30px', font: "700 58px/1.12 'Instrument Sans'", color: VP, letterSpacing: '0.01em' },
+      '<div>' + txt.replace(/\*(.+?)\*/g, `<span style="color:${VS};background:${VC};padding:0 10px;border-radius:12px">$1</span>`) + '</div>');
     return { e, t0, t1: i + 1 < TM.L.length ? TM.L[i + 1][0] : T.s14 };
   });
 
@@ -134,20 +134,20 @@
     `<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="${VP}" stroke-width="3" stroke-linecap="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>CRESCENDO`);
 
   // ---------------- final ----------------
-  const fim = div(ui, { inset: 0, background: `radial-gradient(90% 60% at 50% 40%, ${VS} 0%, ${VP} 55%, ${FUNDO} 100%)`, overflow: 'hidden' });
+  const fim = div(ui, { inset: 0, background: `radial-gradient(90% 60% at 50% 40%, #FBF8F0 0%, ${CR} 70%)`, overflow: 'hidden' });
   div(fim, { left: '-200px', top: '1600px', width: '1600px', height: '90px', background: VC, opacity: 0.12, transform: 'rotate(-29.5deg)' });
-  const fLogo = div(fim, { left: '330px', top: '320px', width: '420px' }, `<img src="assets/seven-horizontal-branco.svg" style="width:420px;display:block">`);
-  const fTit = div(fim, { left: 0, top: '450px', width: '1080px', textAlign: 'center', font: "700 70px/1.08 'Instrument Sans'", color: '#fff', letterSpacing: '-0.01em' }, 'Pacote completo de<br>tráfego pago');
+  const fLogo = div(fim, { left: '330px', top: '320px', width: '420px' }, `<img src="assets/seven-horizontal-verde.svg" style="width:420px;display:block">`);
+  const fTit = div(fim, { left: 0, top: '450px', width: '1080px', textAlign: 'center', font: "700 70px/1.08 'Instrument Sans'", color: VP, letterSpacing: '-0.01em' }, 'Pacote completo de<br>tráfego pago');
   const fBen = div(fim, { left: '90px', top: '610px', width: '900px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '22px' },
-    BEN.map(([t, , ic]) => `<div class="fb" style="display:flex;align-items:center;gap:18px;padding:24px 22px;border-radius:24px;background:rgba(220,235,227,0.12);border:3px solid rgba(220,235,227,0.3)"><span style="flex:none;width:64px;height:64px;border-radius:18px;background:${VC};color:${VP};display:flex;align-items:center;justify-content:center"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ic}</svg></span><b style="font:700 34px/1.1 'Instrument Sans';color:#fff">${t}</b></div>`).join(''));
+    BEN.map(([t, , ic]) => `<div class="fb" style="display:flex;align-items:center;gap:18px;padding:24px 22px;border-radius:24px;background:#fff;border:3px solid ${VC};box-shadow:0 10px 30px rgba(4,61,45,0.08)"><span style="flex:none;width:64px;height:64px;border-radius:18px;background:${VC};color:${VP};display:flex;align-items:center;justify-content:center"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ic}</svg></span><b style="font:700 34px/1.1 'Instrument Sans';color:${VP}">${t}</b></div>`).join(''));
   const fBens = [...fBen.querySelectorAll('.fb')];
-  const fPreco = div(fim, { left: 0, top: '930px', width: '1080px', textAlign: 'center', color: '#fff' },
-    `<div style="font:600 46px/1 'Instrument Sans';color:${VC}">por apenas</div><div style="font:700 230px/1 'Instrument Sans';letter-spacing:-0.04em;margin-top:6px">R$ 750<span style="font:700 70px/1 'Instrument Sans';letter-spacing:0;color:${VC}">/mês</span></div>`);
+  const fPreco = div(fim, { left: 0, top: '930px', width: '1080px', textAlign: 'center', color: VP },
+    `<div style="font:600 46px/1 'Instrument Sans';color:${VS}">por apenas</div><div style="font:700 230px/1 'Instrument Sans';letter-spacing:-0.04em;margin-top:6px">R$ 750<span style="font:700 70px/1 'Instrument Sans';letter-spacing:0;color:${VS}">/mês</span></div>`);
   const fReaj = div(fim, { left: 0, top: '1225px', width: '1080px', display: 'flex', justifyContent: 'center' },
-    `<div style="padding:18px 34px;border-radius:999px;background:${VC};color:${VP};font:700 40px/1 'Instrument Sans'">reajuste só após o 1º trimestre</div>`);
+    `<div style="padding:18px 34px;border-radius:999px;background:${VP};color:${CR};font:700 40px/1 'Instrument Sans'">reajuste só após o 1º trimestre</div>`);
   const fCta = div(fim, { left: 0, top: '1335px', width: '1080px', display: 'flex', justifyContent: 'center' },
     `<div style="display:flex;align-items:center;gap:22px;padding:30px 60px;border-radius:999px;background:${ZAP};color:#fff;font:700 58px/1 'Instrument Sans';box-shadow:0 18px 40px rgba(0,0,0,0.3)"><svg width="62" height="62" viewBox="0 0 32 32" fill="#fff"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.8 2 6.8L3.3 29l6.6-1.7c1.9 1 4 1.6 6.1 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3z"/></svg>CHAMA NO WHATSAPP</div>`);
-  const fNota = div(fim, { left: 0, top: '1490px', width: '1080px', textAlign: 'center', font: "500 30px/1.3 'Instrument Sans'", color: VC, opacity: 0.85 }, '+ verba de anúncios (paga direto na plataforma)');
+  const fNota = div(fim, { left: 0, top: '1490px', width: '1080px', textAlign: 'center', font: "500 30px/1.3 'Instrument Sans'", color: '#5A6660', opacity: 0.85 }, '+ verba de anúncios (paga direto na plataforma)');
 
   // ---------------- animação ----------------
   const fmtHora = (m) => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(Math.floor(m % 60)).padStart(2, '0')}`;
@@ -165,9 +165,9 @@
     const boca = sv(grp, 'path', { fill: 'none', stroke: VP, 'stroke-width': 3.5, 'stroke-linecap': 'round' });
     // objetos
     const caixa = sv(grp, 'g', {}); sv(caixa, 'rect', { x: -28, y: -24, width: 56, height: 46, rx: 4, fill: '#D8B57C' }); sv(caixa, 'rect', { x: -5, y: -24, width: 10, height: 46, fill: '#B48F55' });
-    const cel = sv(grp, 'rect', { x: -9, y: -16, width: 18, height: 32, rx: 4, fill: '#0E1F1A', stroke: VC, 'stroke-width': 3 });
+    const cel = sv(grp, 'rect', { x: -9, y: -16, width: 18, height: 32, rx: 4, fill: '#101312', stroke: VC, 'stroke-width': 3 });
     const papel = sv(grp, 'g', {}); sv(papel, 'rect', { x: -22, y: -30, width: 44, height: 56, rx: 3, fill: '#fff' }); const tp = sv(papel, 'text', { x: 0, y: 6, 'text-anchor': 'middle', 'font-family': 'Instrument Sans', 'font-weight': 700, 'font-size': 20, fill: ALERTA }); tp.textContent = 'R$';
-    const cam = sv(grp, 'g', {}); sv(cam, 'rect', { x: -26, y: -18, width: 52, height: 36, rx: 6, fill: '#0E1F1A', stroke: VC, 'stroke-width': 3 }); sv(cam, 'circle', { cx: 18, cy: 0, r: 10, fill: '#1A6B53', stroke: VC, 'stroke-width': 3 });
+    const cam = sv(grp, 'g', {}); sv(cam, 'rect', { x: -26, y: -18, width: 52, height: 36, rx: 6, fill: '#101312', stroke: VC, 'stroke-width': 3 }); sv(cam, 'circle', { cx: 18, cy: 0, r: 10, fill: '#48504C', stroke: VC, 'stroke-width': 3 });
     const pens = sv(grp, 'g', {});
     [[0, 0, 7], [16, -22, 10]].forEach(([x, y, r]) => sv(pens, 'circle', { cx: x, cy: y, r, fill: CR }));
     sv(pens, 'circle', { cx: 44, cy: -62, r: 30, fill: CR });
@@ -330,7 +330,9 @@
     const troca = (c) => Math.max(0, 1 - Math.abs(t - c) / 0.25); // esmaece 0,25 s antes e depois da troca
     const dip = 1 - Math.max(troca(T.s7), troca(T.s13));
     const desl = (t >= T.s7 - 0.25 && t < T.s7 + 0.25) ? (t < T.s7 ? 0 : 40 * (1 - (t - T.s7) / 0.25)) : 0;
-    A.box.style.opacity = (focoA * (1 - sobe) * dip).toFixed(3); B.box.style.opacity = (S.mix(focoB, 1, sobe) * dip).toFixed(3);
+    A.box.style.opacity = ((1 - sobe) * dip).toFixed(3); B.box.style.opacity = dip.toFixed(3);
+    const br = (f) => (f >= 1 ? 'none' : `brightness(${S.mix(0.42, 1, (f - 0.35) / 0.65).toFixed(3)})`);
+    A.box.style.filter = br(focoA); B.box.style.filter = br(sobe ? 1 : focoB);
     vis(A.box, t < T.s14); vis(B.box, t < T.s14); vis(faixa, t < T.s14);
     // entrada dos painéis
     const ent = seg(t, 0, 0.8);
@@ -358,9 +360,9 @@
     const verde = seg(t, K.temSeven, 0.8, 'power2.out');
     B.luz.style.background = `radial-gradient(60% 80% at 50% 0%, rgba(${Math.round(S.mix(243, 111, verde))},${Math.round(S.mix(239, 214, verde))},${Math.round(S.mix(227, 160, verde))},${(0.30 + 0.15 * verde).toFixed(2)}) 0%, rgba(111,214,160,0) 70%)`;
     B.lamp.style.background = verde > 0.5 ? DEST : CR;
-    B.moldura.style.borderColor = verde > 0.5 ? DEST : VS;
+    B.moldura.style.borderColor = verde > 0.5 ? DEST : '#2E3431';
     B.moldura.style.boxShadow = verde > 0 ? `0 0 ${(60 * verde).toFixed(0)}px rgba(111,214,160,${(0.35 * verde).toFixed(2)})` : 'none';
-    B.tab.style.background = verde > 0.5 ? DEST : VS; B.tab.style.color = verde > 0.5 ? VP : CR;
+    B.tab.style.background = verde > 0.5 ? VS : '#2E3431'; B.tab.style.color = CR;
 
     // ---- legendas
     legendas.forEach((l) => {
