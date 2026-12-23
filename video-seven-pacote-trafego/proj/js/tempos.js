@@ -1,25 +1,7 @@
-// Tempos do vídeo (s). Estimados; depois são trocados pelos tempos reais da locução (ferramentas/tempos.py).
+// Tempos sincronizados com a locução (Marianne, acelerada 15%).
 window.TEMPOS = {
-  FIM: 78,
-  S: { s1: 0, s2: 8.0, s3: 13.0, s4: 20.0, s5: 23.0, s6: 27.5, s7: 33.5, s8: 39.0, s9: 43.5, s10: 47.8, s11: 51.5, s12: 59.0, s13: 63.0, s14: 70.0 },
-  // legendas da faixa central: [início, texto]; *palavra* = destaque
-  L: [
-    [0.1, 'DOIS PEQUENOS *NEGÓCIOS*'], [2.0, 'CLIENTES PRA *ATENDER*'], [3.4, 'CONTAS PRA *PAGAR*'], [4.6, 'PRODUTOS PRA *VENDER*'],
-    [5.9, 'E OS DOIS PRECISAM *DIVULGAR*'],
-    [8.0, 'NO PRIMEIRO, O DONO FAZ *TUDO SOZINHO*'], [10.0, 'ATENDE, RESPONDE, ORGANIZA E *RESOLVE*'],
-    [13.0, 'QUANDO SOBRA UM TEMPO PRO *MARKETING*'], [15.6, 'NÃO SABE *O QUE POSTAR*'], [17.5, 'NÃO SABE *POR ONDE COMEÇAR*'],
-    [20.0, 'O DIA *TERMINA*'], [21.4, 'O MARKETING FICA *PRA AMANHÃ*'],
-    [23.0, 'ELE TRABALHA, *TRABALHA*'], [25.0, 'ATÉ QUE O WHATSAPP FICA *VAZIO*'],
-    [27.5, 'SEM ANÚNCIO COM *CONSTÂNCIA*'], [29.2, 'SEM *PREVISIBILIDADE*'], [30.6, 'SEM *RECORRÊNCIA* DE CLIENTES'], [32.2, 'O MOVIMENTO *CAI*'],
-    [33.5, 'NO SEGUNDO, OS *MESMOS DESAFIOS*'], [36.0, 'MAS EXISTE UMA *DIFERENÇA*'], [37.6, 'ELE TEM A *SEVEN*'],
-    [39.0, '*ESTRATÉGIA*'], [40.6, 'PRA QUEM, O QUE E *QUANTO INVESTIR*'],
-    [43.5, '*GESTÃO E OTIMIZAÇÃO*'], [45.4, 'TODO DIA, DE OLHO NO *RESULTADO*'],
-    [47.8, '*CRIATIVOS*'], [49.0, 'MOTION E *ARTE ESTÁTICA*'],
-    [51.5, 'ASSESSORIA PRO *CONTEÚDO GRAVADO*'], [54.0, 'IDEIAS, *COPYS* E *ROTEIROS*'], [56.0, 'E O *PROFISSIONAL* PRA GRAVAR, SE PRECISAR'],
-    [59.0, 'ANÚNCIO RODANDO O *MÊS INTEIRO*'], [61.0, 'CLIENTE NOVO COM *RECORRÊNCIA*'],
-    [63.0, 'PERCEBE A *DIFERENÇA*?'], [64.8, 'UM TENTA RESOLVER *TUDO SOZINHO*'], [67.0, 'O OUTRO TEM A *SEVEN* NO CRESCIMENTO'],
-  ],
-  // instantes de apoio (palavras-chave), usados pelos grafismos
-  K: { msgs: 10.0, insta: 14.6, anuncio: 17.0, carimbo: 21.4, vazio: 25.6, previs: 29.2, recorr: 30.6, cai: 32.2, temSeven: 37.6,
-       ideias: 54.0, copys: 54.7, roteiros: 55.3, profissional: 56.6 },
+  FIM: 90.6,
+  S: {"s1": 0, "s2": 8.7, "s3": 15.29, "s4": 23.15, "s5": 25.9, "s6": 31.35, "s7": 37.87, "s8": 43.43, "s9": 48.22, "s10": 52.78, "s11": 57.03, "s12": 66.19, "s13": 71.15, "s14": 80.07},
+  L: [[0.1, "DOIS PEQUENOS *NEGÓCIOS*"], [2.65, "CLIENTES PRA *ATENDER*"], [3.9, "CONTAS PRA *PAGAR*"], [4.98, "PRODUTOS PRA *VENDER*"], [6.22, "E OS DOIS PRECISAM *DIVULGAR*"], [8.7, "NO PRIMEIRO, O DONO FAZ *TUDO SOZINHO*"], [11.29, "ATENDE, RESPONDE, ORGANIZA E *RESOLVE*"], [15.29, "QUANDO SOBRA UM TEMPO PRO *MARKETING*"], [18.35, "NÃO SABE *O QUE POSTAR*"], [20.25, "NÃO SABE *POR ONDE COMEÇAR*"], [23.15, "O DIA *TERMINA*"], [24.18, "O MARKETING FICA *PRA AMANHÃ*"], [25.9, "ELE TRABALHA, *TRABALHA*"], [28.46, "ATÉ QUE O WHATSAPP FICA *VAZIO*"], [31.35, "SEM ANÚNCIO COM *CONSTÂNCIA*"], [33.73, "SEM *PREVISIBILIDADE*"], [34.81, "SEM *RECORRÊNCIA* DE CLIENTES"], [36.55, "O MOVIMENTO *CAI*"], [37.87, "NO SEGUNDO, OS *MESMOS DESAFIOS*"], [40.65, "MAS EXISTE UMA *DIFERENÇA*"], [42.12, "ELE TEM A *SEVEN*"], [43.43, "*ESTRATÉGIA*"], [45.02, "PRA QUEM, O QUE E *QUANTO INVESTIR*"], [48.22, "*GESTÃO E OTIMIZAÇÃO*"], [50.64, "TODO DIA, DE OLHO NO *RESULTADO*"], [52.78, "*CRIATIVOS*"], [53.98, "MOTION E *ARTE ESTÁTICA*"], [57.03, "ASSESSORIA PRO *CONTEÚDO GRAVADO*"], [59.12, "IDEIAS, *COPYS* E *ROTEIROS*"], [60.74, "E O *PROFISSIONAL* PRA GRAVAR, SE PRECISAR"], [66.19, "ANÚNCIO RODANDO O *MÊS INTEIRO*"], [68.7, "CLIENTE NOVO COM *RECORRÊNCIA*"], [71.15, "PERCEBE A *DIFERENÇA*?"], [73.98, "UM TENTA RESOLVER *TUDO SOZINHO*"], [75.95, "O OUTRO TEM A *SEVEN* NO CRESCIMENTO"]],
+  K: {"msgs": 11.29, "insta": 17.61, "anuncio": 20.25, "carimbo": 24.18, "vazio": 30.76, "previs": 33.73, "recorr": 34.81, "cai": 36.55, "temSeven": 42.12, "ideias": 59.12, "copys": 59.55, "roteiros": 60.04, "profissional": 63.98},
 };
