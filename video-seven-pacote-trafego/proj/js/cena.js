@@ -12,7 +12,7 @@
     el.style.transform = `${base || ''} scale(${(S.mix(0.6, 1, i) * (1 - 0.3 * o)).toFixed(4)})`; return i;
   };
   const ui = document.getElementById('ui');
-  div(ui, { inset: 0, background: `radial-gradient(120% 70% at 50% 45%, #242927 0%, #141716 75%)` });
+  div(ui, { inset: 0, background: `radial-gradient(120% 70% at 50% 45%, #10211B 0%, #07100D 75%)` });
   // faixas diagonais da marca, bem sutis
   for (const [x, y] of [[-300, -200], [760, 900]]) div(ui, { left: x + 'px', top: y + 'px', width: '620px', height: '1800px', background: VS, opacity: 0.12, transform: 'skewX(-29.5deg)' });
 
@@ -20,36 +20,37 @@
   // ---------------- painéis ----------------
   function painel(top, rotulo) {
     const box = div(ui, { left: '140px', top: top + 'px', width: '1000px', height: '720px', transformOrigin: '0 0', transform: 'scale(0.8)' });
-    const moldura = div(box, { inset: 0, borderRadius: '34px', overflow: 'hidden', border: `4px solid #2E3431`, background: `linear-gradient(180deg, #2C302E 0%, #202422 78%, #181B1A 78%, #121413 100%)`, boxShadow: '0 24px 60px rgba(0,0,0,0.35)' });
-    const tab = div(box, { left: '50%', top: '-26px', transform: 'translateX(-50%)', padding: '12px 30px', borderRadius: '999px', background: '#2E3431', color: CR, font: "700 30px/1 'Instrument Sans'", letterSpacing: '0.12em', whiteSpace: 'nowrap', border: '3px solid #4A524E' }, rotulo);
+    const moldura = div(box, { inset: 0, borderRadius: '34px', overflow: 'hidden', border: `4px solid #6FD6A0`, background: `linear-gradient(180deg, #16291F 0%, #10201A 78%, #0B1612 78%, #08110E 100%)`, boxShadow: '0 0 0 2px rgba(111,214,160,0.25), 0 0 34px rgba(111,214,160,0.45)' });
+    const tab = div(box, { left: '50%', top: '-26px', transform: 'translateX(-50%)', padding: '12px 30px', borderRadius: '999px', background: '#07100D', color: '#6FD6A0', font: "700 30px/1 'Instrument Sans'", letterSpacing: '0.12em', whiteSpace: 'nowrap', border: '3px solid #6FD6A0', boxShadow: '0 0 18px rgba(111,214,160,0.55)' }, rotulo);
     // estante, mesa, monitor
-    div(moldura, { left: '60px', top: '300px', width: '210px', height: '10px', background: '#3B413E', borderRadius: '4px' });
-    div(moldura, { left: '60px', top: '380px', width: '210px', height: '10px', background: '#3B413E', borderRadius: '4px' });
-    [[80, 252, 40, 48], [130, 262, 30, 38], [175, 246, 52, 54], [90, 330, 60, 50], [170, 340, 38, 40]].forEach(([x, y, w, h]) => div(moldura, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px', background: '#4A524E', borderRadius: '6px' }));
-    const luz = div(moldura, { left: '230px', top: '40px', width: '540px', height: '560px', background: 'radial-gradient(60% 80% at 50% 0%, rgba(243,239,227,0.30) 0%, rgba(243,239,227,0) 70%)', clipPath: 'polygon(42% 0, 58% 0, 100% 100%, 0 100%)' });
-    div(moldura, { left: '492px', top: '0', width: '4px', height: '40px', background: '#3B413E' });
+    div(moldura, { left: '60px', top: '300px', width: '210px', height: '10px', background: '#2E4A40', borderRadius: '4px' });
+    div(moldura, { left: '60px', top: '380px', width: '210px', height: '10px', background: '#2E4A40', borderRadius: '4px' });
+    [[80, 252, 40, 48], [130, 262, 30, 38], [175, 246, 52, 54], [90, 330, 60, 50], [170, 340, 38, 40]].forEach(([x, y, w, h]) => div(moldura, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px', background: '#56786B', borderRadius: '6px' }));
+    const luz = div(moldura, { left: '230px', top: '40px', width: '540px', height: '560px', background: 'radial-gradient(60% 80% at 50% 0%, rgba(255,226,160,0.62) 0%, rgba(255,226,160,0) 72%)', clipPath: 'polygon(42% 0, 58% 0, 100% 100%, 0 100%)' });
+    div(moldura, { left: '492px', top: '0', width: '4px', height: '40px', background: '#2E4A40' });
     const lamp = div(moldura, { left: '462px', top: '36px', width: '64px', height: '22px', borderRadius: '32px 32px 6px 6px', background: CR });
-    div(moldura, { left: '300px', top: '470px', width: '430px', height: '18px', background: '#48504C', borderRadius: '6px' });
-    div(moldura, { left: '318px', top: '488px', width: '12px', height: '90px', background: '#3B413E' });
-    div(moldura, { left: '700px', top: '488px', width: '12px', height: '90px', background: '#3B413E' });
-    const tela = div(moldura, { left: '480px', top: '320px', width: '210px', height: '130px', background: '#101312', border: `6px solid #48504C`, borderRadius: '10px', overflow: 'hidden' });
-    for (let i = 0; i < 4; i++) div(tela, { left: '16px', top: (18 + i * 24) + 'px', width: (120 - i * 18) + 'px', height: '10px', background: 'rgba(243,239,227,0.22)', borderRadius: '5px' });
-    div(moldura, { left: '574px', top: '456px', width: '22px', height: '16px', background: '#48504C' });
+    div(moldura, { left: '300px', top: '470px', width: '430px', height: '18px', background: '#3F5F53', borderRadius: '6px' });
+    div(moldura, { left: '318px', top: '488px', width: '12px', height: '90px', background: '#2E4A40' });
+    div(moldura, { left: '700px', top: '488px', width: '12px', height: '90px', background: '#2E4A40' });
+    const tela = div(moldura, { left: '480px', top: '320px', width: '210px', height: '130px', background: '#0B1712', border: `6px solid #3F5F53`, borderRadius: '10px', overflow: 'hidden' });
+    for (let i = 0; i < 4; i++) div(tela, { left: '16px', top: (18 + i * 24) + 'px', width: (120 - i * 18) + 'px', height: '10px', background: 'rgba(111,214,160,0.75)', borderRadius: '5px' });
+    div(moldura, { left: '574px', top: '456px', width: '22px', height: '16px', background: '#3F5F53' });
     const telaSeven = div(tela, { inset: 0, background: VS, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: 0 }, '<img src="assets/seven-simbolo-verde-claro.svg" style="height:78px;display:block">');
     // porta da loja
-    const porta = div(moldura, { left: '858px', top: '318px', width: '112px', height: '258px', background: '#0C0E0D', border: '7px solid #3B413E', borderBottom: 'none', borderRadius: '8px 8px 0 0', overflow: 'hidden' });
+    const porta = div(moldura, { left: '858px', top: '318px', width: '112px', height: '258px', background: '#0C0E0D', border: '7px solid #2E4A40', borderBottom: 'none', borderRadius: '8px 8px 0 0', overflow: 'hidden' });
     div(porta, { left: '10px', top: '14px', width: '78px', height: '90px', background: 'linear-gradient(180deg,#2C302E,#0C0E0D)' });
-    const folha = div(porta, { inset: 0, background: '#3B413E', transformOrigin: '100% 50%' });
-    div(folha, { left: '12px', top: '18px', width: '74px', height: '86px', border: '4px solid #3B413E', borderRadius: '6px' });
+    const folha = div(porta, { inset: 0, background: '#2E4A40', transformOrigin: '100% 50%' });
+    div(folha, { left: '12px', top: '18px', width: '74px', height: '86px', border: '4px solid #2E4A40', borderRadius: '6px' });
     div(folha, { left: '14px', top: '128px', width: '14px', height: '14px', borderRadius: '50%', background: CR });
     // relógio e tarefas
-    const relogio = div(moldura, { right: '26px', top: '22px', padding: '10px 18px', borderRadius: '14px', background: 'rgba(0,0,0,0.42)', color: CR, font: "700 30px/1 'Instrument Sans'", letterSpacing: '0.04em' }, '08:00');
+    const relogio = div(moldura, { right: '26px', top: '22px', padding: '10px 18px', borderRadius: '14px', background: 'rgba(4,14,10,0.78)', color: CR, font: "700 30px/1 'Instrument Sans'", letterSpacing: '0.04em' }, '08:00');
     const TAREFAS = ['Atendimento', 'Pedidos', 'Estoque', 'Financeiro', 'Marketing'];
-    const lista = div(moldura, { left: '26px', top: '22px', width: '250px', padding: '16px 18px', borderRadius: '16px', background: 'rgba(0,0,0,0.42)' },
+    const lista = div(moldura, { left: '26px', top: '22px', width: '250px', padding: '16px 18px', borderRadius: '16px', background: 'rgba(4,14,10,0.78)' },
       `<div style="font:700 20px/1 'Instrument Sans';color:${VC};letter-spacing:.12em;margin-bottom:12px">TAREFAS</div>` +
       TAREFAS.map((n) => `<div class="tf" style="display:flex;align-items:center;gap:12px;margin:9px 0;font:600 24px/1 'Instrument Sans';color:${CR}"><span class="cx" style="width:24px;height:24px;border-radius:6px;border:3px solid ${VC};display:flex;align-items:center;justify-content:center;font:700 18px/1 sans-serif;color:${VP}"></span>${n}</div>`).join(''));
     const caixas = [...lista.querySelectorAll('.cx')];
     const escuro = div(moldura, { inset: 0, background: '#000', opacity: 0, pointerEvents: 'none' });
+    div(moldura, { inset: 0, background: 'repeating-linear-gradient(0deg, rgba(0,0,0,0.13) 0 2px, transparent 2px 4px)', pointerEvents: 'none' });
     const camada = div(moldura, { inset: 0 }); // grafismos do painel
     return { box, moldura, tab, luz, lamp, relogio, caixas, escuro, camada, folha, telaSeven };
   }
@@ -61,7 +62,7 @@
   // ---------------- faixa de legenda ----------------
   const faixa = div(ui, { left: '40px', top: '875px', width: '1000px', height: '180px', display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center' });
   const legendas = TM.L.map(([t0, txt], i) => {
-    const e = div(faixa, { left: 0, top: 0, width: '1000px', height: '180px', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0 30px', font: "700 58px/1.12 'Instrument Sans'", color: CR, letterSpacing: '0.01em' },
+    const e = div(faixa, { left: 0, top: 0, width: '1000px', height: '180px', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0 30px', font: "700 58px/1.12 'Instrument Sans'", color: '#fff', letterSpacing: '0.01em' },
       '<div>' + txt.replace(/\*(.+?)\*/g, `<span style="color:#fff;background:${VS};padding:0 10px;border-radius:12px">$1</span>`) + '</div>');
     return { e, t0, t1: i + 1 < TM.L.length ? TM.L[i + 1][0] : T.s14 };
   });
@@ -158,16 +159,18 @@
   const cl = (v) => Math.max(0, Math.min(1, v));
   function figura(g, cor) {
     const grp = sv(g, 'g', {});
+    const ct = sv(grp, 'path', { fill: 'none', stroke: '#050B08', 'stroke-width': 16, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+    const cf = sv(grp, 'path', { fill: 'none', stroke: '#050B08', 'stroke-width': 16, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
     const tras = sv(grp, 'path', { fill: 'none', stroke: cor, 'stroke-width': 9, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: 0.7 });
     const frente = sv(grp, 'path', { fill: 'none', stroke: cor, 'stroke-width': 9, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
-    const cab = sv(grp, 'circle', { r: 30, fill: cor });
+    const cab = sv(grp, 'circle', { r: 30, fill: cor, stroke: '#050B08', 'stroke-width': 3.5 });
     const o1 = sv(grp, 'circle', { r: 3.8, fill: VP }), o2 = sv(grp, 'circle', { r: 3.8, fill: VP });
     const boca = sv(grp, 'path', { fill: 'none', stroke: VP, 'stroke-width': 3.5, 'stroke-linecap': 'round' });
     // objetos
     const caixa = sv(grp, 'g', {}); sv(caixa, 'rect', { x: -28, y: -24, width: 56, height: 46, rx: 4, fill: '#D8B57C' }); sv(caixa, 'rect', { x: -5, y: -24, width: 10, height: 46, fill: '#B48F55' });
-    const cel = sv(grp, 'rect', { x: -9, y: -16, width: 18, height: 32, rx: 4, fill: '#101312', stroke: VC, 'stroke-width': 3 });
+    const cel = sv(grp, 'rect', { x: -9, y: -16, width: 18, height: 32, rx: 4, fill: '#0B1712', stroke: VC, 'stroke-width': 3 });
     const papel = sv(grp, 'g', {}); sv(papel, 'rect', { x: -22, y: -30, width: 44, height: 56, rx: 3, fill: '#fff' }); const tp = sv(papel, 'text', { x: 0, y: 6, 'text-anchor': 'middle', 'font-family': 'Instrument Sans', 'font-weight': 700, 'font-size': 20, fill: ALERTA }); tp.textContent = 'R$';
-    const cam = sv(grp, 'g', {}); sv(cam, 'rect', { x: -26, y: -18, width: 52, height: 36, rx: 6, fill: '#101312', stroke: VC, 'stroke-width': 3 }); sv(cam, 'circle', { cx: 18, cy: 0, r: 10, fill: '#48504C', stroke: VC, 'stroke-width': 3 });
+    const cam = sv(grp, 'g', {}); sv(cam, 'rect', { x: -26, y: -18, width: 52, height: 36, rx: 6, fill: '#0B1712', stroke: VC, 'stroke-width': 3 }); sv(cam, 'circle', { cx: 18, cy: 0, r: 10, fill: '#3F5F53', stroke: VC, 'stroke-width': 3 });
     const pens = sv(grp, 'g', {});
     [[0, 0, 7], [16, -22, 10]].forEach(([x, y, r]) => sv(pens, 'circle', { cx: x, cy: y, r, fill: CR }));
     sv(pens, 'circle', { cx: 44, cy: -62, r: 30, fill: CR });
@@ -187,8 +190,10 @@
       const braco = (a) => { const a0 = a[0] * RAD + l; const e = [sh[0] + f * Math.sin(a0) * L1, sh[1] + Math.cos(a0) * L1]; const b = a0 + a[1] * RAD; return [e, [e[0] + f * Math.sin(b) * L2, e[1] + Math.cos(b) * L2]]; };
       const bf = braco(p.aF), bb = braco(p.aB);
       const ht = l + p.tilt * RAD; const hc = [neck[0] + f * Math.sin(ht) * 34, neck[1] - Math.cos(ht) * 34];
-      tras.setAttribute('d', `M${P2(sh)} L${P2(bb[0])} L${P2(bb[1])} M${P2(hip)} L${P2(add([0, 0], pb[0]))} L${P2(add([0, 0], pb[1]))}`);
-      frente.setAttribute('d', `M${P2(hip)} L${P2(neck)} M${P2(sh)} L${P2(bf[0])} L${P2(bf[1])} M${P2(hip)} L${P2(add([0, 0], pf[0]))} L${P2(add([0, 0], pf[1]))}`);
+      const dT = `M${P2(sh)} L${P2(bb[0])} L${P2(bb[1])} M${P2(hip)} L${P2(add([0, 0], pb[0]))} L${P2(add([0, 0], pb[1]))}`;
+      tras.setAttribute('d', dT); ct.setAttribute('d', dT);
+      const dF = `M${P2(hip)} L${P2(neck)} M${P2(sh)} L${P2(bf[0])} L${P2(bf[1])} M${P2(hip)} L${P2(add([0, 0], pf[0]))} L${P2(add([0, 0], pf[1]))}`;
+      frente.setAttribute('d', dF); cf.setAttribute('d', dF);
       cab.setAttribute('cx', hc[0]); cab.setAttribute('cy', hc[1]);
       const ey = hc[1] - 3 + p.tilt * 0.15;
       o1.setAttribute('cx', hc[0] + f * 3); o1.setAttribute('cy', ey); o2.setAttribute('cx', hc[0] + f * 17); o2.setAttribute('cy', ey);
@@ -358,11 +363,11 @@
     const cinza = seg(t, T.s13, 0.8, 'power2.out');
     A.moldura.style.filter = cinza > 0 ? `grayscale(${cinza.toFixed(2)})` : 'none';
     const verde = seg(t, K.temSeven, 0.8, 'power2.out');
-    B.luz.style.background = `radial-gradient(60% 80% at 50% 0%, rgba(${Math.round(S.mix(243, 111, verde))},${Math.round(S.mix(239, 214, verde))},${Math.round(S.mix(227, 160, verde))},${(0.30 + 0.15 * verde).toFixed(2)}) 0%, rgba(111,214,160,0) 70%)`;
+    B.luz.style.background = `radial-gradient(60% 80% at 50% 0%, rgba(${Math.round(S.mix(255, 111, verde))},${Math.round(S.mix(222, 214, verde))},${Math.round(S.mix(150, 160, verde))},${(0.62 + 0.05 * verde).toFixed(2)}) 0%, rgba(111,214,160,0) 70%)`;
     B.lamp.style.background = verde > 0.5 ? DEST : CR;
-    B.moldura.style.borderColor = verde > 0.5 ? DEST : '#2E3431';
-    B.moldura.style.boxShadow = verde > 0 ? `0 0 ${(60 * verde).toFixed(0)}px rgba(111,214,160,${(0.35 * verde).toFixed(2)})` : 'none';
-    B.tab.style.background = verde > 0.5 ? VS : '#2E3431'; B.tab.style.color = CR;
+    B.moldura.style.borderColor = DEST;
+    B.moldura.style.boxShadow = `0 0 0 2px rgba(111,214,160,0.25), 0 0 ${(34 + 40 * verde).toFixed(0)}px rgba(111,214,160,${(0.45 + 0.25 * verde).toFixed(2)})`;
+    B.tab.style.background = verde > 0.5 ? DEST : '#07100D'; B.tab.style.color = verde > 0.5 ? VP : DEST;
 
     // ---- legendas
     legendas.forEach((l) => {
