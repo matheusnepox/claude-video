@@ -1,0 +1,366 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>*{margin:0;padding:0;box-sizing:border-box} body{background:#111;font-family:'Instrument Sans',sans-serif;color:#fff}
+section{position:relative;overflow:hidden;margin-bottom:40px}
+.topo{position:absolute;top:64px;left:390px;z-index:2}
+.faixas::before,.faixas::after{content:'';position:absolute;width:640px;height:1700px;background:#DCEBE3;opacity:.06;transform:skewX(-29.5deg)}
+.faixas::before{left:-260px;top:-300px} .faixas::after{left:780px;top:700px}
+.trio{position:relative;width:1080px;height:100%;transform-origin:50% 0}
+.bloco{position:absolute;left:0;width:100%;text-align:center;padding:0 70px}
+.sub{font-weight:500;font-size:50px;color:#F3EFE3;line-height:1.2}
+.tit{font-weight:700;font-size:100px;line-height:1.02;letter-spacing:-.02em;margin-bottom:22px}
+.preco{font-weight:700;font-size:250px;line-height:1;color:#DCEBE3;letter-spacing:-.035em;margin:4px 0 6px}
+.cada{font-weight:500;font-size:56px;color:#F3EFE3;margin-bottom:30px} .cada b{color:#fff;font-weight:700}
+.pilulas{display:flex;gap:22px;justify-content:center;margin-bottom:40px}
+.pil{background:#DCEBE3;color:#043D2D;font-weight:700;font-size:44px;padding:16px 34px 18px;border-radius:999px;letter-spacing:.02em;white-space:nowrap}
+.cta{display:inline-flex;align-items:center;gap:20px;background:#F3EFE3;color:#043D2D;font-weight:700;font-size:54px;padding:26px 54px 28px;border-radius:999px;letter-spacing:.02em}
+.lista{display:flex;flex-direction:column;gap:22px;text-align:left;margin:0 auto 34px;max-width:880px}
+.lista div{display:flex;gap:24px;align-items:center;font-size:44px;line-height:1.2;color:#F3EFE3}
+.lista i{font-style:normal;flex:none;width:64px;height:64px;border-radius:50%;background:#DCEBE3;color:#043D2D;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:38px}
+.lista b{color:#fff}
+.linha-preco{font-size:58px;font-weight:500;margin-bottom:34px;color:#F3EFE3} .linha-preco b{font-weight:700;color:#DCEBE3;font-size:72px}
+.selo{position:absolute;width:190px;height:190px;border-radius:50%;background:#DCEBE3;color:#043D2D;font-weight:700;font-size:58px;line-height:.95;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transform:rotate(12deg);box-shadow:0 16px 40px rgba(0,0,0,.3)}
+.selo small{font-size:34px;font-weight:600}
+.usos{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.usos span{background:rgba(220,235,227,.12);border:3px solid rgba(220,235,227,.35);border-radius:34px;padding:46px 20px;display:flex;flex-direction:column;align-items:center}
+.usos b{font-size:58px} .usos small{font-size:32px;color:#DCEBE3;margin-top:10px}
+section[id$="-stories"] .usos span{padding:56px 20px}</style></head><body>
+<section id="bones-a-feed" style="width:1080px;height:1350px;background:#07583F"><div class="faixas"></div><div class="topo"><img src="../../manual-seven/logo/svg/seven-horizontal-branco.svg" style="width:300px"></div>
+ <div style="position:absolute;left:0;top:150px;width:1080px;height:520px"><div class="trio" style="transform:scale(0.92)">
+  <div style="position:absolute;left:40px;top:70px"><svg width="430" viewBox="0 0 600 470" style="transform:rotate(-8deg);overflow:visible">
+ <defs>
+  <pattern id="telab1" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+   <rect width="14" height="14" fill="#2a2a2a"/><circle cx="7" cy="7" r="3.4" fill="#000" opacity=".55"/></pattern>
+  <linearGradient id="frb1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#F7F5EF"/><stop offset="1" stop-color="#cfcabd"/></linearGradient>
+  <linearGradient id="abb1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1b1b"/><stop offset="1" stop-color="#021f17"/></linearGradient>
+  <radialGradient id="sbb1" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+ </defs>
+ <ellipse cx="300" cy="440" rx="250" ry="26" fill="url(#sbb1)"/>
+ <!-- tela (parte de trás) -->
+ <path d="M300 70 C420 70 515 150 530 270 L535 330 C470 345 400 350 330 348 L300 80 Z" fill="url(#telab1)"/>
+ <path d="M300 70 C420 70 515 150 530 270 L535 330" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="3"/>
+ <!-- frente de espuma -->
+ <path d="M300 70 C200 70 110 140 92 260 L86 335 C170 352 260 356 340 350 C348 250 335 140 300 70 Z" fill="url(#frb1)"/>
+ <path d="M300 70 C330 140 345 250 340 350" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="3"/>
+ <!-- botão do topo e costuras -->
+ <ellipse cx="300" cy="72" rx="20" ry="9" fill="#1b1b1b"/>
+ <path d="M100 330 C180 345 260 350 338 344" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="3" stroke-dasharray="7 6"/>
+ <!-- logo na frente (DTF) -->
+ <image href="../../manual-seven/logo/svg/seven-simbolo-verde.svg" x="148" y="160" width="150" height="138" preserveAspectRatio="xMidYMid meet" transform="rotate(-3 223 229) skewY(2)"/>
+ <!-- aba -->
+ <path d="M70 330 C40 345 18 372 30 392 C60 420 220 430 330 412 C390 402 420 380 405 360 C330 368 200 360 70 330 Z" fill="url(#abb1)"/>
+ <path d="M60 343 C150 370 280 378 398 366" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="3" stroke-dasharray="7 6"/>
+</svg></div>
+  <div style="position:absolute;left:520px;top:80px"><svg width="430" viewBox="0 0 600 470" style="transform:rotate(7deg);overflow:visible">
+ <defs>
+  <pattern id="telab3" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+   <rect width="14" height="14" fill="#043D2D"/><circle cx="7" cy="7" r="3.4" fill="#000" opacity=".55"/></pattern>
+  <linearGradient id="frb3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#F7F5EF"/><stop offset="1" stop-color="#cfcabd"/></linearGradient>
+  <linearGradient id="abb3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#043D2D"/><stop offset="1" stop-color="#021f17"/></linearGradient>
+  <radialGradient id="sbb3" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+ </defs>
+ <ellipse cx="300" cy="440" rx="250" ry="26" fill="url(#sbb3)"/>
+ <!-- tela (parte de trás) -->
+ <path d="M300 70 C420 70 515 150 530 270 L535 330 C470 345 400 350 330 348 L300 80 Z" fill="url(#telab3)"/>
+ <path d="M300 70 C420 70 515 150 530 270 L535 330" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="3"/>
+ <!-- frente de espuma -->
+ <path d="M300 70 C200 70 110 140 92 260 L86 335 C170 352 260 356 340 350 C348 250 335 140 300 70 Z" fill="url(#frb3)"/>
+ <path d="M300 70 C330 140 345 250 340 350" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="3"/>
+ <!-- botão do topo e costuras -->
+ <ellipse cx="300" cy="72" rx="20" ry="9" fill="#043D2D"/>
+ <path d="M100 330 C180 345 260 350 338 344" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="3" stroke-dasharray="7 6"/>
+ <!-- logo na frente (DTF) -->
+ <image href="../../manual-seven/logo/svg/seven-simbolo-verde.svg" x="148" y="160" width="150" height="138" preserveAspectRatio="xMidYMid meet" transform="rotate(-3 223 229) skewY(2)"/>
+ <!-- aba -->
+ <path d="M70 330 C40 345 18 372 30 392 C60 420 220 430 330 412 C390 402 420 380 405 360 C330 368 200 360 70 330 Z" fill="url(#abb3)"/>
+ <path d="M60 343 C150 370 280 378 398 366" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="3" stroke-dasharray="7 6"/>
+</svg></div>
+  <div style="position:absolute;left:250px;top:20px"><svg width="520" viewBox="0 0 600 470" style="transform:rotate(0deg);overflow:visible">
+ <defs>
+  <pattern id="telab2" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+   <rect width="14" height="14" fill="#1d1d1d"/><circle cx="7" cy="7" r="3.4" fill="#000" opacity=".55"/></pattern>
+  <linearGradient id="frb2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#F7F5EF"/><stop offset="1" stop-color="#cfcabd"/></linearGradient>
+  <linearGradient id="abb2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#043D2D"/><stop offset="1" stop-color="#021f17"/></linearGradient>
+  <radialGradient id="sbb2" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+ </defs>
+ <ellipse cx="300" cy="440" rx="250" ry="26" fill="url(#sbb2)"/>
+ <!-- tela (parte de trás) -->
+ <path d="M300 70 C420 70 515 150 530 270 L535 330 C470 345 400 350 330 348 L300 80 Z" fill="url(#telab2)"/>
+ <path d="M300 70 C420 70 515 150 530 270 L535 330" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="3"/>
+ <!-- frente de espuma -->
+ <path d="M300 70 C200 70 110 140 92 260 L86 335 C170 352 260 356 340 350 C348 250 335 140 300 70 Z" fill="url(#frb2)"/>
+ <path d="M300 70 C330 140 345 250 340 350" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="3"/>
+ <!-- botão do topo e costuras -->
+ <ellipse cx="300" cy="72" rx="20" ry="9" fill="#043D2D"/>
+ <path d="M100 330 C180 345 260 350 338 344" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="3" stroke-dasharray="7 6"/>
+ <!-- logo na frente (DTF) -->
+ <image href="../../manual-seven/logo/svg/seven-simbolo-verde.svg" x="148" y="160" width="150" height="138" preserveAspectRatio="xMidYMid meet" transform="rotate(-3 223 229) skewY(2)"/>
+ <!-- aba -->
+ <path d="M70 330 C40 345 18 372 30 392 C60 420 220 430 330 412 C390 402 420 380 405 360 C330 368 200 360 70 330 Z" fill="url(#abb2)"/>
+ <path d="M60 343 C150 370 280 378 398 366" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="3" stroke-dasharray="7 6"/>
+</svg></div></div></div>
+ <div class="bloco" style="top:690px"><div class="sub">15 bonés trucker com a sua logo por</div>
+  <div class="preco">R$ 450</div>
+  <div class="cada">sai <b>R$ 30</b> cada</div>
+  <div class="pilulas"><span class="pil">PACOTE COM 15</span><span class="pil">LOGO EM DTF TÊXTIL</span></div><div class="cta"><svg width="56" height="56" viewBox="0 0 32 32" fill="#043D2D"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.8 2 6.8L3.3 29l6.6-1.7c1.9 1 4 1.6 6.1 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-3.9 1 1-3.8-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.3 10 10.1 5.3 16 5.3S26.7 10 26.7 15.8 21.9 26.4 16 26.4zm5.9-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6-.1-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>CHAMA NO WHATSAPP</div></div></section>
+<section id="bones-a-stories" style="width:1080px;height:1920px;background:#07583F"><div class="faixas"></div><div class="topo"><img src="../../manual-seven/logo/svg/seven-horizontal-branco.svg" style="width:300px"></div>
+ <div class="tit" style="position:absolute;top:210px;width:100%;text-align:center">Bonés trucker<br>personalizados</div>
+ <div style="position:absolute;left:0;top:470px;width:1080px;height:560px"><div class="trio" style="transform:scale(1)">
+  <div style="position:absolute;left:40px;top:70px"><svg width="430" viewBox="0 0 600 470" style="transform:rotate(-8deg);overflow:visible">
+ <defs>
+  <pattern id="telab1" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+   <rect width="14" height="14" fill="#2a2a2a"/><circle cx="7" cy="7" r="3.4" fill="#000" opacity=".55"/></pattern>
+  <linearGradient id="frb1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#F7F5EF"/><stop offset="1" stop-color="#cfcabd"/></linearGradient>
+  <linearGradient id="abb1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1b1b"/><stop offset="1" stop-color="#021f17"/></linearGradient>
+  <radialGradient id="sbb1" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+ </defs>
+ <ellipse cx="300" cy="440" rx="250" ry="26" fill="url(#sbb1)"/>
+ <!-- tela (parte de trás) -->
+ <path d="M300 70 C420 70 515 150 530 270 L535 330 C470 345 400 350 330 348 L300 80 Z" fill="url(#telab1)"/>
+ <path d="M300 70 C420 70 515 150 530 270 L535 330" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="3"/>
+ <!-- frente de espuma -->
+ <path d="M300 70 C200 70 110 140 92 260 L86 335 C170 352 260 356 340 350 C348 250 335 140 300 70 Z" fill="url(#frb1)"/>
+ <path d="M300 70 C330 140 345 250 340 350" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="3"/>
+ <!-- botão do topo e costuras -->
+ <ellipse cx="300" cy="72" rx="20" ry="9" fill="#1b1b1b"/>
+ <path d="M100 330 C180 345 260 350 338 344" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="3" stroke-dasharray="7 6"/>
+ <!-- logo na frente (DTF) -->
+ <image href="../../manual-seven/logo/svg/seven-simbolo-verde.svg" x="148" y="160" width="150" height="138" preserveAspectRatio="xMidYMid meet" transform="rotate(-3 223 229) skewY(2)"/>
+ <!-- aba -->
+ <path d="M70 330 C40 345 18 372 30 392 C60 420 220 430 330 412 C390 402 420 380 405 360 C330 368 200 360 70 330 Z" fill="url(#abb1)"/>
+ <path d="M60 343 C150 370 280 378 398 366" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="3" stroke-dasharray="7 6"/>
+</svg></div>
+  <div style="position:absolute;left:520px;top:80px"><svg width="430" viewBox="0 0 600 470" style="transform:rotate(7deg);overflow:visible">
+ <defs>
+  <pattern id="telab3" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+   <rect width="14" height="14" fill="#043D2D"/><circle cx="7" cy="7" r="3.4" fill="#000" opacity=".55"/></pattern>
+  <linearGradient id="frb3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#F7F5EF"/><stop offset="1" stop-color="#cfcabd"/></linearGradient>
+  <linearGradient id="abb3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#043D2D"/><stop offset="1" stop-color="#021f17"/></linearGradient>
+  <radialGradient id="sbb3" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+ </defs>
+ <ellipse cx="300" cy="440" rx="250" ry="26" fill="url(#sbb3)"/>
+ <!-- tela (parte de trás) -->
+ <path d="M300 70 C420 70 515 150 530 270 L535 330 C470 345 400 350 330 348 L300 80 Z" fill="url(#telab3)"/>
+ <path d="M300 70 C420 70 515 150 530 270 L535 330" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="3"/>
+ <!-- frente de espuma -->
+ <path d="M300 70 C200 70 110 140 92 260 L86 335 C170 352 260 356 340 350 C348 250 335 140 300 70 Z" fill="url(#frb3)"/>
+ <path d="M300 70 C330 140 345 250 340 350" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="3"/>
+ <!-- botão do topo e costuras -->
+ <ellipse cx="300" cy="72" rx="20" ry="9" fill="#043D2D"/>
+ <path d="M100 330 C180 345 260 350 338 344" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="3" stroke-dasharray="7 6"/>
+ <!-- logo na frente (DTF) -->
+ <image href="../../manual-seven/logo/svg/seven-simbolo-verde.svg" x="148" y="160" width="150" height="138" preserveAspectRatio="xMidYMid meet" transform="rotate(-3 223 229) skewY(2)"/>
+ <!-- aba -->
+ <path d="M70 330 C40 345 18 372 30 392 C60 420 220 430 330 412 C390 402 420 380 405 360 C330 368 200 360 70 330 Z" fill="url(#abb3)"/>
+ <path d="M60 343 C150 370 280 378 398 366" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="3" stroke-dasharray="7 6"/>
+</svg></div>
+  <div style="position:absolute;left:250px;top:20px"><svg width="520" viewBox="0 0 600 470" style="transform:rotate(0deg);overflow:visible">
+ <defs>
+  <pattern id="telab2" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+   <rect width="14" height="14" fill="#1d1d1d"/><circle cx="7" cy="7" r="3.4" fill="#000" opacity=".55"/></pattern>
+  <linearGradient id="frb2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#F7F5EF"/><stop offset="1" stop-color="#cfcabd"/></linearGradient>
+  <linearGradient id="abb2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#043D2D"/><stop offset="1" stop-color="#021f17"/></linearGradient>
+  <radialGradient id="sbb2" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+ </defs>
+ <ellipse cx="300" cy="440" rx="250" ry="26" fill="url(#sbb2)"/>
+ <!-- tela (parte de trás) -->
+ <path d="M300 70 C420 70 515 150 530 270 L535 330 C470 345 400 350 330 348 L300 80 Z" fill="url(#telab2)"/>
+ <path d="M300 70 C420 70 515 150 530 270 L535 330" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="3"/>
+ <!-- frente de espuma -->
+ <path d="M300 70 C200 70 110 140 92 260 L86 335 C170 352 260 356 340 350 C348 250 335 140 300 70 Z" fill="url(#frb2)"/>
+ <path d="M300 70 C330 140 345 250 340 350" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="3"/>
+ <!-- botão do topo e costuras -->
+ <ellipse cx="300" cy="72" rx="20" ry="9" fill="#043D2D"/>
+ <path d="M100 330 C180 345 260 350 338 344" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="3" stroke-dasharray="7 6"/>
+ <!-- logo na frente (DTF) -->
+ <image href="../../manual-seven/logo/svg/seven-simbolo-verde.svg" x="148" y="160" width="150" height="138" preserveAspectRatio="xMidYMid meet" transform="rotate(-3 223 229) skewY(2)"/>
+ <!-- aba -->
+ <path d="M70 330 C40 345 18 372 30 392 C60 420 220 430 330 412 C390 402 420 380 405 360 C330 368 200 360 70 330 Z" fill="url(#abb2)"/>
+ <path d="M60 343 C150 370 280 378 398 366" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="3" stroke-dasharray="7 6"/>
+</svg></div></div></div>
+ <div class="bloco" style="top:1080px"><div class="sub">15 bonés trucker com a sua logo por</div>
+  <div class="preco">R$ 450</div>
+  <div class="cada">sai <b>R$ 30</b> cada</div>
+  <div class="pilulas"><span class="pil">PACOTE COM 15</span><span class="pil">LOGO EM DTF TÊXTIL</span></div><div class="cta"><svg width="56" height="56" viewBox="0 0 32 32" fill="#043D2D"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.8 2 6.8L3.3 29l6.6-1.7c1.9 1 4 1.6 6.1 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-3.9 1 1-3.8-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.3 10 10.1 5.3 16 5.3S26.7 10 26.7 15.8 21.9 26.4 16 26.4zm5.9-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6-.1-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>CHAMA NO WHATSAPP</div></div></section>
+<section id="bones-b-feed" style="width:1080px;height:1350px;background:#07583F"><div class="faixas"></div><div class="topo"><img src="../../manual-seven/logo/svg/seven-horizontal-branco.svg" style="width:300px"></div>
+ <div class="bloco" style="top:190px"><div class="tit">Sua marca na<br>cabeça da galera</div></div>
+ <div style="position:absolute;left:300px;top:430px"><svg width="480" viewBox="0 0 600 470" style="transform:rotate(0deg);overflow:visible">
+ <defs>
+  <pattern id="telac1" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+   <rect width="14" height="14" fill="#1d1d1d"/><circle cx="7" cy="7" r="3.4" fill="#000" opacity=".55"/></pattern>
+  <linearGradient id="frc1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#F7F5EF"/><stop offset="1" stop-color="#cfcabd"/></linearGradient>
+  <linearGradient id="abc1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#043D2D"/><stop offset="1" stop-color="#021f17"/></linearGradient>
+  <radialGradient id="sbc1" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+ </defs>
+ <ellipse cx="300" cy="440" rx="250" ry="26" fill="url(#sbc1)"/>
+ <!-- tela (parte de trás) -->
+ <path d="M300 70 C420 70 515 150 530 270 L535 330 C470 345 400 350 330 348 L300 80 Z" fill="url(#telac1)"/>
+ <path d="M300 70 C420 70 515 150 530 270 L535 330" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="3"/>
+ <!-- frente de espuma -->
+ <path d="M300 70 C200 70 110 140 92 260 L86 335 C170 352 260 356 340 350 C348 250 335 140 300 70 Z" fill="url(#frc1)"/>
+ <path d="M300 70 C330 140 345 250 340 350" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="3"/>
+ <!-- botão do topo e costuras -->
+ <ellipse cx="300" cy="72" rx="20" ry="9" fill="#043D2D"/>
+ <path d="M100 330 C180 345 260 350 338 344" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="3" stroke-dasharray="7 6"/>
+ <!-- logo na frente (DTF) -->
+ <image href="../../manual-seven/logo/svg/seven-simbolo-verde.svg" x="148" y="160" width="150" height="138" preserveAspectRatio="xMidYMid meet" transform="rotate(-3 223 229) skewY(2)"/>
+ <!-- aba -->
+ <path d="M70 330 C40 345 18 372 30 392 C60 420 220 430 330 412 C390 402 420 380 405 360 C330 368 200 360 70 330 Z" fill="url(#abc1)"/>
+ <path d="M60 343 C150 370 280 378 398 366" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="3" stroke-dasharray="7 6"/>
+</svg></div>
+ <div class="selo" style="left:700px;top:470px">DTF<br><small>têxtil</small></div>
+ <div class="bloco" style="top:840px"><div class="lista">
+  <div><i>✓</i><span><b>Cores vivas</b> e degradês, do jeito que a sua logo é</span></div>
+  <div><i>✓</i><span><b>Detalhes finos</b> e letras pequenas bem nítidos</span></div>
+  <div><i>✓</i><span><b>Acabamento flexível</b>, acompanha a curva do boné</span></div>
+  <div><i>✓</i><span>Ideal para <b>equipe, evento e brinde</b></span></div>
+ </div><div class="linha-preco">15 por <b>R$ 450</b> · R$ 30 cada</div><div class="cta"><svg width="56" height="56" viewBox="0 0 32 32" fill="#043D2D"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.8 2 6.8L3.3 29l6.6-1.7c1.9 1 4 1.6 6.1 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-3.9 1 1-3.8-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.3 10 10.1 5.3 16 5.3S26.7 10 26.7 15.8 21.9 26.4 16 26.4zm5.9-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6-.1-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>CHAMA NO WHATSAPP</div></div></section>
+<section id="bones-b-stories" style="width:1080px;height:1920px;background:#07583F"><div class="faixas"></div><div class="topo"><img src="../../manual-seven/logo/svg/seven-horizontal-branco.svg" style="width:300px"></div>
+ <div class="bloco" style="top:230px"><div class="tit">Sua marca na<br>cabeça da galera</div></div>
+ <div style="position:absolute;left:250px;top:520px"><svg width="580" viewBox="0 0 600 470" style="transform:rotate(0deg);overflow:visible">
+ <defs>
+  <pattern id="telac2" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+   <rect width="14" height="14" fill="#1d1d1d"/><circle cx="7" cy="7" r="3.4" fill="#000" opacity=".55"/></pattern>
+  <linearGradient id="frc2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#F7F5EF"/><stop offset="1" stop-color="#cfcabd"/></linearGradient>
+  <linearGradient id="abc2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#043D2D"/><stop offset="1" stop-color="#021f17"/></linearGradient>
+  <radialGradient id="sbc2" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+ </defs>
+ <ellipse cx="300" cy="440" rx="250" ry="26" fill="url(#sbc2)"/>
+ <!-- tela (parte de trás) -->
+ <path d="M300 70 C420 70 515 150 530 270 L535 330 C470 345 400 350 330 348 L300 80 Z" fill="url(#telac2)"/>
+ <path d="M300 70 C420 70 515 150 530 270 L535 330" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="3"/>
+ <!-- frente de espuma -->
+ <path d="M300 70 C200 70 110 140 92 260 L86 335 C170 352 260 356 340 350 C348 250 335 140 300 70 Z" fill="url(#frc2)"/>
+ <path d="M300 70 C330 140 345 250 340 350" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="3"/>
+ <!-- botão do topo e costuras -->
+ <ellipse cx="300" cy="72" rx="20" ry="9" fill="#043D2D"/>
+ <path d="M100 330 C180 345 260 350 338 344" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="3" stroke-dasharray="7 6"/>
+ <!-- logo na frente (DTF) -->
+ <image href="../../manual-seven/logo/svg/seven-simbolo-verde.svg" x="148" y="160" width="150" height="138" preserveAspectRatio="xMidYMid meet" transform="rotate(-3 223 229) skewY(2)"/>
+ <!-- aba -->
+ <path d="M70 330 C40 345 18 372 30 392 C60 420 220 430 330 412 C390 402 420 380 405 360 C330 368 200 360 70 330 Z" fill="url(#abc2)"/>
+ <path d="M60 343 C150 370 280 378 398 366" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="3" stroke-dasharray="7 6"/>
+</svg></div>
+ <div class="selo" style="left:720px;top:560px">DTF<br><small>têxtil</small></div>
+ <div class="bloco" style="top:1040px"><div class="lista">
+  <div><i>✓</i><span><b>Cores vivas</b> e degradês, do jeito que a sua logo é</span></div>
+  <div><i>✓</i><span><b>Detalhes finos</b> e letras pequenas bem nítidos</span></div>
+  <div><i>✓</i><span><b>Acabamento flexível</b>, acompanha a curva do boné</span></div>
+  <div><i>✓</i><span>Ideal para <b>equipe, evento e brinde</b></span></div>
+ </div><div class="linha-preco">15 por <b>R$ 450</b> · R$ 30 cada</div><div class="cta"><svg width="56" height="56" viewBox="0 0 32 32" fill="#043D2D"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.8 2 6.8L3.3 29l6.6-1.7c1.9 1 4 1.6 6.1 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-3.9 1 1-3.8-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.3 10 10.1 5.3 16 5.3S26.7 10 26.7 15.8 21.9 26.4 16 26.4zm5.9-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6-.1-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>CHAMA NO WHATSAPP</div></div></section>
+<section id="camisas-a-feed" style="width:1080px;height:1350px;background:#07583F"><div class="faixas"></div><div class="topo"><img src="../../manual-seven/logo/svg/seven-horizontal-branco.svg" style="width:300px"></div>
+ <div style="position:absolute;left:0;top:150px;width:1080px;height:600px"><div class="trio" style="transform:scale(0.9)">
+  <div style="position:absolute;left:70px;top:60px"><svg width="440" viewBox="0 0 600 640" style="transform:rotate(-7deg);overflow:visible">
+ <defs>
+  <linearGradient id="cmk1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>
+  <radialGradient id="sck1" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".4"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+ </defs>
+ <ellipse cx="300" cy="620" rx="230" ry="22" fill="url(#sck1)"/>
+ <path d="M205 40 C240 62 360 62 395 40 L505 85 L575 215 L480 262 L455 205 L455 600 C370 615 230 615 145 600 L145 205 L120 262 L25 215 L95 85 Z" fill="#043D2D"/>
+ <path d="M205 40 C240 62 360 62 395 40 L505 85 L575 215 L480 262 L455 205 L455 600 C370 615 230 615 145 600 L145 205 L120 262 L25 215 L95 85 Z" fill="url(#cmk1)"/>
+ <path d="M205 40 C235 95 365 95 395 40 C360 58 240 58 205 40 Z" fill="#03291f"/>
+ <path d="M145 205 L145 600 M455 205 L455 600" stroke="#000" stroke-opacity=".08" stroke-width="3"/>
+ <path d="M120 262 L145 205 M480 262 L455 205" stroke="#000" stroke-opacity=".12" stroke-width="3"/>
+ <image href="../../manual-seven/logo/svg/seven-horizontal-branco.svg" x="175" y="190" width="250" height="70" preserveAspectRatio="xMidYMid meet"/>
+</svg></div>
+  <div style="position:absolute;left:520px;top:60px"><svg width="440" viewBox="0 0 600 640" style="transform:rotate(7deg);overflow:visible">
+ <defs>
+  <linearGradient id="cmk3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>
+  <radialGradient id="sck3" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".4"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+ </defs>
+ <ellipse cx="300" cy="620" rx="230" ry="22" fill="url(#sck3)"/>
+ <path d="M205 40 C240 62 360 62 395 40 L505 85 L575 215 L480 262 L455 205 L455 600 C370 615 230 615 145 600 L145 205 L120 262 L25 215 L95 85 Z" fill="#1b1b1b"/>
+ <path d="M205 40 C240 62 360 62 395 40 L505 85 L575 215 L480 262 L455 205 L455 600 C370 615 230 615 145 600 L145 205 L120 262 L25 215 L95 85 Z" fill="url(#cmk3)"/>
+ <path d="M205 40 C235 95 365 95 395 40 C360 58 240 58 205 40 Z" fill="#0e0e0e"/>
+ <path d="M145 205 L145 600 M455 205 L455 600" stroke="#000" stroke-opacity=".08" stroke-width="3"/>
+ <path d="M120 262 L145 205 M480 262 L455 205" stroke="#000" stroke-opacity=".12" stroke-width="3"/>
+ <image href="../../manual-seven/logo/svg/seven-horizontal-branco.svg" x="175" y="190" width="250" height="70" preserveAspectRatio="xMidYMid meet"/>
+</svg></div>
+  <div style="position:absolute;left:270px;top:10px"><svg width="520" viewBox="0 0 600 640" style="transform:rotate(0deg);overflow:visible">
+ <defs>
+  <linearGradient id="cmk2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>
+  <radialGradient id="sck2" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".4"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+ </defs>
+ <ellipse cx="300" cy="620" rx="230" ry="22" fill="url(#sck2)"/>
+ <path d="M205 40 C240 62 360 62 395 40 L505 85 L575 215 L480 262 L455 205 L455 600 C370 615 230 615 145 600 L145 205 L120 262 L25 215 L95 85 Z" fill="#F7F5EF"/>
+ <path d="M205 40 C240 62 360 62 395 40 L505 85 L575 215 L480 262 L455 205 L455 600 C370 615 230 615 145 600 L145 205 L120 262 L25 215 L95 85 Z" fill="url(#cmk2)"/>
+ <path d="M205 40 C235 95 365 95 395 40 C360 58 240 58 205 40 Z" fill="#e6e1d5"/>
+ <path d="M145 205 L145 600 M455 205 L455 600" stroke="#000" stroke-opacity=".08" stroke-width="3"/>
+ <path d="M120 262 L145 205 M480 262 L455 205" stroke="#000" stroke-opacity=".12" stroke-width="3"/>
+ <image href="../../manual-seven/logo/svg/seven-horizontal-verde.svg" x="175" y="190" width="250" height="70" preserveAspectRatio="xMidYMid meet"/>
+</svg></div></div></div>
+ <div class="bloco" style="top:760px"><div class="tit">Camisas<br>personalizadas</div>
+  <div class="sub" style="margin-bottom:34px">com a sua marca, pra sua equipe ou evento</div><div class="cta"><svg width="56" height="56" viewBox="0 0 32 32" fill="#043D2D"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.8 2 6.8L3.3 29l6.6-1.7c1.9 1 4 1.6 6.1 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-3.9 1 1-3.8-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.3 10 10.1 5.3 16 5.3S26.7 10 26.7 15.8 21.9 26.4 16 26.4zm5.9-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6-.1-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>PEÇA SEU ORÇAMENTO</div></div></section>
+<section id="camisas-a-stories" style="width:1080px;height:1920px;background:#07583F"><div class="faixas"></div><div class="topo"><img src="../../manual-seven/logo/svg/seven-horizontal-branco.svg" style="width:300px"></div>
+ <div class="bloco" style="top:220px"><div class="tit">Camisas<br>personalizadas</div><div class="sub">com a sua marca</div></div>
+ <div style="position:absolute;left:0;top:560px;width:1080px;height:640px"><div class="trio" style="transform:scale(1)">
+  <div style="position:absolute;left:70px;top:60px"><svg width="440" viewBox="0 0 600 640" style="transform:rotate(-7deg);overflow:visible">
+ <defs>
+  <linearGradient id="cmk1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>
+  <radialGradient id="sck1" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".4"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+ </defs>
+ <ellipse cx="300" cy="620" rx="230" ry="22" fill="url(#sck1)"/>
+ <path d="M205 40 C240 62 360 62 395 40 L505 85 L575 215 L480 262 L455 205 L455 600 C370 615 230 615 145 600 L145 205 L120 262 L25 215 L95 85 Z" fill="#043D2D"/>
+ <path d="M205 40 C240 62 360 62 395 40 L505 85 L575 215 L480 262 L455 205 L455 600 C370 615 230 615 145 600 L145 205 L120 262 L25 215 L95 85 Z" fill="url(#cmk1)"/>
+ <path d="M205 40 C235 95 365 95 395 40 C360 58 240 58 205 40 Z" fill="#03291f"/>
+ <path d="M145 205 L145 600 M455 205 L455 600" stroke="#000" stroke-opacity=".08" stroke-width="3"/>
+ <path d="M120 262 L145 205 M480 262 L455 205" stroke="#000" stroke-opacity=".12" stroke-width="3"/>
+ <image href="../../manual-seven/logo/svg/seven-horizontal-branco.svg" x="175" y="190" width="250" height="70" preserveAspectRatio="xMidYMid meet"/>
+</svg></div>
+  <div style="position:absolute;left:520px;top:60px"><svg width="440" viewBox="0 0 600 640" style="transform:rotate(7deg);overflow:visible">
+ <defs>
+  <linearGradient id="cmk3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>
+  <radialGradient id="sck3" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".4"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+ </defs>
+ <ellipse cx="300" cy="620" rx="230" ry="22" fill="url(#sck3)"/>
+ <path d="M205 40 C240 62 360 62 395 40 L505 85 L575 215 L480 262 L455 205 L455 600 C370 615 230 615 145 600 L145 205 L120 262 L25 215 L95 85 Z" fill="#1b1b1b"/>
+ <path d="M205 40 C240 62 360 62 395 40 L505 85 L575 215 L480 262 L455 205 L455 600 C370 615 230 615 145 600 L145 205 L120 262 L25 215 L95 85 Z" fill="url(#cmk3)"/>
+ <path d="M205 40 C235 95 365 95 395 40 C360 58 240 58 205 40 Z" fill="#0e0e0e"/>
+ <path d="M145 205 L145 600 M455 205 L455 600" stroke="#000" stroke-opacity=".08" stroke-width="3"/>
+ <path d="M120 262 L145 205 M480 262 L455 205" stroke="#000" stroke-opacity=".12" stroke-width="3"/>
+ <image href="../../manual-seven/logo/svg/seven-horizontal-branco.svg" x="175" y="190" width="250" height="70" preserveAspectRatio="xMidYMid meet"/>
+</svg></div>
+  <div style="position:absolute;left:270px;top:10px"><svg width="520" viewBox="0 0 600 640" style="transform:rotate(0deg);overflow:visible">
+ <defs>
+  <linearGradient id="cmk2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>
+  <radialGradient id="sck2" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".4"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+ </defs>
+ <ellipse cx="300" cy="620" rx="230" ry="22" fill="url(#sck2)"/>
+ <path d="M205 40 C240 62 360 62 395 40 L505 85 L575 215 L480 262 L455 205 L455 600 C370 615 230 615 145 600 L145 205 L120 262 L25 215 L95 85 Z" fill="#F7F5EF"/>
+ <path d="M205 40 C240 62 360 62 395 40 L505 85 L575 215 L480 262 L455 205 L455 600 C370 615 230 615 145 600 L145 205 L120 262 L25 215 L95 85 Z" fill="url(#cmk2)"/>
+ <path d="M205 40 C235 95 365 95 395 40 C360 58 240 58 205 40 Z" fill="#e6e1d5"/>
+ <path d="M145 205 L145 600 M455 205 L455 600" stroke="#000" stroke-opacity=".08" stroke-width="3"/>
+ <path d="M120 262 L145 205 M480 262 L455 205" stroke="#000" stroke-opacity=".12" stroke-width="3"/>
+ <image href="../../manual-seven/logo/svg/seven-horizontal-verde.svg" x="175" y="190" width="250" height="70" preserveAspectRatio="xMidYMid meet"/>
+</svg></div></div></div>
+ <div class="bloco" style="top:1260px"><div class="pilulas" style="flex-wrap:wrap"><span class="pil">UNIFORME</span><span class="pil">EVENTO</span><span class="pil">EQUIPE</span></div><div class="cta"><svg width="56" height="56" viewBox="0 0 32 32" fill="#043D2D"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.8 2 6.8L3.3 29l6.6-1.7c1.9 1 4 1.6 6.1 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-3.9 1 1-3.8-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.3 10 10.1 5.3 16 5.3S26.7 10 26.7 15.8 21.9 26.4 16 26.4zm5.9-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6-.1-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>PEÇA SEU ORÇAMENTO</div></div></section>
+<section id="camisas-b-feed" style="width:1080px;height:1350px;background:#07583F"><div class="faixas"></div><div class="topo"><img src="../../manual-seven/logo/svg/seven-horizontal-branco.svg" style="width:300px"></div>
+ <div class="bloco" style="top:180px"><div class="tit">Pra que serve<br>sua camisa?</div></div>
+ <div class="bloco" style="top:470px"><div class="usos">
+  <span><b>Uniforme</b><small>a equipe com cara de marca</small></span>
+  <span><b>Eventos</b><small>todo mundo identificado</small></span>
+  <span><b>Times e grupos</b><small>do esporte à turma</small></span>
+  <span><b>Brindes</b><small>a marca vai junto</small></span>
+ </div><div style="height:50px"></div><div class="cta"><svg width="56" height="56" viewBox="0 0 32 32" fill="#043D2D"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.8 2 6.8L3.3 29l6.6-1.7c1.9 1 4 1.6 6.1 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-3.9 1 1-3.8-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.3 10 10.1 5.3 16 5.3S26.7 10 26.7 15.8 21.9 26.4 16 26.4zm5.9-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6-.1-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>PEÇA SEU ORÇAMENTO</div></div></section>
+<section id="camisas-b-stories" style="width:1080px;height:1920px;background:#07583F"><div class="faixas"></div><div class="topo"><img src="../../manual-seven/logo/svg/seven-horizontal-branco.svg" style="width:300px"></div>
+ <div class="bloco" style="top:220px"><div class="tit">Pra que serve<br>sua camisa?</div></div>
+ <div style="position:absolute;left:330px;top:500px"><svg width="420" viewBox="0 0 600 640" style="transform:rotate(0deg);overflow:visible">
+ <defs>
+  <linearGradient id="cmm1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>
+  <radialGradient id="scm1" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".4"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+ </defs>
+ <ellipse cx="300" cy="620" rx="230" ry="22" fill="url(#scm1)"/>
+ <path d="M205 40 C240 62 360 62 395 40 L505 85 L575 215 L480 262 L455 205 L455 600 C370 615 230 615 145 600 L145 205 L120 262 L25 215 L95 85 Z" fill="#F3EFE3"/>
+ <path d="M205 40 C240 62 360 62 395 40 L505 85 L575 215 L480 262 L455 205 L455 600 C370 615 230 615 145 600 L145 205 L120 262 L25 215 L95 85 Z" fill="url(#cmm1)"/>
+ <path d="M205 40 C235 95 365 95 395 40 C360 58 240 58 205 40 Z" fill="#e6e1d5"/>
+ <path d="M145 205 L145 600 M455 205 L455 600" stroke="#000" stroke-opacity=".08" stroke-width="3"/>
+ <path d="M120 262 L145 205 M480 262 L455 205" stroke="#000" stroke-opacity=".12" stroke-width="3"/>
+ <image href="../../manual-seven/logo/svg/seven-horizontal-verde.svg" x="175" y="190" width="250" height="70" preserveAspectRatio="xMidYMid meet"/>
+</svg></div>
+ <div class="bloco" style="top:1000px"><div class="usos">
+  <span><b>Uniforme</b><small>a equipe com cara de marca</small></span>
+  <span><b>Eventos</b><small>todo mundo identificado</small></span>
+  <span><b>Times e grupos</b><small>do esporte à turma</small></span>
+  <span><b>Brindes</b><small>a marca vai junto</small></span>
+ </div><div style="height:50px"></div><div class="cta"><svg width="56" height="56" viewBox="0 0 32 32" fill="#043D2D"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.8 2 6.8L3.3 29l6.6-1.7c1.9 1 4 1.6 6.1 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-3.9 1 1-3.8-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.3 10 10.1 5.3 16 5.3S26.7 10 26.7 15.8 21.9 26.4 16 26.4zm5.9-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6-.1-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>PEÇA SEU ORÇAMENTO</div></div></section>
+</body></html>
