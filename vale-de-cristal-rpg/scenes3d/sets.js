@@ -235,18 +235,37 @@ export function fallPiece(pc, tt, gY = 0, gravity = 14) {
 // ---------- the Beast of Qayin ----------
 export function makeBeast() {
   const g = new THREE.Group();
-  const dark = mat('#1a0a0c', { rough: 0.9 }), crack = mat('#ff6a1a', { emissive: 0xff5010, ei: 2.5 });
+  const dark = mat('#2a1014', { rough: 0.85 }), crack = mat('#ff6a1a', { emissive: 0xff5010, ei: 2.5 });
   const body = new THREE.Group(); g.add(body);
-  body.add(at(box(9, 5, 4.6, dark, { r: 0.8 }), 0, 7, 0));
-  body.add(at(box(5, 5.6, 5, dark, { r: 0.9 }), 3.4, 8, 0)); // hump
-  const head = new THREE.Group(); head.position.set(6.8, 7.4, 0); body.add(head);
-  head.add(at(box(3, 2.6, 2.8, dark, { r: 0.5 }), 0.8, 0, 0)); head.add(at(box(1.6, 1.4, 2.2, dark, { r: 0.4 }), 2.4, -0.7, 0));
-  [-1, 1].forEach(s => { const h1 = at(box(0.6, 2.4, 0.6, '#2a1416', { r: 0.2 }), 0.6, 1.8, s * 1.4, 0, 0, -0.5); head.add(h1); head.add(at(box(0.5, 1.6, 0.5, '#2a1416', { r: 0.2 }), 1.4, 3.0, s * 1.6, 0, 0, -1.1)); });
-  // legs
-  const legs = [[-3.2, 1.6], [-3.2, -1.6], [3.4, 1.6], [3.4, -1.6]].map(([x, z]) => { const p = new THREE.Group(); p.position.set(x, 5.2, z); p.add(at(box(1.4, 5.4, 1.4, dark, { r: 0.4 }), 0, -2.7, 0)); body.add(p); return p; });
+  body.add(at(box(9, 4.6, 4.4, dark, { r: 0.9 }), 0, 7.0, 0));            // barrel
+  body.add(at(box(4.6, 5.8, 4.9, dark, { r: 1.0 }), 3.0, 7.9, 0));        // shoulder hump
+  body.add(at(box(2.6, 3.6, 3.6, dark, { r: 0.8 }), 5.4, 6.6, 0, 0, 0, -0.5)); // neck sloping down
+  const head = new THREE.Group(); head.position.set(6.9, 6.0, 0); body.add(head);
+  const bone = mat('#efe0bc', { rough: 0.6 }), snout = mat('#3a1818', { rough: 0.8 }), red = mat('#ff1a08', { emissive: 0xff1000, ei: 1.6 });
+  head.add(at(box(2.8, 2.6, 2.7, dark, { r: 0.6 }), 0.6, 0, 0));          // skull
+  head.add(at(box(1.8, 1.7, 2.1, dark, { r: 0.5 }), 2.2, -0.75, 0));      // muzzle
+  head.add(at(box(0.4, 1.0, 1.7, snout, { r: 0.2 }), 3.1, -0.85, 0));     // nose
+  [-1, 1].forEach(s => {
+    head.add(at(box(0.1, 0.3, 0.3, '#100404', { r: 0.05 }), 3.32, -0.75, s * 0.45)); // nostril
+    head.add(at(box(0.9, 0.55, 0.14, red, { r: 0.12 }), 1.2, 0.35, s * 1.36, 0, 0, -0.25)); // glowing eye
+    head.add(at(box(0.5, 0.9, 0.5, dark, { r: 0.2 }), 0.0, 0.7, s * 1.55, s * 0.7, 0, 0)); // ear
+    // big horns: out, then up and forward
+    head.add(at(box(0.75, 0.75, 1.6, bone, { r: 0.3 }), 0.5, 1.1, s * 1.9, 0, 0, 0));
+    head.add(at(box(0.75, 2.4, 0.75, bone, { r: 0.3 }), 0.85, 2.1, s * 2.75, s * -0.35, 0, -0.35));
+    head.add(at(box(0.5, 1.8, 0.5, bone, { r: 0.2 }), 1.75, 3.6, s * 2.7, s * 0.25, 0, -0.9));
+  });
+  // legs with knees and hooves
+  const hoof = mat('#0a0303', { rough: 0.6 });
+  const legs = [[-3.3, 1.5], [-3.3, -1.5], [3.4, 1.5], [3.4, -1.5]].map(([x, z]) => { const p = new THREE.Group(); p.position.set(x, 5.4, z);
+    p.add(at(box(1.6, 3.2, 1.6, dark, { r: 0.5 }), 0, -1.4, 0)); p.add(at(box(1.15, 2.6, 1.15, dark, { r: 0.35 }), 0, -3.8, 0));
+    p.add(at(box(1.45, 0.75, 1.45, hoof, { r: 0.2 }), 0.1, -5.05, 0)); body.add(p); return p; });
+  // tail with a flame tip
+  const tail = new THREE.Group(); tail.position.set(-4.4, 8.0, 0); body.add(tail);
+  tail.add(at(box(0.4, 3.2, 0.4, dark, { r: 0.15 }), -0.5, -1.4, 0, 0, 0, -0.35));
+  const tf = new THREE.Mesh(new THREE.ConeGeometry(0.5, 1.6, 5), mat('#ffb040', { emissive: 0xff7010, ei: 3 })); tf.position.set(-1.1, -3.4, 0); tf.rotation.z = Math.PI; tail.add(tf);
   // glowing cracks
   const R = rng(8);
-  for (let i = 0; i < 14; i++) body.add(at(box(0.18, 1.2 + R() * 2, 0.1, crack, { r: 0.04, cast: false }), -4 + R() * 9, 6 + R() * 3, 2.33, 0, 0, (R() - 0.5) * 1.2));
+  for (let i = 0; i < 14; i++) body.add(at(box(0.18, 1.2 + R() * 2, 0.1, crack, { r: 0.04, cast: false }), -4 + R() * 8, 6 + R() * 2.8, 2.27, 0, 0, (R() - 0.5) * 1.2));
   // flames along the back
   const flames = [];
   for (let i = 0; i < 18; i++) { const f = new THREE.Mesh(new THREE.ConeGeometry(0.7, 3, 5), mat(i % 3 ? '#ff8a2a' : '#ffc04a', { emissive: i % 3 ? 0xff5a10 : 0xffa020, ei: 2.5 })); f.position.set(-4 + i * 0.5 + R() * 0.3, 9.8 + Math.sin(i / 17 * Math.PI) * 1.4, (R() - 0.5) * 3); g.add(f); flames.push(f); }
@@ -254,9 +273,10 @@ export function makeBeast() {
   const eyes = [];
   for (let i = 0; i < 30; i++) { const e = new THREE.Group(); const w = 0.5 + R() * 0.4;
     e.add(at(box(w, w * 0.6, 0.12, '#ffd27a', { r: 0.1, emissive: 0xffa030, ei: 3 }), 0, 0, 0)); e.add(at(box(w * 0.3, w * 0.5, 0.14, '#1a0500', { r: 0.05 }), 0, 0, 0.03));
-    e.position.set(-4.2 + R() * 9.5, 5.4 + R() * 4.6, 2.36); body.add(e); eyes.push(e); e.userData.d = R(); }
+    e.position.set(-4.0 + R() * 8.2, 5.6 + R() * 3.8, 2.3); body.add(e); eyes.push(e); e.userData.d = R(); }
+  const key = new THREE.PointLight('#ff9a70', 380, 60, 1.6); key.position.set(5, 9, 14); g.add(key);
   const halo = glowSprite('#ff6a2a', 34); halo.position.set(1, 8, 0); g.add(halo);
-  g.userData = { legs, flames, eyes, halo, body, head };
+  g.userData = { legs, flames, eyes, halo, body, head, tail };
   return g;
 }
 export function animateBeast(B, t, eyesOpen) {
@@ -265,7 +285,8 @@ export function animateBeast(B, t, eyesOpen) {
   B.userData.flames.forEach((f, i) => { const s = 0.6 + 0.6 * (0.5 + 0.5 * noise1(t * 6 + i * 1.7, 1)); f.scale.set(1, s, 1); f.position.y = 9.6 + Math.sin(i / 17 * Math.PI) * 1.4 + s * 1.2 + B.userData.body.position.y; });
   B.userData.eyes.forEach((e, i) => { const k = clamp((eyesOpen - e.userData.d * 0.6) * 2.5); e.scale.set(1, Math.max(0.05, k), 1); e.children[1].position.x = -0.12 * k; });
   B.userData.halo.material.opacity = 0.7 + 0.3 * noise1(t * 3, 4);
-  B.userData.head.rotation.y = -0.15 * eyesOpen;
+  B.userData.head.rotation.y = -0.15 * eyesOpen; B.userData.head.rotation.z = Math.sin(t * 2.2) * 0.06;
+  B.userData.tail.rotation.z = Math.sin(t * 3.1) * 0.35;
 }
 
 // ---------- dream: father smiling in a distant boat ----------

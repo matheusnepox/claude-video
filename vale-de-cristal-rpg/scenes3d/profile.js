@@ -16,17 +16,17 @@ export async function init() {
   Object.assign(sun.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5 }); scene.add(sun);
   const rim = new THREE.DirectionalLight('#ff9a6a', 2.0); rim.position.set(3, 3, -6); scene.add(rim);
   const ground = box(400, 0.2, 400, '#b0704a', { r: 0 }); ground.position.y = -0.1; scene.add(ground);
-  beast = makeBeast(); beast.position.set(3, 0, -38); beast.rotation.y = 0.5; scene.add(beast);
+  beast = makeBeast(); beast.position.set(-0.5, 8.5, -46); const hill = box(90, 17, 30, '#9a5a3c', { r: 6 }); hill.position.set(0, 0, -52); scene.add(hill); beast.rotation.y = 0.15; scene.add(beast); beast.traverse(o => { if (o.isPointLight) o.intensity = 160; });
   noa = makeChar(CH.noa); ravi = makeChar(CH.ravi); scene.add(noa.root, ravi.root);
   nd = box(0.06, 0.5, 0.02, '#9fb8d8', { r: 0.01 }); noa.hand?.R?.add?.(nd);
-  cam = new THREE.PerspectiveCamera(34, W / H, 0.1, 200);
+  cam = new THREE.PerspectiveCamera(40, W / H, 0.1, 200);
   out = document.createElement('canvas'); out.width = W; out.height = H; octx = out.getContext('2d');
 }
 export async function render(t) {
   animateBeast(beast, 2.5, 1);
   pose(noa, { x: -0.35, z: 0, ry: 0.25, head: [-0.1, 0.05, 0], brow: -0.5, smile: 0.2, armL: [0.1, 0.2, 0.2], armR: [0.3, 0.05, 0.4], blink: 0 }, 0);
   pose(ravi, { x: 0.55, z: -0.35, ry: -0.3, s: 0.86, head: [0.15, -0.05, 0], brow: -0.2, smile: 0.7, mouth: 0.3, blink: 0 }, 0);
-  cam.position.set(0.1, 1.9, 8.5); cam.lookAt(0.1, 2.9, 0);
+  cam.position.set(0.1, 1.6, 7.6); cam.lookAt(0.1, 3.4, 0);
   renderer.render(scene, cam);
   octx.drawImage(renderer.domElement, 0, 0);
   return out;

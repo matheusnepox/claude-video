@@ -88,7 +88,7 @@ abs(M.BOOM, 19.7, [0.9, 2.3, 4.2], [4.2, 1.9, -4.0], [0.6, 2.4, 4.8], [4.0, 1.9,
 abs(19.7, M.WALL, [-2.4, 3.3, 7.6], [0.6, 1.6, -1.6], [-2.0, 3.2, 7.0], [0.4, 1.7, -1.8], { fov: 48, shake: 2 });
 abs(M.WALL, M.BEAST, [1.2, 2.6, 5.4], [-2.6, 2.8, -4.0], [-0.6, 2.7, 1.6], [-3.0, 3.4, -6.0], { fov: 50, shake: 6, ease: E.in });
 // B — the beast on the horizon
-SH.push({ t0: M.BEAST, t1: M.RUINS, kind: 'beast', fov: 44, ap: 0.15 });
+SH.push({ t0: M.BEAST, t1: M.RUINS, kind: 'beast', fov: 60, ap: 0.15 });
 // C — ruins
 on(M.RUINS, 29.1, 'josue', { rel: -0.5, elev: 0.08, d0: 3.4, d1: 3.0, fov: 42 });
 two(29.1, 30.2, 'josue', 'noa', { yaw: 0.3, elev: 0.25, d0: 5.0, d1: 4.7, fov: 46 });
@@ -114,7 +114,7 @@ function setCamera(t) {
   const k = (s.ease || E.inOut)(clamp((t - s.t0) / (s.t1 - s.t0)));
   let p, l;
   if (s.kind === 'abs') { p = s.p0.clone().lerp(s.p1, k); l = s.l0.clone().lerp(s.l1, k); }
-  else if (s.kind === 'beast') { l = beast.position.clone().add(v3(0, 6.5, 0)); p = v3(-2.6 - k * 0.4, 1.7 + k * 0.2, -5.4 - k * 1); }
+  else if (s.kind === 'beast') { beast.updateMatrixWorld(true); l = beast.localToWorld(v3(2.2, 6.0, 0)); p = v3(-2.6 - k * 0.4, 1.9 + k * 0.2, -3.0 - k * 1); }
   else {
     let target, yaw;
     if (s.kind === 'on') { target = headOf(s.who); yaw = s.yaw ?? (C[s.who].root.rotation.y + (s.rel ?? 0)); }
@@ -175,7 +175,7 @@ function setWorld(t) {
   // beast placement
   beast.visible = hook || (t >= M.BEAST && t < M.RUINS) || (t >= M.WALL && t < M.RUINS);
   if (hook) { beast.position.set(0, 0, -40); beast.rotation.y = 0; animateBeast(beast, t, inv(0.25, 2.0, t)); }
-  else { const a = t - M.WALL; beast.position.set(-10 + a * 1.4, 0, -34 - a * 0.9); beast.rotation.y = 0.55; animateBeast(beast, t, 0.5 + 0.5 * inv(M.BEAST + 0.3, M.BEAST + 1.6, t)); }
+  else { const a = t - M.WALL; beast.position.set(-14 + a * 1.5, 0, -34 - a * 0.35); beast.rotation.y = 0.22; animateBeast(beast, t, 0.5 + 0.5 * inv(M.BEAST + 0.3, M.BEAST + 1.6, t)); }
   // dagger set
   { const a2 = t - M.DAGGER, U = dagger.userData; const lift = E.out(inv(0.15, 0.9, a2)), ang = lift * 1.9;
     U.hinge.rotation.z = ang;
