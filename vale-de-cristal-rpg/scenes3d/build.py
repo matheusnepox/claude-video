@@ -4,22 +4,21 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NOA, RAVI, JOS, SOL = ('NOÁ', '#7fd18b'), ('RAVI', '#ff9a5a'), ('JOSUÉ', '#ff6a5a'), ('SOLDADO', '#a9b4c8')
 # id: (at, speaker, text, keys, trim_from, until_rel, thought)
 LINES = [
- ('L13_noa_olhos',     0.15, NOA, 'Dezenas de olhos... Olhando pra trás.', ['olhos'], 0, None, True),
- ('L01_ravi_acorda',   4.40, RAVI, 'Noá, acorda!', ['acorda'], 0, None, False),
- ('L02_noa_sonhando',  5.80, NOA, 'O que foi? Estava sonhando com mamãe e papai, Ravi.', ['mamãe', 'papai'], 0, None, False),
- ('L03_ravi_agitadas',11.00, RAVI, 'As pessoas lá fora estão agitadas.', ['agitadas'], 0, 2.05, False),
- ('L04_noa_ladrao',   13.10, NOA, 'Deve ser mais um ladrão de frutas. Deixa eu dormir.', ['ladrão', 'frutas'], 0, None, False),
- ('L05_josue_nunca',  24.30, JOS, 'Nunca vi bicho parecido. Essa coisa é preocupante de verdade.', ['preocupante'], 0, None, False),
- ('L07_noa_atacou',   29.10, NOA, 'O que atacou nossa casa, Josué?', ['atacou'], 0, None, False),
- ('L08_josue_leao',   31.50, JOS, 'Não se preocupe, pequeno leão. Vou resolver isso. O Espírito do Leão não nos abandonou.', ['leão', 'Leão', 'Espírito'], 0, None, False),
- ('L09_soldado',      38.00, SOL, 'Senhor... Tentamos prendê-la. Mas o monstro fugiu para o bosque dos ossos secos.', ['monstro', 'ossos', 'secos'], 0, None, False),
- ('L10_josue_qayin',  44.00, JOS, 'Qayin. Preciso ir.', ['Qayin'], 0, None, False),
- ('L11_ravi_leve',    47.00, RAVI, 'Leve a gente com você!', ['gente'], 0, None, False),
- ('L14_noa_pais',     48.80, NOA, 'Meus pais partiram há um ano... e ainda não voltaram.', ['pais'], 0, 3.95, True),
- ('L14_noa_pais',     52.65 - 4.55, NOA, 'Sou eu o responsável por este lugar... e pelo meu irmão.', ['responsável', 'irmão'], 4.55, None, True),
- ('L15_noa_decidem',  56.10, NOA, 'E agora? Vocês decidem.', ['decidem'], 0, None, False),
+ ('L14_noa_pais',      0.60, NOA, 'Meus pais partiram há um ano... e ainda não voltaram.', ['pais'], 0, 3.95, True),
+ ('L01_ravi_acorda',   4.60, RAVI, 'Noá, acorda!', ['acorda'], 0, None, False),
+ ('L02_noa_sonhando',  6.20, NOA, 'O que foi? Estava sonhando com mamãe e papai, Ravi.', ['mamãe', 'papai'], 0, None, False),
+ ('L03_ravi_agitadas',11.50, RAVI, 'As pessoas lá fora estão agitadas.', ['agitadas'], 0, 2.05, False),
+ ('L04_noa_ladrao',   13.70, NOA, 'Deve ser mais um ladrão de frutas. Deixa eu dormir.', ['ladrão', 'frutas'], 0, None, False),
+ ('L05_josue_nunca',  28.60, JOS, 'Nunca vi bicho parecido. Essa coisa é preocupante de verdade.', ['preocupante'], 0, None, False),
+ ('L07_noa_atacou',   33.40, NOA, 'O que atacou nossa casa, Josué?', ['atacou'], 0, None, False),
+ ('L08_josue_leao',   35.80, JOS, 'Não se preocupe, pequeno leão. Vou resolver isso. O Espírito do Leão não nos abandonou.', ['leão', 'Leão', 'Espírito'], 0, None, False),
+ ('L09_soldado',      42.40 - 3.0, SOL, 'O monstro fugiu para o bosque dos ossos secos.', ['monstro', 'ossos', 'secos'], 3.0, None, False),
+ ('L10_josue_qayin',  45.60, JOS, 'Qayin. Preciso ir.', ['Qayin'], 0, None, False),
+ ('L11_ravi_leve',    48.80, RAVI, 'Leve a gente com você!', ['gente'], 0, None, False),
+ ('L14_noa_pais',     52.00 - 4.55, NOA, 'Sou eu o responsável por este lugar... e pelo meu irmão.', ['responsável', 'irmão'], 4.55, None, True),
+ ('L15_noa_decidem',  55.70, NOA, 'E agora? Vocês decidem.', ['decidem'], 0, None, False),
 ]
-M = {'HOOK_END': 4.25, 'RUMBLE': 17.8, 'BOOM': 18.6, 'WALL': 21.0, 'BEAST': 21.7, 'RUINS': 24.2, 'DAGGER': 48.8, 'RESOLVE': 52.6, 'CHOICE': 56.0, 'END': 60.0}
+M = {'EST_END': 4.6, 'RUMBLE': 19.0, 'BOOM': 20.0, 'WALL': 23.2, 'BEAST': 23.9, 'RUINS': 28.4, 'DAGGER': 50.6, 'RESOLVE': 52.4, 'CHOICE': 55.6, 'COMMENT': 58.6, 'END': 60.0}
 
 def main():
     W = json.load(open(os.path.join(ROOT, 'audio', 'words.json')))
@@ -49,8 +48,7 @@ def main():
     for c in cues: print(f"{c['t0']:6.2f}-{c['t1']:6.2f} {c['who']}: {c['text']}")
     B, Wl = M['BOOM'], M['WALL']
     tl = {'duration': M['END'], 'duck_db': -9, 'clips': clips + [
-        {'file': 'audio/sfx_besta.mp3', 'at': 0.0, 'kind': 'sfx', 'normalize': -20, 'fade_in': 0.2, 'fade_out': 0.6, 'until': M['HOOK_END'] + 0.2},
-        {'file': 'audio/M1_amanhecer.mp3', 'at': M['HOOK_END'] - 0.1, 'kind': 'music', 'normalize': -24, 'fade_in': 0.8, 'fade_out': 0.25, 'until': B},
+        {'file': 'audio/M1_amanhecer.mp3', 'at': 4.4, 'kind': 'music', 'normalize': -24, 'fade_in': 1.0, 'fade_out': 0.25, 'until': B},
         {'file': 'audio/M2_acao.mp3', 'at': B - 0.05, 'kind': 'music', 'normalize': -20, 'fade_out': 1.0, 'until': M['RUINS'] + 0.4},
         {'file': 'audio/M3_ruinas.mp3', 'at': M['RUINS'] - 0.3, 'kind': 'music', 'normalize': -24, 'fade_in': 0.8, 'fade_out': 1.2, 'until': M['DAGGER'] + 1.4},
         {'file': 'audio/M4_escolha.mp3', 'at': M['DAGGER'] + 0.6, 'kind': 'music', 'normalize': -22, 'fade_in': 1.0, 'fade_out': 0.6, 'until': M['END']},
@@ -59,18 +57,17 @@ def main():
         {'file': 'audio/sfx_soldados.mp3', 'at': B + 0.3, 'kind': 'sfx', 'normalize': -20, 'fade_out': 0.6, 'until': Wl + 0.3},
         {'file': 'audio/sfx_parede.mp3', 'at': Wl - 0.05, 'kind': 'sfx', 'normalize': -14, 'fade_out': 1.0, 'until': M['BEAST'] + 1.5},
         {'file': 'audio/sfx_besta.mp3', 'at': M['BEAST'], 'kind': 'sfx', 'normalize': -19, 'fade_in': 0.3, 'fade_out': 0.8, 'until': M['RUINS'] + 0.2},
-        {'file': 'audio/sfx_adaga.mp3', 'at': M['DAGGER'] + 1.3, 'kind': 'sfx', 'normalize': -18, 'fade_out': 0.5, 'until': M['DAGGER'] + 4},
+        {'file': 'audio/sfx_adaga.mp3', 'at': M['DAGGER'] + 0.9, 'kind': 'sfx', 'normalize': -18, 'fade_out': 0.5, 'until': M['DAGGER'] + 4},
     ], 'synth': [
-        {'type': 'boom', 't0': 0.05, 'gain': -14},
-        {'type': 'night', 't0': M['HOOK_END'], 't1': B, 'gain': -17, 'fade_in': 0.6, 'fade_out': 0.05},
+        {'type': 'night', 't0': 0, 't1': B, 'gain': -17, 'fade_in': 0.8, 'fade_out': 0.05},
         {'type': 'rumble', 't0': M['RUMBLE'], 't1': B, 'gain': -12, 'fade_in': 0.6, 'fade_out': 0.05},
         {'type': 'boom', 't0': B, 'gain': -4},
         {'type': 'boom', 't0': Wl, 'gain': -6},
         {'type': 'tinnitus', 't0': B + 0.05, 't1': B + 1.6, 'gain': -18, 'fade_in': 0.05, 'fade_out': 1.2},
         {'type': 'fire', 't0': M['RUINS'] - 0.2, 't1': M['DAGGER'], 'gain': -20, 'fade_in': 0.6, 'fade_out': 0.6},
         {'type': 'boom', 't0': M['CHOICE'], 'gain': -16},
-        {'type': 'boom', 't0': 58.95, 'gain': -15},
-        {'type': 'night', 't0': 57.5, 't1': M['END'], 'gain': -22, 'fade_in': 1.0, 'fade_out': 0.4},
+        {'type': 'boom', 't0': M['COMMENT'], 'gain': -15},
+        {'type': 'night', 't0': 57.2, 't1': M['END'], 'gain': -22, 'fade_in': 1.0, 'fade_out': 0.4},
     ]}
     json.dump(tl, open(os.path.join(ROOT, 'scenes3d', 'ep1.timeline.json'), 'w'), indent=1)
 

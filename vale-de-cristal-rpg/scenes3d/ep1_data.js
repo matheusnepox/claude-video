@@ -3,77 +3,81 @@ export const CUES = [
  {
   "who": "NOÁ",
   "color": "#7fd18b",
-  "t0": 0.31,
-  "t1": 3.99,
-  "text": "Dezenas de olhos... Olhando pra trás.",
+  "t0": 0.685,
+  "t1": 4.325,
+  "text": "Meus pais partiram há um ano... e ainda não voltaram.",
   "times": [
-   0.31,
-   1.11,
-   1.35,
-   2.63,
-   3.03,
-   3.19
+   0.685,
+   0.925,
+   1.285,
+   1.685,
+   1.805,
+   1.965,
+   2.765,
+   2.845,
+   3.125,
+   3.405
   ],
   "keys": [
-   "olhos"
+   "pais"
   ],
   "thought": true,
-  "hold": 0.578
+  "hold": 0.443
  },
  {
   "who": "RAVI",
   "color": "#ff9a5a",
-  "t0": 4.628,
-  "t1": 6.16,
+  "t0": 4.828,
+  "t1": 6.36,
   "text": "Noá, acorda!",
   "times": [
-   4.628,
-   5.04
+   4.828,
+   5.24
   ],
   "keys": [
    "acorda"
   ],
   "thought": false,
-  "hold": 0.38
+  "hold": 0.58
  },
  {
   "who": "NOÁ",
   "color": "#7fd18b",
-  "t0": 6.6,
-  "t1": 10.92,
+  "t0": 7.0,
+  "t1": 11.32,
   "text": "O que foi? Estava sonhando com mamãe e papai, Ravi.",
   "times": [
-   6.6,
-   6.76,
    7.0,
-   8.04,
+   7.16,
+   7.4,
    8.44,
-   8.96,
-   9.08,
-   9.44,
-   9.587,
-   10.04
+   8.84,
+   9.36,
+   9.48,
+   9.84,
+   9.987,
+   10.44
   ],
   "keys": [
    "mamãe",
    "papai"
   ],
   "thought": false,
-  "hold": 0.2
+  "hold": 0.269
  },
  {
   "who": "RAVI",
   "color": "#ff9a5a",
-  "t0": 11.149,
-  "t1": 13.16,
+  "t0": 11.649,
+  "t1": 13.66,
   "text": "As pessoas lá fora estão agitadas.",
   "times": [
-   11.149,
-   11.2,
-   11.64,
-   11.8,
-   11.96,
-   12.28
+   11.649,
+   11.7,
+   12.14,
+   12.3,
+   12.46,
+   12.78
   ],
   "keys": [
    "agitadas"
@@ -84,17 +88,17 @@ export const CUES = [
  {
   "who": "NOÁ",
   "color": "#7fd18b",
-  "t0": 13.26,
-  "t1": 15.62,
+  "t0": 13.86,
+  "t1": 16.22,
   "text": "Deve ser mais um ladrão de frutas.",
   "times": [
-   13.26,
-   13.58,
-   13.82,
-   14.1,
-   14.22,
-   14.66,
-   14.86
+   13.86,
+   14.18,
+   14.42,
+   14.7,
+   14.82,
+   15.26,
+   15.46
   ],
   "keys": [
    "ladrão",
@@ -106,13 +110,13 @@ export const CUES = [
  {
   "who": "NOÁ",
   "color": "#7fd18b",
-  "t0": 16.86,
-  "t1": 18.22,
+  "t0": 17.46,
+  "t1": 18.82,
   "text": "Deixa eu dormir.",
   "times": [
-   16.86,
-   17.22,
-   17.3
+   17.46,
+   17.82,
+   17.9
   ],
   "keys": [
    "ladrão",
@@ -124,20 +128,20 @@ export const CUES = [
  {
   "who": "JOSUÉ",
   "color": "#ff6a5a",
-  "t0": 24.54,
-  "t1": 29.02,
+  "t0": 28.84,
+  "t1": 33.32,
   "text": "Nunca vi bicho parecido. Essa coisa é preocupante de verdade.",
   "times": [
-   24.54,
-   24.86,
-   25.1,
-   25.42,
-   26.7,
-   27.06,
-   27.34,
-   27.447,
-   28.06,
-   28.26
+   28.84,
+   29.16,
+   29.4,
+   29.72,
+   31.0,
+   31.36,
+   31.64,
+   31.747,
+   32.36,
+   32.56
   ],
   "keys": [
    "preocupante"
@@ -148,16 +152,16 @@ export const CUES = [
  {
   "who": "NOÁ",
   "color": "#7fd18b",
-  "t0": 29.244,
-  "t1": 31.18,
+  "t0": 33.544,
+  "t1": 35.48,
   "text": "O que atacou nossa casa, Josué?",
   "times": [
-   29.244,
-   29.3,
-   29.46,
-   29.78,
-   30.14,
-   30.54
+   33.544,
+   33.6,
+   33.76,
+   34.08,
+   34.44,
+   34.84
   ],
   "keys": [
    "atacou"
@@ -168,25 +172,25 @@ export const CUES = [
  {
   "who": "JOSUÉ",
   "color": "#ff6a5a",
-  "t0": 31.66,
-  "t1": 37.82,
+  "t0": 35.96,
+  "t1": 42.12,
   "text": "Não se preocupe, pequeno leão. Vou resolver isso. O Espírito do Leão não nos abandonou.",
   "times": [
-   31.66,
-   31.82,
-   31.98,
-   32.62,
-   33.02,
-   33.74,
-   33.9,
-   34.38,
-   35.25,
-   35.42,
-   35.9,
-   35.98,
-   36.54,
-   36.78,
-   36.94
+   35.96,
+   36.12,
+   36.28,
+   36.92,
+   37.32,
+   38.04,
+   38.2,
+   38.68,
+   39.55,
+   39.72,
+   40.2,
+   40.28,
+   40.84,
+   41.08,
+   41.24
   ],
   "keys": [
    "leão",
@@ -194,28 +198,24 @@ export const CUES = [
    "Espírito"
   ],
   "thought": false,
-  "hold": 0.44
+  "hold": 0.3
  },
  {
   "who": "SOLDADO",
   "color": "#a9b4c8",
-  "t0": 38.32,
-  "t1": 43.92,
-  "text": "Senhor... Tentamos prendê-la. Mas o monstro fugiu para o bosque dos ossos secos.",
+  "t0": 42.48,
+  "t1": 45.32,
+  "text": "O monstro fugiu para o bosque dos ossos secos.",
   "times": [
-   38.32,
-   39.36,
-   39.84,
-   40.88,
-   41.08,
-   41.2,
-   41.6,
-   42.08,
-   42.2,
-   42.36,
-   42.64,
-   42.8,
-   43.28
+   42.48,
+   42.6,
+   43.0,
+   43.48,
+   43.6,
+   43.76,
+   44.04,
+   44.2,
+   44.68
   ],
   "keys": [
    "monstro",
@@ -223,16 +223,16 @@ export const CUES = [
    "secos"
   ],
   "thought": false,
-  "hold": 0.2
+  "hold": 0.38
  },
  {
   "who": "JOSUÉ",
   "color": "#ff6a5a",
-  "t0": 44.16,
-  "t1": 44.8,
+  "t0": 45.76,
+  "t1": 46.4,
   "text": "Qayin.",
   "times": [
-   44.16
+   45.76
   ],
   "keys": [
    "Qayin"
@@ -243,97 +243,73 @@ export const CUES = [
  {
   "who": "JOSUÉ",
   "color": "#ff6a5a",
-  "t0": 45.954,
-  "t1": 46.88,
+  "t0": 47.554,
+  "t1": 48.48,
   "text": "Preciso ir.",
   "times": [
-   45.954,
-   46.24
+   47.554,
+   47.84
   ],
   "keys": [
    "Qayin"
   ],
   "thought": false,
-  "hold": 0.277
+  "hold": 0.477
  },
  {
   "who": "RAVI",
   "color": "#ff9a5a",
-  "t0": 47.217,
-  "t1": 48.604,
+  "t0": 49.017,
+  "t1": 50.404,
   "text": "Leve a gente com você!",
   "times": [
-   47.217,
-   47.404,
-   47.484,
-   47.844,
-   47.964
+   49.017,
+   49.204,
+   49.284,
+   49.644,
+   49.764
   ],
   "keys": [
    "gente"
   ],
   "thought": false,
-  "hold": 0.221
+  "hold": 0.9
  },
  {
   "who": "NOÁ",
   "color": "#7fd18b",
-  "t0": 48.885,
-  "t1": 52.525,
-  "text": "Meus pais partiram há um ano... e ainda não voltaram.",
-  "times": [
-   48.885,
-   49.125,
-   49.485,
-   49.885,
-   50.005,
-   50.165,
-   50.965,
-   51.045,
-   51.325,
-   51.605
-  ],
-  "keys": [
-   "pais"
-  ],
-  "thought": true,
-  "hold": 0.2
- },
- {
-  "who": "NOÁ",
-  "color": "#7fd18b",
-  "t0": 52.745,
-  "t1": 55.945,
+  "t0": 52.095,
+  "t1": 55.295,
   "text": "Sou eu o responsável por este lugar... e pelo meu irmão.",
   "times": [
-   52.745,
-   52.985,
-   53.105,
-   53.225,
-   53.865,
-   54.065,
-   54.452,
-   55.092,
-   55.198,
-   55.345,
-   55.585
+   52.095,
+   52.335,
+   52.455,
+   52.575,
+   53.215,
+   53.415,
+   53.802,
+   54.442,
+   54.548,
+   54.695,
+   54.935
   ],
   "keys": [
    "responsável",
    "irmão"
   ],
   "thought": true,
-  "hold": 0.405
+  "hold": 0.655
  },
  {
   "who": "NOÁ",
   "color": "#7fd18b",
-  "t0": 56.41,
-  "t1": 56.86,
+  "t0": 56.01,
+  "t1": 56.46,
   "text": "E agora?",
   "times": [
-   56.41,
-   56.47
+   56.01,
+   56.07
   ],
   "keys": [
    "decidem"
@@ -344,12 +320,12 @@ export const CUES = [
  {
   "who": "NOÁ",
   "color": "#7fd18b",
-  "t0": 57.753,
-  "t1": 58.9,
+  "t0": 57.353,
+  "t1": 58.5,
   "text": "Vocês decidem.",
   "times": [
-   57.753,
-   58.22
+   57.353,
+   57.82
   ],
   "keys": [
    "decidem"
@@ -358,4 +334,4 @@ export const CUES = [
   "hold": 0.9
  }
 ];
-export const M = {"HOOK_END": 4.25, "RUMBLE": 17.8, "BOOM": 18.6, "WALL": 21.0, "BEAST": 21.7, "RUINS": 24.2, "DAGGER": 48.8, "RESOLVE": 52.6, "CHOICE": 56.0, "END": 60.0};
+export const M = {"EST_END": 4.6, "RUMBLE": 19.0, "BOOM": 20.0, "WALL": 23.2, "BEAST": 23.9, "RUINS": 28.4, "DAGGER": 50.6, "RESOLVE": 52.4, "CHOICE": 55.6, "COMMENT": 58.6, "END": 60.0};

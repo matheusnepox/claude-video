@@ -5,8 +5,12 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { makeSky, makeClouds, makeOutside, animateOutside, makeHouse, fallPiece, makeBeast, animateBeast, makeDream, makeDaggerSet, glowSprite, SMOKE, WALLZ } from './sets.js';
-import { CUES, M } from './ep1_data.js';
-export const DURATION = M.END;
+import { CUES, M as NM } from './ep1_data.js';
+// staging was authored on the first cut's timeline (M); WARP maps the new (longer-context) timeline onto it
+const M = { HOOK_END: 4.25, RUMBLE: 17.8, BOOM: 18.6, WALL: 21.0, BEAST: 21.7, RUINS: 24.2, DAGGER: 48.8, RESOLVE: 52.6, CHOICE: 56.0, END: 60.0 };
+const WARP = [[0, 0], [4.6, 4.4], [6.2, 5.8], [11.5, 11.0], [13.7, 13.1], [19.0, 17.8], [20.0, 18.6], [23.2, 21.0], [23.9, 21.7], [28.4, 24.2], [28.6, 24.3], [33.4, 29.1], [35.8, 31.5], [42.1, 37.8], [45.6, 44.0], [48.8, 47.0], [50.6, 48.8], [52.4, 52.6], [55.6, 56.0], [60, 60]];
+function warp(t) { for (let i = 1; i < WARP.length; i++) { const [a0, b0] = WARP[i - 1], [a1, b1] = WARP[i]; if (t <= a1) return b0 + (b1 - b0) * (t - a0) / (a1 - a0); } return t; }
+export const DURATION = NM.END;
 
 let renderer, composer, bokeh, scene, cam, sky, hemi, sun, house, outside, beast, dagger, dream, out, octx, dreamCv, dctx;
 let C = {}, soldiers = [], spears = [], fireLight, doorLight, roof, embers, dust, splinters, smokeIn, nDagger;
@@ -70,9 +74,9 @@ const SH = [];
 const abs = (t0, t1, p0, l0, p1, l1, o = {}) => SH.push({ t0, t1, kind: 'abs', p0: v3(...p0), l0: v3(...l0), p1: v3(...(p1 || p0)), l1: v3(...(l1 || l0)), ...o });
 const on = (t0, t1, who, o) => SH.push({ t0, t1, kind: 'on', who, ...o });
 const two = (t0, t1, a, b, o) => SH.push({ t0, t1, kind: 'two', a, b, ...o });
-// HOOK — the Beast's eyes (flash-forward)
-abs(0, 2.3, [-0.5, 8.0, -24.5], [0.5, 7.6, -38.0], [-1.5, 7.4, -22.5], [0.5, 7.2, -38.0], { fov: 38, ap: 0.3 });
-abs(2.3, M.HOOK_END, [-4, 2.6, -15], [0, 6.5, -40], [-5, 2.0, -9], [0, 6.5, -40], { fov: 42, ap: 0.2 });
+// ESTABLISHING — Elliyah before dawn, push into the brothers' house
+abs(0, 2.5, [-16, 13, -44], [-3, 2.5, -6], [-7, 6.5, -20], [-2.4, 3.0, -4], { fov: 46, ap: 0.2, ease: E.lin });
+two(2.5, M.HOOK_END, 'ravi', 'noa', { yaw: 0.35, elev: 0.32, d0: 4.2, d1: 3.6, fov: 46 });
 // A — house at dawn
 two(M.HOOK_END, 6.5, 'ravi', 'noa', { yaw: 0.3, elev: 0.22, d0: 4.0, d1: 3.6, fov: 48 });
 on(6.5, 11.0, 'noa', { yaw: 0.25, elev: 1.6, d0: 1.7, d1: 1.5, fov: 46 });
@@ -116,7 +120,7 @@ function setCamera(t) {
     if (s.kind === 'on') { target = headOf(s.who); yaw = s.yaw ?? (C[s.who].root.rotation.y + (s.rel ?? 0)); }
     else { target = headOf(s.a).add(headOf(s.b)).multiplyScalar(0.5); yaw = s.yaw; }
     target.y += s.up ?? 0;
-    const d = lerp(s.d0, s.d1 ?? s.d0, k);
+    const d = lerp(s.d0, s.d1 ?? s.d0, k) * (s.kind === 'on' ? 1.3 : 1.1);
     p = target.clone().add(v3(Math.sin(yaw) * d, (s.elev ?? 0) * d, Math.cos(yaw) * d)); l = target;
   }
   const hh = 0.012 * (s.shake ?? 1); p.x += noise1(t * 0.9, 1) * hh * 3; p.y += noise1(t * 0.8, 2) * hh * 2; l = l.clone(); l.x += noise1(t * 0.7, 3) * hh * 2;
@@ -130,13 +134,12 @@ function shakeAmt(t) {
   if (t > M.RUMBLE && t < M.BOOM) q += 0.03 * inv(M.RUMBLE, M.BOOM, t);
   if (t > M.BOOM) q += 0.22 * Math.exp(-(t - M.BOOM) * 3);
   if (t > M.WALL) q += 0.18 * Math.exp(-(t - M.WALL) * 2.5);
-  if (t < 0.6) q += 0.08 * (1 - t / 0.6);
   return q;
 }
 
 // ---------------- lighting & world state ----------------
 function setWorld(t) {
-  const boom = t >= M.BOOM, hook = t < M.HOOK_END;
+  const boom = t >= M.BOOM, hook = false;
   const copper = hook || boom ? (hook ? 1 : inv(M.BOOM, M.BOOM + 2, t)) : 0;
   const dawn = ['#2f3170', '#8a5f9a', '#e89a8a'], cop = ['#5a4a90', '#e0889a', '#ffb070'];
   const mix = (a, b) => '#' + new THREE.Color(a).lerp(new THREE.Color(b), copper).getHexString();
@@ -221,17 +224,16 @@ function particles(t) {
 function hideAll() { Object.values(C).forEach(c => c.root.visible = false); soldiers.forEach(s => s.root.visible = false); }
 function show(c, p, t) { c.root.visible = true; pose(c, p, t); }
 
-function direct(t) {
+function direct(t, tr) {
   hideAll(); nDagger.visible = false;
-  if (t < M.HOOK_END) return;
   const boom = t >= M.BOOM, a = t - M.BOOM;
   if (t < M.RUINS) {
     // ---- RAVI ----
     const shaking = t > 4.4 && t < 6.3, point = E.inOut(inv(11.2, 11.6, t)) * (1 - E.inOut(inv(12.9, 13.3, t)));
-    const rv = talk(t, 'RAVI');
+    const rv = talk(tr, 'RAVI');
     if (!boom) {
       const exasp = t > 13.4 && t < M.RUMBLE ? 1 : 0, alarm = inv(M.RUMBLE, M.RUMBLE + 0.3, t);
-      show(C.ravi, { x: 0.95, y: 0.75, z: -2.35, crouch: 0.55, s: 0.86, ry: lerp(0, 0.3, point) + alarm * 1.0, lean: shaking ? 0.18 + Math.sin(t * 24) * 0.05 : 0.0,
+      show(C.ravi, { x: 0.95, y: 0.75, z: -2.35, crouch: 0.55, s: 0.86, ry: lerp(0, 0.3, point) + alarm * 1.0 + (t < 4.35 ? 0.7 : 0), lean: shaking ? 0.18 + Math.sin(t * 24) * 0.05 : 0.0,
         armR: shaking ? [1.45 + Math.sin(t * 24) * 0.12, 0.1, 0.3] : (point ? [lerp(0.1, 2.3, point), lerp(0, 0.6, point), 0] : (exasp ? [0.5, 0.9, 1.0] : [0.1, 0, 0.2])),
         armL: shaking ? [1.45 - Math.sin(t * 24) * 0.12, 0.1, 0.3] : (exasp ? [0.5, 0.9, 1.0] : [0.1, 0, 0.2]),
         head: [point * -0.9 + alarm * 0.6, shaking ? -0.05 : (point ? -0.2 : 0.0), 0], mouth: rv * 1.0 + alarm * 0.5, open: 1.1 + alarm * 0.2, brow: exasp ? -0.6 : 0.8, smile: -0.3, blink: blinkAt(t, 2), look: [point * -1, 0], phase: 1 }, t);
@@ -243,7 +245,7 @@ function direct(t) {
         crouch: run >= 1 ? 0.35 : 0, head: [0.3, -0.1, 0], mouth: 0.6, open: 1.35, brow: 1, smile: -0.8, blink: 0, phase: 1 }, t);
     }
     // ---- NOÁ ----
-    const roll = E.inOut(inv(13.3, 14.1, t)), nv = talk(t, 'NOÁ');
+    const roll = E.inOut(inv(13.3, 14.1, t)), nv = talk(tr, 'NOÁ');
     const yawn = t > 15.9 && t < 16.7 ? Math.sin(inv(15.9, 16.7, t) * Math.PI) : 0;
     if (!boom || a < 0.15) {
       show(C.noa, { x: 2.4, y: 1.3, z: -1.7, rz: Math.PI / 2, rx: -Math.PI / 2 + roll * Math.PI / 2 + (boom ? 0.3 : 0), armR: [0.8, 0, 1.2], armL: [0.8, 0, 1.4], legR: [0.2, 0.3], legL: [0.1, 0.4],
@@ -268,7 +270,7 @@ function direct(t) {
     return;
   }
   // ================= RUINS =================
-  const jv = talk(t, 'JOSUÉ'), nv = talk(t, 'NOÁ'), rv = talk(t, 'RAVI'), sv = talk(t, 'SOLDADO');
+  const jv = talk(tr, 'JOSUÉ'), nv = talk(tr, 'NOÁ'), rv = talk(tr, 'RAVI'), sv = talk(tr, 'SOLDADO');
   // background guards at the hole
   show(soldiers[0], { x: -5.6, z: -2.6, ry: 1.0, armR: [0.4, 0, 0.6], brow: -0.4, blink: blinkAt(t, 5), phase: 3 }, t);
   show(soldiers[1], { x: 5.8, z: -0.5, ry: -1.4, armR: [0.4, 0, 0.6], brow: -0.4, blink: blinkAt(t, 6), phase: 4 }, t);
@@ -284,8 +286,8 @@ function direct(t) {
   jry = lerp(jry, 0.75, toSoldier); jry = lerp(jry, -2.4, toHole);
   if (t > 46.1) jry = 1.85;
   const aside = t >= M.DAGGER;
-  show(C.josue, { x: aside ? -2.6 : lerp(-1.4, -0.75, step), z: aside ? -1.6 : lerp(0.4, 0.75, step), ry: aside ? 0.9 : jry, crouch: kneel * 0.75,
-    armR: kneel ? [lerp(0.2, 1.5, kneel), 0.1, 0.3] : (jv && t < 29 ? [0.6 + Math.sin(t * 3) * 0.15, 0.1, 0.8] : [0.15, 0, 0.3]), armL: [0.15, 0, 0.3],
+  show(C.josue, { x: aside ? -2.6 : lerp(-1.4, -1.2, step), z: aside ? -1.6 : lerp(0.4, 0.5, step), ry: aside ? 0.9 : jry, crouch: kneel * 0.75,
+    armR: kneel ? [lerp(0.2, 1.1, kneel), 0.1, 0.5] : (jv && t < 29 ? [0.6 + Math.sin(t * 3) * 0.15, 0.1, 0.8] : [0.15, 0, 0.3]), armL: [0.15, 0, 0.3],
     head: [0, kneel ? -0.1 : (toHole ? 0.05 : 0.05), 0], mouth: jv * 0.8, smile: kneel > 0.5 ? 0.7 : 0, brow: toHole > 0.3 ? -1 : (kneel > 0.5 ? 0.1 : 0.5), open: toHole > 0.3 ? 0.65 : 1, blink: toHole ? 0 : blinkAt(t, 4), wind: 0.4, phase: 6 }, t);
   // Noá walks in from the right
   const nw = clamp((t - 29.0) / 1.2), ne = E.out(nw);
@@ -317,18 +319,29 @@ function direct(t) {
 }
 
 // ---------------- UI (reference style) ----------------
-function uiTitle(ctx, t) {
-  const k = inv(2.5, 2.9, t) * (1 - inv(4.0, 4.25, t)); if (k <= 0) return;
+function uiTitle(ctx, t) { // location card (context)
+  const k = inv(0.4, 0.9, t) * (1 - inv(3.9, 4.4, t)); if (k <= 0) return;
   ctx.save(); ctx.globalAlpha = k; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.font = '800 92px Inter'; ctx.lineWidth = 14; ctx.strokeStyle = 'rgba(30,14,20,0.85)'; ctx.strokeText('O VALE DE CRISTAL', W / 2, 360);
-  const g = ctx.createLinearGradient(0, 320, 0, 400); g.addColorStop(0, '#fff1c0'); g.addColorStop(1, '#f2b14e'); ctx.fillStyle = g; ctx.fillText('O VALE DE CRISTAL', W / 2, 360);
-  ctx.font = '700 38px Inter'; ctx.fillStyle = '#fff'; ctx.shadowColor = 'rgba(0,0,0,.7)'; ctx.shadowBlur = 10; ctx.fillText('EPISÓDIO 1 · A BESTA DE QAYIN', W / 2, 440);
+  ctx.font = '700 30px Inter'; ctx.fillStyle = '#f2c14e'; ctx.shadowColor = 'rgba(0,0,0,.7)'; ctx.shadowBlur = 10; ctx.fillText('O VALE DE CRISTAL  ·  EPISÓDIO 1', W / 2, 250);
+  ctx.shadowBlur = 0; ctx.font = '900 120px Inter'; ctx.lineWidth = 16; ctx.strokeStyle = 'rgba(30,14,30,0.8)'; ctx.strokeText('ELLIYAH', W / 2, 360);
+  ctx.fillStyle = '#ffffff'; ctx.fillText('ELLIYAH', W / 2, 360);
+  ctx.font = '600 38px Inter'; ctx.shadowColor = 'rgba(0,0,0,.8)'; ctx.shadowBlur = 10; ctx.fillText('Reino de Tsala · antes do amanhecer', W / 2, 450);
+  ctx.restore();
+}
+function nameCard(ctx, t, t0, t1, name, sub, col) { // character intro, game style
+  const k = E.out(inv(t0, t0 + 0.35, t)) * (1 - inv(t1 - 0.3, t1, t)); if (k <= 0) return;
+  ctx.save(); ctx.globalAlpha = clamp(k); ctx.translate(-60 * (1 - k), 0);
+  const x = 60, y = 1530; ctx.font = '900 64px Inter'; const wN = ctx.measureText(name).width; ctx.font = '600 32px Inter'; const wS = ctx.measureText(sub).width;
+  roundRect(ctx, x, y, Math.max(wN, wS) + 70, 150, 24); ctx.fillStyle = 'rgba(18,24,30,0.82)'; ctx.fill();
+  ctx.fillStyle = col; ctx.fillRect(x, y + 22, 10, 106);
+  ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.font = '900 64px Inter'; ctx.fillStyle = '#fff'; ctx.fillText(name, x + 36, y + 78);
+  ctx.font = '600 32px Inter'; ctx.fillStyle = col; ctx.fillText(sub, x + 36, y + 124);
   ctx.restore();
 }
 function party(ctx, t, alpha) { // RPG party frames, top-left
   if (alpha <= 0) return;
-  const boomHit = inv(M.BOOM + 0.2, M.BOOM + 0.8, t), wallHit = inv(M.WALL + 0.1, M.WALL + 0.6, t);
-  const courage = inv(54.0, 55.4, t);
+  const boomHit = inv(NM.BOOM + 0.2, NM.BOOM + 0.8, t), wallHit = inv(NM.WALL + 0.1, NM.WALL + 0.6, t);
+  const courage = inv(53.4, 54.9, t);
   const P = [['NOÁ', 'LÍDER', '#7fd18b', 1 - 0.14 * boomHit - 0.08 * wallHit, 0.45 + 0.55 * courage, CH.noa.hair], ['RAVI', '10 ANOS', '#ff9a5a', 1 - 0.22 * boomHit - 0.1 * wallHit, 0.35, CH.ravi.hair]];
   ctx.save(); ctx.globalAlpha = alpha;
   P.forEach(([n, role, col, hp, cg, hair], i) => {
@@ -354,7 +367,7 @@ function toast(ctx, t, t0, t1, icon, title, sub) {
   ctx.restore();
 }
 function choiceUI(ctx, t) {
-  const a = t - M.CHOICE; if (a < 0) return;
+  const a = t - NM.CHOICE; if (a < 0) return;
   const k = E.back(clamp(a / 0.45));
   ctx.save(); ctx.fillStyle = `rgba(10,8,20,${0.35 * clamp(a / 0.4)})`; ctx.fillRect(0, 0, W, H);
   // header
@@ -365,7 +378,7 @@ function choiceUI(ctx, t) {
   const opts = [['A', '#f08a24', 'Seguir Josué juntos', 'Noá e Ravi vão atrás da Besta'], ['B', '#2bb3a3', 'Ficar e proteger Elliyah', 'Cuidar do que restou da casa']];
   opts.forEach(([L, col, txt, sub], i) => {
     const kk = E.back(clamp((a - 0.15 - i * 0.18) / 0.4)); if (kk <= 0) return;
-    const y = 1240 + i * 190, hi = (t > 57.6 && t < 58.4 && i === 0) || (t > 58.4 && t < 59.2 && i === 1);
+    const y = 1240 + i * 190, hi = (t > 56.9 && t < 57.7 && i === 0) || (t > 57.7 && t < 58.5 && i === 1);
     ctx.save(); ctx.translate(W / 2, y); ctx.scale(kk * (hi ? 1.05 : 1), kk * (hi ? 1.05 : 1));
     roundRect(ctx, -440, -72, 880, 144, 26); ctx.fillStyle = 'rgba(18,24,30,0.86)'; ctx.fill(); ctx.lineWidth = hi ? 5 : 2; ctx.strokeStyle = hi ? col : 'rgba(255,255,255,0.18)'; ctx.stroke();
     roundRect(ctx, -410, -46, 92, 92, 20); ctx.fillStyle = col; ctx.fill();
@@ -375,13 +388,13 @@ function choiceUI(ctx, t) {
     ctx.restore();
   });
   // "Comenta A ou B." like the reference
-  const c = E.back(inv(58.95, 59.3, t));
+  const c = E.back(inv(NM.COMMENT, NM.COMMENT + 0.35, t));
   if (c > 0) { ctx.save(); ctx.translate(W / 2, 420); ctx.scale(c, c); ctx.textAlign = 'center'; ctx.font = '900 96px Inter'; ctx.lineWidth = 16; ctx.strokeStyle = 'rgba(40,20,10,0.9)'; ctx.strokeText('Comenta A ou B.', 0, 0); ctx.fillStyle = '#f2c14e'; ctx.fillText('Comenta A ou B.', 0, 0);
     ctx.font = '700 34px Inter'; ctx.fillStyle = '#fff'; ctx.shadowColor = 'rgba(0,0,0,.8)'; ctx.shadowBlur = 10; ctx.fillText('No Ep. 2: alguém novo entra pro grupo…', 0, 80); ctx.restore(); }
   ctx.restore();
 }
 function dreamBubble(ctx, t) {
-  const k = E.back(inv(7.6, 8.1, t)) * (1 - E.in(inv(10.7, 11.0, t))); if (k <= 0.01) return;
+  const k = E.back(inv(8.2, 8.7, t)) * (1 - E.in(inv(11.1, 11.4, t))); if (k <= 0.01) return;
   const cx = 560, cy = 640, rx = 380, ry = 260;
   ctx.save(); ctx.globalAlpha = clamp(k * 1.2);
   [[760, 1010, 22], [700, 940, 34], [640, 880, 46]].forEach(([x, y, r]) => { ctx.beginPath(); ctx.arc(x, y, r * k, 0, Math.PI * 2); ctx.fillStyle = '#fff'; ctx.fill(); });
@@ -395,32 +408,36 @@ function dreamBubble(ctx, t) {
 
 // ---------------- frame ----------------
 export async function render(t) {
-  setWorld(t); direct(t); setCamera(t);
-  if (t > 7.5 && t < 11.0) { dream.update(t, pose); renderer.setSize(W, H); dream.cam.aspect = W / H; dream.cam.updateProjectionMatrix(); renderer.render(dream.scene, dream.cam); dctx.drawImage(renderer.domElement, 0, 0); }
+  const tr = t; const tw = warp(t);
+  setWorld(tw); direct(tw, tr); setCamera(tw);
+  if (t > 8.0 && t < 11.5) { dream.update(t, pose); renderer.setSize(W, H); dream.cam.aspect = W / H; dream.cam.updateProjectionMatrix(); renderer.render(dream.scene, dream.cam); dctx.drawImage(renderer.domElement, 0, 0); }
   composer.render();
   octx.drawImage(renderer.domElement, 0, 0);
   const ctx = octx;
   // dawn grade before the boom, warm after; vignette
-  if (t >= M.HOOK_END && t < M.BOOM) { ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = 'rgb(232,226,246)'; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+  if (t < NM.BOOM) { ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = 'rgb(232,226,246)'; ctx.fillRect(0, 0, W, H); ctx.restore(); }
   const vg = ctx.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, H * 0.75); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(10,0,20,0.45)'); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
   dreamBubble(ctx, t);
   uiTitle(ctx, t);
-  party(ctx, t, inv(M.BOOM + 0.25, M.BOOM + 0.6, t) * (1 - inv(M.BEAST - 0.2, M.BEAST, t)) + inv(M.RESOLVE + 0.2, M.RESOLVE + 0.6, t) * (1 - inv(M.CHOICE - 0.2, M.CHOICE + 0.1, t)));
-  toast(ctx, t, M.BEAST + 0.4, M.RUINS - 0.1, '⚠', 'AMEAÇA DETECTADA', 'A Besta de Qayin');
-  toast(ctx, t, M.DAGGER + 1.8, M.RESOLVE, '+1', 'ADAGA DO LEÃO', 'Presente do pai');
+  nameCard(ctx, t, 3.0, 6.4, 'NOÁ', '15 anos · o irmão mais velho', '#7fd18b');
+  nameCard(ctx, t, 6.6, 9.6, 'RAVI', '10 anos · o irmão caçula', '#ff9a5a');
+  nameCard(ctx, t, 28.9, 32.4, 'JOSUÉ', 'Comandante do Exército do Leão', '#ff6a5a');
+  party(ctx, t, inv(NM.BOOM + 0.25, NM.BOOM + 0.6, t) * (1 - inv(NM.BEAST - 0.2, NM.BEAST, t)) + inv(NM.RESOLVE + 0.2, NM.RESOLVE + 0.6, t) * (1 - inv(NM.CHOICE - 0.2, NM.CHOICE + 0.1, t)));
+  toast(ctx, t, NM.BEAST + 0.4, NM.RUINS - 0.1, '⚠', 'AMEAÇA DETECTADA', 'A Besta de Qayin');
+  toast(ctx, t, NM.DAGGER + 1.8, NM.RESOLVE, '+1', 'ADAGA DO LEÃO', 'Presente do pai');
   // captions (thoughts in italic)
   const cue = CUES.find((q, i) => t >= q.t0 - 0.05 && t < q.t1 + q.hold && !(CUES[i + 1] && t >= CUES[i + 1].t0));
-  if (cue && t < 59.0) {
-    const yC = t >= M.CHOICE ? 1040 : 1390;
+  if (cue && t < NM.COMMENT) {
+    const yC = t >= NM.CHOICE ? 1040 : 1390;
     ctx.save(); ctx.textAlign = 'center'; ctx.font = '700 26px Inter'; ctx.fillStyle = cue.color; ctx.shadowColor = 'rgba(0,0,0,.8)'; ctx.shadowBlur = 8;
     ctx.globalAlpha = clamp((t - cue.t0 + 0.05) / 0.12); ctx.fillText(cue.thought ? cue.who + ' (pensando)' : cue.who, W / 2, yC - 56); ctx.restore();
     caption(ctx, t, [cue], yC, cue.thought);
   }
   // flashes & fades
   const flash = (t0, d, col) => { const f = t >= t0 ? Math.exp(-(t - t0) / d) : 0; if (f > 0.01) { ctx.fillStyle = col.replace('A', f.toFixed(3)); ctx.fillRect(0, 0, W, H); } };
-  flash(M.BOOM, 0.14, 'rgba(255,245,225,A)'); flash(M.WALL, 0.2, 'rgba(255,220,170,A)'); flash(M.HOOK_END, 0.12, 'rgba(255,255,255,A)'); flash(M.DAGGER, 0.12, 'rgba(255,255,255,A)');
+  flash(NM.BOOM, 0.14, 'rgba(255,245,225,A)'); flash(NM.WALL, 0.2, 'rgba(255,220,170,A)'); flash(NM.DAGGER, 0.12, 'rgba(255,255,255,A)');
   if (t < 0.35) { ctx.fillStyle = `rgba(0,0,0,${1 - t / 0.35})`; ctx.fillRect(0, 0, W, H); }
-  const fo = inv(M.END - 0.35, M.END, t); if (fo > 0) { ctx.fillStyle = `rgba(0,0,0,${fo})`; ctx.fillRect(0, 0, W, H); }
+  const fo = inv(NM.END - 0.35, NM.END, t); if (fo > 0) { ctx.fillStyle = `rgba(0,0,0,${fo})`; ctx.fillRect(0, 0, W, H); }
   choiceUI(ctx, t);
   return out;
 }
