@@ -15,7 +15,7 @@ const fs = require('fs'), path = require('path');
     body{margin:0;background:#000}</style></head><body><canvas id=c width=1080 height=1920></canvas>
     <script charset="utf-8" src="file://${root}/engine/lib.js"></script>
     <script charset="utf-8" src="file://${root}/engine/chars.js"></script>
-    <script charset="utf-8" src="file://${path.resolve(sceneFile)}"></script>
+    ${sceneFile.split(',').map(f => `<script charset="utf-8" src="file://${path.resolve(f)}"></script>`).join('\n')}
     <script>
       const cv=document.getElementById('c'), ctx=cv.getContext('2d');
       window.frame = async (t, q) => { ctx.setTransform(1,0,0,1,0,0); ctx.globalAlpha=1; ctx.globalCompositeOperation='source-over'; drawScene(ctx, t); return cv.toDataURL('image/jpeg', q); };

@@ -102,7 +102,7 @@ function drawCaption(ctx, t, cues, y = H * 0.70) {
     const words = c.text.split(' ');
     // per-word reveal times proportional to word length
     const total = words.reduce((s, w) => s + w.length + 1, 0);
-    let acc = 0; const times = words.map(w => { const tt = c.t0 + (acc / total) * (c.t1 - c.t0); acc += w.length + 1; return tt; });
+    let acc = 0; const times = c.times || words.map(w => { const tt = c.t0 + (acc / total) * (c.t1 - c.t0); acc += w.length + 1; return tt; });
     const fade = 1 - inv(c.t1 + (c.hold ?? 0.45) - 0.18, c.t1 + (c.hold ?? 0.45), t);
     ctx.save();
     ctx.font = `700 64px Pixelify`;

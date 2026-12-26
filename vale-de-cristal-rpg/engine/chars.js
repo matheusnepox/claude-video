@@ -1,6 +1,13 @@
 // Chibi character rigs. Origin = between the feet. ~360 units tall at s=1.
 // pose: {x,y,s,face,lean,bob,turn,look:[x,y],open,blink,mouth,smile,brow,armF,armB,legF,legB,wind,upperOnly}
 
+const SOLDIER = (o) => Object.assign({
+  skin: '#e0b089', skinSh: 'rgba(150,80,50,0.3)', blush: 'rgba(220,110,90,0.15)',
+  hair: '#3a2a20', hairSh: '#21170f', hairHi: '#5a4130', hairStyle: 'short',
+  iris: '#4a3524', brow: '#2e1f15',
+  shirt: '#8d93a3', vest: '#8d93a3', pants: '#3b3330', boots: '#2a1f18', belt: '#5b3a22',
+  tabard: '#a3262a', noCloak: true, helmet: true, cloak: '#a3262a', cloakSh: '#7d1619', cloakIn: '#8f1c20', clasp: '#c99436',
+}, o);
 const CHARS = {
   noa: {
     skin: '#f3cba3', skinSh: 'rgba(170,90,60,0.28)', blush: 'rgba(235,120,110,0.35)',
@@ -23,6 +30,9 @@ const CHARS = {
     shirt: '#2f2a36', vest: '#2f2a36', pants: '#3a2f28', boots: '#2a1d15', belt: '#5b3a22',
     cloak: '#b3262a', cloakSh: '#7d1619', cloakIn: '#8f1c20', clasp: '#e3b552', armor: true, tall: true,
   },
+  tenente: SOLDIER({ plume: true, skin: '#c8956b', hair: '#1f1712', beard: false, stubble: true }),
+  soldado: SOLDIER({}),
+  ferido: SOLDIER({ skin: '#d7b08f', blood: true, dirty: true }),
   odara: {
     skin: '#8a5a3c', skinSh: 'rgba(60,25,10,0.3)', blush: 'rgba(200,90,80,0.25)',
     hair: '#1d1518', hairSh: '#0e090b', hairHi: '#3a2b30', hairStyle: 'curlyLong',
@@ -40,9 +50,11 @@ function drawChar(ctx, c, p) {
   if (!p.noShadow) { ctx.save(); ctx.globalAlpha = 0.35; ctx.fillStyle = '#0a0612'; ellipse(ctx, 0, 0, 70 * s, 16 * s); ctx.fill(); ctx.restore(); }
   ctx.scale(s * (p.face ?? 1), s);
   ctx.rotate(p.lean || 0);
-  const bob = p.bob || 0;
+  const cr = p.crouch || 0;
+  const bob = (p.bob || 0) + cr * 64;
+  if (cr) { p = Object.assign({}, p, { legB: (p.legB || 0) + cr * 1.25, legF: (p.legF || 0) - cr * 1.45 }); }
 
-  if (!p.upperOnly) { drawCapeBack(ctx, c, p, bob); drawLeg(ctx, c, -20, p.legB || 0, true); drawLeg(ctx, c, 20, p.legF || 0, false); }
+  if (!p.upperOnly) { drawCapeBack(ctx, c, p, bob); ctx.save(); ctx.translate(0, cr * 64); drawLeg(ctx, c, -20, p.legB || 0, true); drawLeg(ctx, c, 20, p.legF || 0, false); ctx.restore(); }
   else drawCapeBack(ctx, c, p, bob);
   ctx.save(); ctx.translate(0, bob);
   drawArm(ctx, c, -44, p.armB ?? 0.08, true, p);
@@ -54,6 +66,7 @@ function drawChar(ctx, c, p) {
 }
 
 function drawCapeBack(ctx, c, p, bob) {
+  if (c.noCloak) return;
   const w = p.wind || 0, tall = c.armor ? 1.25 : 1;
   ctx.beginPath();
   ctx.moveTo(-46, -176 + bob);
@@ -130,6 +143,29 @@ function drawTorso(ctx, c, p) {
   pathRound(ctx, -10, -94, 20, 22, 4); fillStroke(ctx, c.armor ? '#e3b552' : '#c9a35a', 4);
   if (c.dagger && !p.prop) drawDagger(ctx, 44, -70, 0.35, 0.55);
   if (c.armor) { ctx.save(); ctx.translate(-50, -84); ctx.rotate(0.5); pathRound(ctx, -5, -40, 10, 40, 3); fillStroke(ctx, '#5b3a22', 4); pathRound(ctx, -16, -2, 32, 8, 3); fillStroke(ctx, '#c99436', 4); ctx.restore(); }
+  if (c.tabard) {
+    // chainmail rings on the shirt
+    ctx.save(); ctx.beginPath(); ctx.moveTo(-46, -182); ctx.quadraticCurveTo(0, -192, 46, -182); ctx.lineTo(56, -70); ctx.quadraticCurveTo(0, -58, -56, -70); ctx.closePath(); ctx.clip();
+    ctx.strokeStyle = 'rgba(40,44,56,0.45)'; ctx.lineWidth = 2;
+    for (let yy = -186; yy < -60; yy += 9) for (let xx = -60 + ((yy / 9) % 2) * 5; xx < 60; xx += 10) { ctx.beginPath(); ctx.arc(xx, yy, 4, 0, Math.PI); ctx.stroke(); }
+    ctx.restore();
+    // tabard with lion
+    ctx.beginPath(); ctx.moveTo(-34, -180); ctx.lineTo(34, -180); ctx.lineTo(40, -40); ctx.lineTo(0, -28); ctx.lineTo(-40, -40); ctx.closePath();
+    fillStroke(ctx, c.tabard, 5);
+    ctx.save(); ctx.clip(); ctx.fillStyle = 'rgba(0,0,0,0.18)'; ctx.fillRect(10, -190, 40, 170); ctx.restore();
+    drawLion(ctx, 0, -134, 0.85);
+    pathRound(ctx, -56, -92, 112, 16, 6); fillStroke(ctx, c.belt, 5);
+    pathRound(ctx, -9, -94, 18, 20, 4); fillStroke(ctx, '#c99436', 4);
+    if (c.blood) {
+      ctx.save(); ctx.globalAlpha = 0.85; ctx.fillStyle = '#4a0f14';
+      [[-20, -120, 22, 30], [18, -90, 18, 26], [-8, -60, 26, 16], [30, -150, 12, 16]].forEach(([x, y, rx, ry]) => { ellipse(ctx, x, y, rx, ry, 0.4); ctx.fill(); });
+      ctx.restore();
+    }
+    // pauldrons
+    ellipse(ctx, -46, -176, 22, 15, -0.3); fillStroke(ctx, '#9aa1b0', 5);
+    ellipse(ctx, 46, -176, 22, 15, 0.3); fillStroke(ctx, '#b5bcca', 5);
+    return;
+  }
   // cloak front edges over shoulders + clasp
   ctx.beginPath(); ctx.moveTo(-50, -186); ctx.quadraticCurveTo(-64, -150, -60, -110); ctx.lineTo(-48, -112); ctx.quadraticCurveTo(-46, -150, -30, -184); ctx.closePath(); fillStroke(ctx, c.cloak, 5);
   ctx.beginPath(); ctx.moveTo(50, -186); ctx.quadraticCurveTo(64, -150, 60, -110); ctx.lineTo(48, -112); ctx.quadraticCurveTo(46, -150, 30, -184); ctx.closePath(); fillStroke(ctx, c.cloak, 5);
@@ -210,6 +246,21 @@ function drawHead(ctx, c, p) {
     ctx.lineWidth = 4.5; ctx.strokeStyle = OUT; ctx.stroke();
   }
   hairFront(ctx, c, p, fx);
+  if (c.dirty) { ctx.fillStyle = 'rgba(70,40,30,0.35)'; ellipse(ctx, -40 + fx, 30, 14, 8); ctx.fill(); ellipse(ctx, 50 + fx, -10, 10, 6); ctx.fill(); }
+  if (c.stubble) { ctx.fillStyle = 'rgba(40,25,20,0.25)'; ctx.beginPath(); ctx.moveTo(-60, 20); ctx.quadraticCurveTo(0, 100, 60, 20); ctx.quadraticCurveTo(0, 70, -60, 20); ctx.fill(); }
+  if (c.helmet) drawHelmet(ctx, c, fx, p);
+  if (p.tears) {
+    const tt = p.t || 0;
+    [-1, 1].forEach((sd, i) => {
+      for (let k = 0; k < 2; k++) {
+        const ph = ((tt * 0.9 + k * 0.5 + i * 0.27) % 1);
+        ctx.save(); ctx.globalAlpha = p.tears * (1 - ph);
+        ellipse(ctx, sd * 30 + fx + sd * 8, 14 + ph * 46, 4, 6); ctx.fillStyle = '#9fd3ff'; ctx.fill();
+        ctx.restore();
+      }
+      ctx.save(); ctx.globalAlpha = 0.5 * p.tears; ellipse(ctx, sd * 30 + fx, 12, 13, 5); ctx.fillStyle = '#bfe3ff'; ctx.fill(); ctx.restore();
+    });
+  }
 }
 
 function drawBeard(ctx, c, p, fx) {
@@ -250,6 +301,8 @@ function hairBack(ctx, c, p) {
     ctx.save(); ctx.globalAlpha = 0.6; ctx.strokeStyle = c.hairHi; ctx.lineWidth = 4;
     [-76, 76].forEach(x => { ctx.beginPath(); ctx.moveTo(x, 10); ctx.bezierCurveTo(x + 10, 40, x - 8, 70, x + 6, 100); ctx.stroke(); });
     ctx.restore();
+  } else if (st === 'short') {
+    ellipse(ctx, 0, -20, 80, 66); fillStroke(ctx, c.hair, 5);
   } else if (st === 'curlyLong') {
     const pts = []; for (let i = 0; i <= 12; i++) { const a = Math.PI * (0.92 + i * 0.097); pts.push([Math.cos(a) * 82, Math.sin(a) * 74 - 4, 30]); }
     for (let i = 0; i < 4; i++) { pts.push([-88 + i * 4, 40 + i * 26, 26], [88 - i * 4, 40 + i * 26, 26]); }
@@ -314,4 +367,29 @@ function drawSoldierSil(ctx, x, y, s, t, seed = 0, rim = '#ffb46a') {
   ctx.beginPath(); ctx.moveTo(40, -190); ctx.lineTo(48, -72); ctx.stroke();
   ctx.beginPath(); ctx.moveTo(32, -330); ctx.lineTo(41, -372); ctx.lineTo(50, -330); ctx.stroke();
   ctx.restore();
+}
+
+function drawHelmet(ctx, c, fx, p) {
+  // steel kettle helm with brim, nose guard and rivets
+  ctx.beginPath();
+  ctx.moveTo(-86, -14); ctx.bezierCurveTo(-92, -112, 92, -112, 86, -14);
+  ctx.lineTo(-86, -14); ctx.closePath();
+  fillStroke(ctx, '#a9b0bf', 5);
+  ctx.save(); ctx.clip();
+  ctx.fillStyle = 'rgba(30,34,48,0.32)'; ctx.fillRect(10 + fx, -120, 100, 120);
+  ctx.fillStyle = 'rgba(255,255,255,0.5)'; ctx.fillRect(-56 + fx * 0.5, -88, 12, 60);
+  ctx.restore();
+  pathRound(ctx, -96, -24, 192, 22, 10); fillStroke(ctx, '#8a91a1', 5);
+  for (let i = -3; i <= 3; i++) { ellipse(ctx, i * 26 + fx * 0.3, -13, 3.5, 3.5); ctx.fillStyle = '#e4e8f0'; ctx.fill(); }
+  pathRound(ctx, -7 + fx, -16, 14, 40, 5); fillStroke(ctx, '#9aa1b0', 4);
+  // gold lion crest band
+  pathRound(ctx, -12 + fx * 0.4, -100, 24, 70, 8); fillStroke(ctx, '#c99436', 4);
+  if (c.plume) {
+    const sway = Math.sin((p.t || 0) * 3) * 4;
+    ctx.beginPath(); ctx.moveTo(fx * 0.4, -98);
+    ctx.bezierCurveTo(fx * 0.4 - 10 + sway, -170, fx * 0.4 - 80 + sway, -170, fx * 0.4 - 110 + sway * 2, -120);
+    ctx.bezierCurveTo(fx * 0.4 - 70, -140, fx * 0.4 - 30, -130, fx * 0.4 + 10, -96);
+    ctx.closePath(); fillStroke(ctx, '#b3262a', 5);
+    ctx.strokeStyle = 'rgba(255,255,255,0.25)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(fx * 0.4 - 6, -110); ctx.quadraticCurveTo(fx * 0.4 - 50 + sway, -158, fx * 0.4 - 96 + sway * 2, -126); ctx.stroke();
+  }
 }

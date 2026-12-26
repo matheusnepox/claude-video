@@ -1,0 +1,206 @@
+{
+ "duration": 60.3,
+ "duck_db": -9,
+ "clips": [
+  {
+   "file": "audio/L01_ravi_acorda.mp3",
+   "at": 0.4,
+   "kind": "voice",
+   "normalize": -17
+  },
+  {
+   "file": "audio/L02_noa_sonhando.mp3",
+   "at": 2.0,
+   "kind": "voice",
+   "normalize": -17
+  },
+  {
+   "file": "audio/L03_ravi_agitadas.mp3",
+   "at": 7.0,
+   "kind": "voice",
+   "normalize": -17
+  },
+  {
+   "file": "audio/L04_noa_ladrao.mp3",
+   "at": 10.2,
+   "kind": "voice",
+   "normalize": -17
+  },
+  {
+   "file": "audio/L05_josue_nunca.mp3",
+   "at": 22.4,
+   "kind": "voice",
+   "normalize": -17
+  },
+  {
+   "file": "audio/L06_tenente.mp3",
+   "at": 27.0,
+   "kind": "voice",
+   "normalize": -17
+  },
+  {
+   "file": "audio/L07_noa_atacou.mp3",
+   "at": 31.1,
+   "kind": "voice",
+   "normalize": -17
+  },
+  {
+   "file": "audio/L08_josue_leao.mp3",
+   "at": 33.4,
+   "kind": "voice",
+   "normalize": -17
+  },
+  {
+   "file": "audio/L09_soldado.mp3",
+   "at": 39.8,
+   "kind": "voice",
+   "normalize": -17
+  },
+  {
+   "file": "audio/L10_josue_qayin.mp3",
+   "at": 45.7,
+   "kind": "voice",
+   "normalize": -17
+  },
+  {
+   "file": "audio/L11_ravi_leve.mp3",
+   "at": 48.5,
+   "kind": "voice",
+   "normalize": -17
+  },
+  {
+   "file": "audio/L12_narrador.mp3",
+   "at": 52.6,
+   "kind": "voice",
+   "normalize": -17
+  },
+  {
+   "file": "audio/M1_amanhecer.mp3",
+   "at": 0.0,
+   "kind": "music",
+   "gain": 0,
+   "normalize": -24,
+   "fade_in": 1.0,
+   "fade_out": 0.25,
+   "until": 15.6
+  },
+  {
+   "file": "audio/M2_acao.mp3",
+   "at": 15.549999999999999,
+   "kind": "music",
+   "normalize": -20,
+   "fade_out": 1.2,
+   "until": 22.6
+  },
+  {
+   "file": "audio/M3_ruinas.mp3",
+   "at": 22.0,
+   "kind": "music",
+   "normalize": -24,
+   "fade_in": 0.8,
+   "fade_out": 1.0,
+   "until": 50.6
+  },
+  {
+   "file": "audio/M4_escolha.mp3",
+   "at": 50.1,
+   "kind": "music",
+   "normalize": -21,
+   "fade_in": 0.1,
+   "fade_out": 0.6,
+   "until": 60.3
+  },
+  {
+   "file": "audio/sfx_passaros.mp3",
+   "at": 14.7,
+   "kind": "sfx",
+   "normalize": -22,
+   "fade_out": 1.0,
+   "until": 17.0
+  },
+  {
+   "file": "audio/sfx_porta.mp3",
+   "at": 15.5,
+   "kind": "sfx",
+   "gain": -1,
+   "fade_out": 0.8
+  },
+  {
+   "file": "audio/sfx_soldados.mp3",
+   "at": 15.9,
+   "kind": "sfx",
+   "normalize": -20,
+   "fade_out": 0.6,
+   "until": 18.3
+  },
+  {
+   "file": "audio/sfx_parede.mp3",
+   "at": 17.95,
+   "kind": "sfx",
+   "normalize": -14,
+   "fade_out": 1.0,
+   "until": 21.5
+  },
+  {
+   "file": "audio/sfx_besta.mp3",
+   "at": 19.2,
+   "kind": "sfx",
+   "normalize": -19,
+   "fade_in": 0.3,
+   "fade_out": 0.8,
+   "until": 22.4
+  },
+  {
+   "file": "audio/sfx_adaga.mp3",
+   "at": 50.0,
+   "kind": "sfx",
+   "normalize": -18,
+   "fade_out": 0.5,
+   "until": 53.0
+  }
+ ],
+ "synth": [
+  {
+   "type": "night",
+   "t0": 0,
+   "t1": 15.6,
+   "gain": -17,
+   "fade_in": 0.6,
+   "fade_out": 0.05
+  },
+  {
+   "type": "rumble",
+   "t0": 14.6,
+   "t1": 15.6,
+   "gain": -12,
+   "fade_in": 0.8,
+   "fade_out": 0.05
+  },
+  {
+   "type": "boom",
+   "t0": 15.6,
+   "gain": -4
+  },
+  {
+   "type": "boom",
+   "t0": 18.0,
+   "gain": -6
+  },
+  {
+   "type": "tinnitus",
+   "t0": 15.65,
+   "t1": 17.2,
+   "gain": -18,
+   "fade_in": 0.05,
+   "fade_out": 1.2
+  },
+  {
+   "type": "fire",
+   "t0": 22.0,
+   "t1": 50.1,
+   "gain": -20,
+   "fade_in": 0.6,
+   "fade_out": 0.6
+  }
+ ]
+}

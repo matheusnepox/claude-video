@@ -70,10 +70,17 @@ def main(tl_path, out):
     voice = np.zeros((n, 2)); music = np.zeros((n, 2)); fx = np.zeros((n, 2))
     rng = np.random.default_rng(3)
     for c in tl['clips']:
-        a = load(c['file']) * db(c.get('gain', 0))
+        a = load(c['file'])
+        g = c.get('gain', 0)
+        if 'normalize' in c:  # match the clip's active-signal RMS to a target level
+            m = np.abs(a).max(1); act = a[m > m.max() * 0.05]
+            rms = np.sqrt((act ** 2).mean()) if len(act) else 1e-6
+            g += c['normalize'] - 20 * np.log10(rms + 1e-9)
+        a = a * db(g)
         s = int(c['at'] * SR); src0 = int(c.get('trim', 0) * SR)
         a = a[src0:]
         L = min(len(a), n - s)
+        if 'until' in c: L = min(L, int(c['until'] * SR) - s)
         if L <= 0: continue
         a = a[:L]
         fi, fo = c.get('fade_in', 0.0), c.get('fade_out', 0.0)
@@ -93,7 +100,7 @@ def main(tl_path, out):
         fx += s * env(n, sy['t0'], sy['t1'], sy.get('fade_in', 0.4), sy.get('fade_out', 0.4))[:, None]
     # duck music under voice (smoothed envelope)
     ve = np.abs(voice).max(1)
-    k = int(0.25 * SR); ve = np.convolve(ve, np.ones(k) / k, mode='same')
+    k = int(0.25 * SR); cs = np.concatenate([[0], np.cumsum(ve)]); ve = np.pad((cs[k:] - cs[:-k]) / k, (k // 2, k - 1 - k // 2), mode='edge')
     duck = 1 - np.clip(ve * 6, 0, 1) * (1 - db(tl.get('duck_db', -8)))
     mix = voice + music * duck[:, None] + fx
     peak = np.abs(mix).max()
