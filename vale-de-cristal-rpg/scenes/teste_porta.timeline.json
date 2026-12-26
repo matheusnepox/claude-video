@@ -1,0 +1,72 @@
+{
+ "duration": 10.8,
+ "duck_db": -7,
+ "clips": [
+  {
+   "file": "audio/musica_teste.mp3",
+   "at": 0.0,
+   "gain": 9,
+   "kind": "music",
+   "fade_in": 0.8,
+   "fade_out": 1.0
+  },
+  {
+   "file": "audio/ravi_agitadas.mp3",
+   "at": 0.55,
+   "gain": 12,
+   "kind": "voice"
+  },
+  {
+   "file": "audio/noa_ladrao.mp3",
+   "at": 3.0,
+   "gain": 17,
+   "kind": "voice"
+  },
+  {
+   "file": "audio/sfx_porta.mp3",
+   "at": 7.65,
+   "gain": -1,
+   "kind": "sfx",
+   "fade_out": 0.8
+  }
+ ],
+ "synth": [
+  {
+   "type": "night",
+   "t0": 0,
+   "t1": 7.75,
+   "gain": -14,
+   "fade_in": 0.6,
+   "fade_out": 0.05
+  },
+  {
+   "type": "rumble",
+   "t0": 7.0,
+   "t1": 7.75,
+   "gain": -12,
+   "fade_in": 0.6,
+   "fade_out": 0.05
+  },
+  {
+   "type": "boom",
+   "t0": 7.75,
+   "gain": -4
+  },
+  {
+   "type": "fire",
+   "t0": 7.9,
+   "t1": 10.8,
+   "gain": -14,
+   "fade_in": 0.5,
+   "fade_out": 0.6
+  },
+  {
+   "type": "tinnitus",
+   "t0": 7.8,
+   "t1": 9.5,
+   "gain": -16,
+   "fade_in": 0.05,
+   "fade_out": 1.5
+  }
+ ]
+}
